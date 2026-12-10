@@ -25,6 +25,8 @@ h1{font-size:27px;margin:0 0 8px;font-weight:800;letter-spacing:-.022em;
  background:linear-gradient(96deg,#7dd3fc,#5eead4 40%,#a78bfa 92%);
  -webkit-background-clip:text;background-clip:text;color:transparent}
 .sub{color:var(--dim);font-size:13px;margin-bottom:6px}
+.pill{display:inline-block;margin:6px 0 0;padding:4px 11px;border-radius:999px;font-size:11.5px;
+ color:#a7f3e6;background:rgba(94,234,212,.10);border:1px solid rgba(94,234,212,.26)}
 h2{font-size:15px;letter-spacing:.16em;color:#a7d8d1;margin:34px 0 12px;font-weight:700;text-transform:uppercase}
 .panel{border-radius:22px;padding:8px 16px;background:linear-gradient(152deg,rgba(255,255,255,.11),rgba(255,255,255,.03) 45%),rgba(14,20,27,.45);
  backdrop-filter:blur(26px) saturate(185%);-webkit-backdrop-filter:blur(26px) saturate(185%);
@@ -47,7 +49,8 @@ h2{font-size:15px;letter-spacing:.16em;color:#a7d8d1;margin:34px 0 12px;font-wei
 <div class="wrap">
   <div class="eyebrow">K-PULSE · ARCHIVE</div>
   <h1>K-Pulse 韩娱数据 · 归档</h1>
-  <div class="sub">日报共 3 期 · 周报 5 期 · 更新于 2026-12-10 16:43</div>
+  <div class="sub">日报共 3 期 · 周报 5 期 · 更新于 2026-12-10 16:47</div>
+  <div class="pill">线上仅保留最近 30 天 · 更早的在本地 backup/</div>
   <h2>日报</h2>
   <div class="panel"><div class="row">
       <div class="d">2026-12-10</div>
@@ -69,6 +72,7 @@ h2{font-size:15px;letter-spacing:.16em;color:#a7d8d1;margin:34px 0 12px;font-wei
   <div class="tip">
     <b>怎么用</b>：这个页面和所有报告都是单文件，双击即可在浏览器打开，不需要联网。<br>
     <b>手机上</b>：用浏览器打开本页，选择「添加到主屏幕」，以后一点就进。<br>
-    <b>存档</b>：新增的日报只要重新跑一次 <b>build_site.py</b>，本页会自动多一行。
+    <b>存档</b>：本地 <b>daily/</b>、<b>weekly/</b> 是母版，全部保留；每月自动打包到 <b>backup/</b>。<br>
+    <b>清理</b>：超过 30 天的条目会从本页与线上仓库移除，本地不受影响。
   </div>
 </div></body></html>
