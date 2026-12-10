@@ -266,6 +266,86 @@ td.num{font-variant-numeric:tabular-nums;text-align:right}
   transition:opacity .38s var(--ease),transform .45s var(--spring)}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.001ms !important;transition-duration:.001ms !important}}
+
+/* ===== 玻璃交互层 v1 ===== */
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+button,a,.btn,.chip,.pk,.legend button,.seg button,.row,.gsel button{touch-action:manipulation;cursor:pointer}
+.panel{overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch}
+
+/* —— 触屏：热区、按下反馈、滚动惯性 —— */
+@media (hover:none){
+  nav button{min-height:44px;padding-top:11px;padding-bottom:11px}
+  .seg button{min-height:42px;padding:10px 16px;font-size:14px}
+  .gsel button{min-height:38px;padding:8px 15px}
+  .legend button{min-height:34px;padding:6px 11px}
+  .news-filter button{min-height:38px;padding:9px 15px}
+  .btn,.more-btn{min-height:42px;display:inline-flex;align-items:center;justify-content:center}
+  .pk{padding:13px 4px}
+  .pickbox .pk:active,.pk:active{background:rgba(255,255,255,.07);border-radius:10px}
+  .card:active,.ncard:active,.tile:active{transform:scale(.994)}
+  .btn:active,.seg button:active,.gsel button:active,.legend button:active,.more-btn:active{transform:scale(.95)}
+  .chartcard svg{touch-action:pan-y}
+}
+
+/* —— 鼠标：玻璃抬升、跟随高光、边缘发光 —— */
+@media (hover:hover) and (pointer:fine){
+  .card,.ncard,.tile,.pk,.btn,.more-btn,.seg button,.legend button,.gsel button,nav button{
+    position:relative;isolation:isolate}
+  .card,.ncard,.tile{
+    transition:transform .5s var(--spring),box-shadow .55s var(--ease),
+      border-color .45s var(--ease),background .5s var(--ease)}
+  .card:hover,.ncard:hover,.tile:hover{
+    transform:translateY(-3px);
+    border-color:rgba(255,255,255,.30);
+    box-shadow:0 34px 68px -30px rgba(0,0,0,.96),
+      0 0 0 1px rgba(94,234,212,.20),
+      0 0 38px -12px rgba(94,234,212,.40),
+      inset 0 1px 0 rgba(255,255,255,.34)}
+  .btn:hover,.more-btn:hover,.seg button:hover,.legend button:hover,.gsel button:hover,nav button:hover{
+    transform:translateY(-1px);
+    border-color:rgba(94,234,212,.42)}
+  .btn:hover,.more-btn:hover{box-shadow:0 16px 34px -18px rgba(94,234,212,.9)}
+  .row:hover{background:rgba(255,255,255,.035);border-radius:12px}
+  .card.press,.ncard.press,.tile.press{transform:scale(.988) translateY(-1px)}
+  .btn.press,.seg button.press,.gsel button.press,.legend button.press{transform:scale(.94)}
+}
+
+/* 跟随指针的玻璃高光 */
+.gfx{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0;opacity:0;
+  transition:opacity .52s var(--ease);
+  background:
+    radial-gradient(300px 210px at var(--mx,50%) var(--my,50%),
+      rgba(255,255,255,.20),rgba(125,211,252,.13) 32%,rgba(94,234,212,.07) 52%,transparent 70%),
+    radial-gradient(120px 90px at var(--mx,50%) var(--my,50%),
+      rgba(255,255,255,.16),transparent 72%)}
+.gfx.on{opacity:1}
+.card>.gfx,.ncard>.gfx,.tile>.gfx{z-index:0}
+.card>*:not(.gfx),.ncard>*:not(.gfx),.tile>*:not(.gfx){position:relative;z-index:1}
+
+/* 按下涟漪 */
+.rip{position:absolute;width:18px;height:18px;border-radius:50%;pointer-events:none;z-index:3;
+  transform:translate(-50%,-50%) scale(0);
+  background:radial-gradient(circle,rgba(255,255,255,.55),rgba(94,234,212,.38) 42%,rgba(94,234,212,0) 72%);
+  animation:ripOut .66s var(--ease) forwards}
+@keyframes ripOut{60%{opacity:.9}100%{transform:translate(-50%,-50%) scale(13);opacity:0}}
+
+/* —— 桌面：正文居中成栏，图表不随屏宽无限放大 —— */
+@media (min-width:900px){
+  header{max-width:860px;margin:0 auto;padding:30px 24px 8px}
+  nav{width:fit-content;max-width:860px;margin:0 auto;justify-content:center}
+  .panel{max-width:100%;padding-left:max(24px,calc(50% - 430px));padding-right:max(24px,calc(50% - 430px))}
+  .chartcard{max-width:660px;margin-left:auto;margin-right:auto}
+  .tbl-wrap{max-height:440px}
+  .sheet{width:min(600px,100%);left:50%;right:auto;transform:translate(-50%,114%)}
+  .sheet.on{transform:translate(-50%,0)}
+  .toast{left:50%}
+  body{overflow-y:auto}
+  .deck, #deck{will-change:transform}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .gfx,.rip{display:none}
+}
 </style>
 <style>
 #tblBox.tbl-wrap table{table-layout:auto}
@@ -656,4 +736,54 @@ document.addEventListener('click',e=>{
   if(t&&t.dataset.n&&!t.closest('#deltaList'))openGroup(t.dataset.n);
 });
 go(0);
+</script><script>
+(function(){
+  var canHover = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+  var SEL = '.card,.ncard,.tile,.btn,.more-btn,.seg button,.legend button,.gsel button,nav button';
+  function prep(el){
+    if(el.__fx) return; el.__fx = 1;
+    if(getComputedStyle(el).position === 'static') el.style.position = 'relative';
+    var fx = document.createElement('i'); fx.className = 'gfx';
+    el.insertBefore(fx, el.firstChild);
+    el.addEventListener('pointermove', function(e){
+      if(!canHover || e.pointerType === 'touch') return;
+      var r = el.getBoundingClientRect();
+      el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      fx.classList.add('on');
+    }, {passive:true});
+    el.addEventListener('pointerleave', function(){ fx.classList.remove('on'); });
+    el.addEventListener('pointerdown', function(e){
+      var r = el.getBoundingClientRect();
+      var rp = document.createElement('i'); rp.className = 'rip';
+      rp.style.left = (e.clientX - r.left) + 'px';
+      rp.style.top  = (e.clientY - r.top)  + 'px';
+      el.appendChild(rp);
+      setTimeout(function(){ rp.remove(); }, 680);
+      el.classList.add('press');
+      setTimeout(function(){ el.classList.remove('press'); }, 280);
+      if(navigator.vibrate && e.pointerType !== 'mouse'){ try{ navigator.vibrate(7); }catch(_){} }
+    }, {passive:true});
+  }
+  function scan(){ document.querySelectorAll(SEL).forEach(prep); }
+  scan();
+  new MutationObserver(scan).observe(document.body, {childList:true, subtree:true});
+
+  // 桌面端：鼠标划过图表即出十字游标与读数
+  if(canHover){
+    var wire = function(){
+      document.querySelectorAll('svg').forEach(function(sv){
+        if(sv.__hov || !sv.onclick) return;
+        sv.__hov = 1; var raf = 0;
+        sv.addEventListener('pointermove', function(e){
+          if(e.pointerType !== 'mouse') return;
+          cancelAnimationFrame(raf);
+          raf = requestAnimationFrame(function(){ if(sv.onclick) sv.onclick(e); });
+        }, {passive:true});
+      });
+    };
+    wire();
+    new MutationObserver(wire).observe(document.body, {childList:true, subtree:true});
+  }
+})();
 </script></body></html>
