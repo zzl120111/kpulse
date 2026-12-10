@@ -622,6 +622,7 @@ function renderProf(){
   const wrap=document.getElementById('profWrap');
   const list=gens[bGen].filter(g=>G[g]);
   if(!list.length || !D.plats.length){
+    const sg=document.getElementById('genSeg'); if(sg) sg.style.display='none';
     wrap.innerHTML=`<div class="empty"><b>本期没有逐平台位次落库</b><br>${h(D.note||'')}<br>榜单看「明细」页的原始表。</div>`;
     return;
   }
