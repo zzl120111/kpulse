@@ -1,0 +1,836 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>K-Pulse 周报 · 2026-12-06 · 互动版</title>
+<style>
+:root{
+  --bg:#05080c; --ink:#eaf1f8; --dim:#93a1b1;
+  --glass1:rgba(255,255,255,.105); --glass2:rgba(255,255,255,.028);
+  --line:rgba(255,255,255,.13);
+  --acc:#5eead4; --ice:#7dd3fc; --vio:#a78bfa; --rose:#f472b6; --amber:#fbbf24; --red:#fb7185;
+  --ease:cubic-bezier(.16,1,.3,1); --spring:cubic-bezier(.34,1.42,.64,1);
+  --r:22px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:#05080c}
+html,body{margin:0;overflow-x:hidden;background:transparent;color:var(--ink);
+  font:16px/1.72 -apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC",sans-serif;
+  letter-spacing:.005em;-webkit-font-smoothing:antialiased}
+/* —— 背景：极光 + 颗粒 —— */
+body::before{content:'';position:fixed;inset:-25%;z-index:-2;pointer-events:none;
+  background:
+    radial-gradient(40% 34% at 16% 10%, rgba(94,234,212,.34), transparent 64%),
+    radial-gradient(36% 32% at 84% 4%, rgba(167,139,250,.32), transparent 66%),
+    radial-gradient(46% 40% at 72% 84%, rgba(125,211,252,.26), transparent 68%),
+    radial-gradient(32% 28% at 20% 90%, rgba(244,114,182,.22), transparent 64%),
+    radial-gradient(26% 22% at 52% 46%, rgba(94,234,212,.10), transparent 70%),
+    #05080c;
+  filter:blur(28px) saturate(120%);
+  animation:aurora 32s ease-in-out infinite alternate}
+body::after{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.045;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/></filter><rect width='140' height='140' filter='url(%23n)'/></svg>")}
+@keyframes aurora{0%{transform:translate3d(-2%,-1%,0) scale(1)}50%{transform:translate3d(2%,2%,0) scale(1.06)}100%{transform:translate3d(-1%,1%,0) scale(1.02)}}
+a{color:var(--ice);text-decoration:none}
+header{padding:26px 18px 10px;position:relative}
+header::before{content:'K-PULSE · WEEKLY BRIEF';display:block;font-size:10.5px;letter-spacing:.34em;
+  color:rgba(94,234,212,.62);margin-bottom:9px;font-weight:600}
+h1{font-size:25px;line-height:1.24;margin:0 0 8px;font-weight:800;letter-spacing:-.022em}
+h1 span{background:linear-gradient(96deg,#7dd3fc,#5eead4 38%,#a78bfa 92%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 2px 18px rgba(94,234,212,.28))}
+.meta{font-size:12.5px;color:var(--dim);line-height:1.6}
+.badge{display:inline-block;margin-top:11px;padding:4px 11px;border-radius:999px;font-size:11.5px;
+  background:rgba(251,191,36,.12);color:#fcd34d;border:1px solid rgba(251,191,36,.26);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);letter-spacing:.02em}
+/* —— 导航：玻璃胶囊 + 滑块 —— */
+nav{position:sticky;top:0;z-index:40;display:flex;gap:4px;padding:9px 12px 11px;
+  background:linear-gradient(180deg,rgba(6,9,13,.82),rgba(6,9,13,.42));
+  backdrop-filter:blur(26px) saturate(190%);-webkit-backdrop-filter:blur(26px) saturate(190%);
+  border-bottom:1px solid rgba(255,255,255,.07);overflow-x:auto;scrollbar-width:none;position:relative}
+nav::-webkit-scrollbar{display:none}
+nav button{position:relative;z-index:2;flex:0 0 auto;border:0;background:transparent;color:rgba(147,161,177,.9);
+  padding:8px 16px;border-radius:999px;font-size:14px;font-weight:600;letter-spacing:.01em;
+  transition:color .4s var(--ease),transform .35s var(--spring)}
+nav button:active{transform:scale(.94)}
+nav button.on{color:#04120f}
+#navPill{position:absolute;top:9px;left:0;height:36px;border-radius:999px;z-index:1;
+  background:linear-gradient(135deg,#7dd3fc,#5eead4 60%,#a7f3d0);
+  box-shadow:0 8px 26px -6px rgba(94,234,212,.65),inset 0 1px 0 rgba(255,255,255,.65);
+  transition:transform .58s var(--ease),width .58s var(--ease);pointer-events:none}
+/* —— 分区滑动 —— */
+#deck{display:flex;will-change:transform;transform:translate3d(0,0,0)}
+#deck.drag{transition:none}
+.panel{flex:0 0 100%;max-width:100%;min-width:0;padding:16px 15px 26px;
+  opacity:.35;transform:scale(.97) translateY(6px);
+  transition:opacity .55s var(--ease),transform .62s var(--ease)}
+.panel.act{opacity:1;transform:none}
+.panel:not(.act) .card,.panel:not(.act) .ncard{backdrop-filter:none;-webkit-backdrop-filter:none}
+.panel.act>*{animation:rise .72s var(--ease) both}
+.panel.act>*:nth-child(1){animation-delay:.02s}
+.panel.act>*:nth-child(2){animation-delay:.07s}
+.panel.act>*:nth-child(3){animation-delay:.12s}
+.panel.act>*:nth-child(4){animation-delay:.17s}
+.panel.act>*:nth-child(5){animation-delay:.22s}
+.panel.act>*:nth-child(6){animation-delay:.27s}
+.panel.act>*:nth-child(n+7){animation-delay:.31s}
+@keyframes rise{from{opacity:0;transform:translateY(14px) scale(.995)}to{opacity:1;transform:none}}
+/* —— 排版 —— */
+h2{font-size:17.5px;margin:22px 0 12px;font-weight:750;letter-spacing:-.01em;display:flex;align-items:center;gap:9px}
+h2::before{content:'';width:3px;height:17px;border-radius:2px;
+  background:linear-gradient(180deg,#7dd3fc,#5eead4);box-shadow:0 0 14px rgba(94,234,212,.7)}
+h3{font-size:14.5px;margin:18px 0 9px;color:#bfe9e2;letter-spacing:.02em;font-weight:650}
+/* —— 玻璃卡片 —— */
+.card{position:relative;overflow:hidden;border-radius:var(--r);padding:15px 16px;margin:12px 0;
+  background:
+    linear-gradient(152deg,rgba(255,255,255,.115),rgba(255,255,255,.028) 42%,rgba(255,255,255,.055)),
+    rgba(14,20,27,.42);
+  backdrop-filter:blur(26px) saturate(185%);-webkit-backdrop-filter:blur(26px) saturate(185%);
+  border:1px solid rgba(255,255,255,.145);
+  box-shadow:0 24px 50px -22px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.24),
+             inset 0 -26px 50px -40px rgba(94,234,212,.45);
+  transition:transform .45s var(--spring),box-shadow .5s var(--ease),border-color .4s}
+.card:active{transform:scale(.988)}
+.card::before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:radial-gradient(120% 60% at 8% -10%,rgba(255,255,255,.18),transparent 60%);opacity:.55}
+.card::after{content:'';position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
+  background:linear-gradient(142deg,rgba(255,255,255,.55),rgba(255,255,255,0) 34%,rgba(94,234,212,.45) 68%,rgba(167,139,250,.5));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  mask-composite:exclude;opacity:.5}
+.card>*{position:relative;z-index:1}
+.three .it{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.07)}
+.three .it:last-child{border-bottom:0;padding-bottom:2px}
+.three .it:first-child{padding-top:2px}
+.three .no{flex:0 0 26px;height:26px;border-radius:9px;display:flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:800;color:#04120f;letter-spacing:0;
+  background:linear-gradient(140deg,#7dd3fc,#5eead4);box-shadow:0 6px 18px -6px rgba(94,234,212,.8)}
+.three .tx{font-size:15px;line-height:1.82;color:#dde8f2}
+.three .tx b{color:#eafffb;font-weight:750}
+/* —— 分段控件 —— */
+.seg{display:flex;gap:7px;margin:12px 0 6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.seg::-webkit-scrollbar{display:none}
+.seg button{flex:0 0 auto;border:1px solid rgba(255,255,255,.11);border-radius:12px;padding:7px 14px;font-size:13.5px;
+  color:rgba(147,161,177,.95);background:rgba(255,255,255,.045);
+  backdrop-filter:blur(16px) saturate(150%);-webkit-backdrop-filter:blur(16px) saturate(150%);
+  transition:transform .3s var(--spring),color .35s var(--ease),background .35s,border-color .35s,box-shadow .4s}
+.seg button:active{transform:scale(.93)}
+.seg button.on{color:#eaf7f4;border-color:rgba(94,234,212,.55);
+  background:linear-gradient(135deg,rgba(94,234,212,.28),rgba(125,211,252,.16));
+  box-shadow:0 8px 26px -10px rgba(94,234,212,.9),inset 0 1px 0 rgba(255,255,255,.3)}
+.hint{font-size:12.5px;color:var(--dim);margin:8px 0;line-height:1.65}
+.swipe{position:relative;touch-action:pan-y}
+/* —— 团名 chip —— */
+.gsel{display:flex;gap:8px;overflow-x:auto;padding:6px 0 9px;scrollbar-width:none}
+.gsel::-webkit-scrollbar{display:none}
+.gsel button{flex:0 0 auto;border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:6px 14px;font-size:13px;
+  color:rgba(147,161,177,.95);background:rgba(255,255,255,.05);
+  backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);
+  transition:transform .32s var(--spring),color .3s,background .4s,box-shadow .45s,border-color .4s}
+.gsel button:active{transform:scale(.92)}
+.gsel button.on{color:#04120f;font-weight:750;border-color:transparent;
+  background:linear-gradient(135deg,#7dd3fc,#5eead4 55%,#a7f3d0);
+  box-shadow:0 10px 28px -8px rgba(94,234,212,.95),inset 0 1px 0 rgba(255,255,255,.6)}
+/* —— 图例 —— */
+.legend{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:10px}
+.legend button{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.11);border-radius:999px;
+  color:var(--dim);font-size:11.5px;padding:4px 10px;display:flex;align-items:center;gap:6px;
+  transition:transform .3s var(--spring),opacity .3s,color .3s,background .3s}
+.legend button:active{transform:scale(.93)}
+.legend button i{width:8px;height:8px;border-radius:50%;display:inline-block;box-shadow:0 0 10px currentColor}
+.legend button.off{opacity:.34;text-decoration:line-through}
+/* —— 图表 —— */
+.chartcard{padding:12px 9px 6px;margin:12px 0}
+.chartcard svg{width:100%;height:auto;display:block;touch-action:pan-y;overflow:visible}
+.ln{transition:stroke-dashoffset 1.15s var(--ease)}
+.dt{transform-box:fill-box;transform-origin:center;animation:pop .55s var(--spring) both}
+@keyframes pop{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+.dotlab{animation:fadeUp .6s var(--ease) both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.pickbox{margin-top:10px}
+.pickbox .pk{display:flex;justify-content:space-between;gap:8px;padding:9px 3px;font-size:13.5px;
+  border-bottom:1px solid rgba(255,255,255,.06);transition:background .25s}
+.pickbox .pk:last-child{border-bottom:0}
+.pickbox .pk:active{background:rgba(255,255,255,.05)}
+.pickbox .pk b{font-variant-numeric:tabular-nums;letter-spacing:.01em}
+/* —— 概览 KPI —— */
+.ovkpi{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 6px}
+.ovkpi .tile{position:relative;overflow:hidden;border-radius:18px;padding:13px 14px;
+  background:linear-gradient(155deg,rgba(255,255,255,.12),rgba(255,255,255,.03));
+  border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(20px) saturate(180%);
+  -webkit-backdrop-filter:blur(20px) saturate(180%);
+  box-shadow:0 18px 40px -22px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.24);
+  animation:rise .7s var(--ease) both}
+.ovkpi .tile:nth-child(2){animation-delay:.06s}
+.ovkpi .tile:nth-child(3){animation-delay:.12s;grid-column:span 2}
+.ovkpi .k{font-size:11px;letter-spacing:.14em;color:rgba(147,161,177,.95);text-transform:uppercase}
+.ovkpi .v{font-size:19px;font-weight:800;margin-top:5px;letter-spacing:-.02em;
+  background:linear-gradient(120deg,#eaf7f4,#7dd3fc);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ovkpi .s{font-size:13px;color:#9fb0c1;margin-top:2px;font-variant-numeric:tabular-nums}
+/* —— 详情卡 —— */
+.detail{margin-top:12px}
+.detail .big{font-size:27px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em;
+  background:linear-gradient(120deg,#eaf7f4,#5eead4);-webkit-background-clip:text;background-clip:text;color:transparent}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.chip{font-size:12.5px;padding:4px 10px;border-radius:9px;color:rgba(200,214,228,.9);
+  background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.1);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.chip b{color:#eaf7f4}
+.chip.miss{opacity:.4;text-decoration:line-through}
+svg.trend{width:100%;height:96px;display:block}
+.focusbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 2px 0}
+.focusbar .fb{font-size:12.5px;color:var(--ice);padding:4px 10px;border-radius:999px;
+  background:rgba(125,211,252,.1);border:1px solid rgba(125,211,252,.24)}
+/* —— 新闻 —— */
+.news-filter{display:flex;gap:7px;overflow-x:auto;padding:3px 0 8px;scrollbar-width:none}
+.news-filter::-webkit-scrollbar{display:none}
+.news-filter button{flex:0 0 auto;font-size:12.5px;padding:6px 13px;border-radius:999px;color:var(--dim);
+  border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.045);backdrop-filter:blur(14px);
+  transition:transform .3s var(--spring),color .3s,background .35s,box-shadow .4s}
+.news-filter button:active{transform:scale(.93)}
+.news-filter button.on{color:#04120f;font-weight:700;border-color:transparent;
+  background:linear-gradient(135deg,#7dd3fc,#5eead4);box-shadow:0 8px 24px -10px rgba(94,234,212,.95)}
+.ncard{position:relative;overflow:hidden;contain:paint;border-radius:20px;padding:14px 15px;margin:12px 0;
+  background:linear-gradient(155deg,rgba(255,255,255,.1),rgba(255,255,255,.025) 55%),rgba(14,20,27,.46);
+  backdrop-filter:blur(15px) saturate(170%);-webkit-backdrop-filter:blur(15px) saturate(170%);
+  border:1px solid rgba(255,255,255,.12);
+  box-shadow:0 20px 44px -24px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,255,255,.2);
+  animation:rise .6s var(--ease) both}
+.ncard.red{border-left:2px solid rgba(94,234,212,.85)}
+.ncard.black{border-left:2px solid rgba(251,113,133,.85)}
+.ncard .top{display:flex;align-items:center;gap:8px;margin-bottom:7px;flex-wrap:wrap}
+.tag{font-size:11.5px;padding:3px 9px;border-radius:7px;background:rgba(255,255,255,.07);color:var(--dim);
+  border:1px solid rgba(255,255,255,.08)}
+.tag.g{color:#f9a8d4;border-color:rgba(244,114,182,.32);background:rgba(244,114,182,.1)}
+.ncard .zh{font-size:15.5px;font-weight:750;line-height:1.55;letter-spacing:-.005em}
+.ncard .sum{font-size:13.5px;color:#b7c5d4;margin:7px 0 0;line-height:1.7}
+.ncard .ko{font-size:12px;color:var(--dim);margin-top:8px;display:-webkit-box;-webkit-line-clamp:2;
+  -webkit-box-orient:vertical;overflow:hidden}
+.ncard.open .ko{-webkit-line-clamp:unset}
+.ncard .foot{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:12px;color:var(--dim)}
+.ncard .more{color:var(--ice);font-size:12.5px}
+.also{margin:9px 0 0;padding:9px 11px;background:rgba(8,12,17,.55);border-radius:12px;font-size:12.5px;color:var(--dim);
+  border:1px solid rgba(255,255,255,.06)}
+.also div{margin:5px 0}
+/* —— 表格 —— */
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:9px 7px;text-align:left;border-bottom:1px solid rgba(255,255,255,.06)}
+th{color:#a7d8d1;font-weight:650;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+td.num{font-variant-numeric:tabular-nums;text-align:right}
+.tbl-wrap{max-height:330px;overflow:auto;border:1px solid rgba(255,255,255,.1);border-radius:16px;
+  background:rgba(10,14,19,.42);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.tbl-wrap table{min-width:0;table-layout:fixed}
+.tbl-wrap th,.tbl-wrap td{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tbl-wrap th:nth-child(1),.tbl-wrap td:nth-child(1){width:38px}
+.tbl-wrap th:nth-child(2),.tbl-wrap td:nth-child(2){width:54%}
+.more-btn{display:block;width:100%;margin:10px 0 2px;padding:11px;border-radius:14px;font-size:13.5px;
+  color:#d9f5f0;border:1px solid rgba(94,234,212,.35);
+  background:linear-gradient(135deg,rgba(94,234,212,.2),rgba(125,211,252,.12));
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  box-shadow:0 12px 30px -16px rgba(94,234,212,.9),inset 0 1px 0 rgba(255,255,255,.22);
+  transition:transform .3s var(--spring),box-shadow .4s}
+.more-btn:active{transform:scale(.97)}
+/* —— 抽屉 —— */
+.sheet-mask{position:fixed;inset:0;background:rgba(3,6,9,.55);opacity:0;pointer-events:none;z-index:59;
+  transition:opacity .5s var(--ease);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.sheet-mask.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:60;transform:translateY(114%);
+  transition:transform .68s var(--spring);padding:10px 18px calc(26px + env(safe-area-inset-bottom));
+  max-height:84vh;overflow:auto;border-radius:30px 30px 0 0;
+  background:linear-gradient(165deg,rgba(255,255,255,.13),rgba(255,255,255,.03) 40%),rgba(11,16,22,.72);
+  backdrop-filter:blur(34px) saturate(190%);-webkit-backdrop-filter:blur(34px) saturate(190%);
+  border:1px solid rgba(255,255,255,.16);border-bottom:0;
+  box-shadow:0 -30px 80px -30px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,255,255,.28)}
+.sheet.on{transform:translateY(0)}
+.sheet.drag{transition:none}
+.sheet .grab{width:46px;height:5px;border-radius:99px;background:rgba(255,255,255,.26);margin:6px auto 16px}
+.sheet h3{margin:2px 0 3px;font-size:22px;font-weight:800;letter-spacing:-.02em;color:#f2fbf9}
+.sheet .sub{font-size:12.5px;color:var(--dim);margin-bottom:14px}
+.sheet .x{position:absolute;right:16px;top:18px;width:32px;height:32px;border-radius:50%;
+  background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.14);color:#c8d6e4;font-size:14px;line-height:1;
+  backdrop-filter:blur(14px);transition:transform .35s var(--spring)}
+.sheet .x:active{transform:scale(.9)}
+.sheet .row{display:flex;justify-content:space-between;padding:10px 2px;font-size:13.5px;
+  border-bottom:1px solid rgba(255,255,255,.06)}
+.sheet .row:last-child{border-bottom:0}
+.sheet .kpi{display:flex;gap:9px;margin:6px 0 14px}
+.sheet .kpi>div{flex:1;border-radius:18px;padding:11px 12px;
+  background:linear-gradient(160deg,rgba(255,255,255,.11),rgba(255,255,255,.025));
+  border:1px solid rgba(255,255,255,.13);box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+.sheet .kpi .l{font-size:11px;color:var(--dim);letter-spacing:.02em}
+.sheet .kpi .v{font-size:20px;font-weight:780;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+/* —— Toast —— */
+.toast{position:fixed;left:50%;bottom:34px;transform:translate(-50%,18px);z-index:80;
+  padding:10px 18px;border-radius:999px;font-size:13px;color:#eaf7f4;opacity:0;pointer-events:none;
+  background:rgba(14,20,27,.72);border:1px solid rgba(255,255,255,.16);
+  backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);
+  box-shadow:0 18px 40px -18px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.25);
+  transition:opacity .38s var(--ease),transform .45s var(--spring)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.001ms !important;transition-duration:.001ms !important}}
+
+#tblBox.tbl-wrap table{table-layout:auto}
+#tblBox.tbl-wrap th,#tblBox.tbl-wrap td{white-space:normal;overflow:visible;text-overflow:clip;width:auto;padding:10px 6px}
+#tblBox.tbl-wrap th:nth-child(1),#tblBox.tbl-wrap td:nth-child(1){width:30px;text-align:center}
+#tblBox.tbl-wrap td{font-size:12.5px;line-height:1.55}
+#tblBox{max-height:none;overflow-x:auto;-webkit-overflow-scrolling:touch}
+#tblBox table{min-width:max-content}
+#tblBox th{white-space:nowrap;font-size:11.5px;letter-spacing:.02em}
+#tblBox td:nth-child(1),#tblBox th:nth-child(1){position:sticky;left:0;z-index:2;background:rgba(16,23,30,.97)}
+#tblBox td:nth-child(2),#tblBox th:nth-child(2){position:sticky;left:32px;z-index:2;background:rgba(16,23,30,.97);box-shadow:6px 0 12px -8px rgba(0,0,0,.9)}
+.tblhint{font-size:11.5px;color:#7f8d9c;margin:2px 0 8px}
+.rowcard{padding:13px 2px;border-bottom:1px solid rgba(255,255,255,.055)}
+.rowcard:last-child{border-bottom:0}
+.rowcard .hd{display:flex;gap:8px;align-items:baseline;font-size:14.5px;margin-bottom:7px}
+.rowcard .hd em{font-style:normal;font-size:12px;color:#5eead4;font-variant-numeric:tabular-nums;flex:0 0 26px}
+.rowcard .hd b{color:#eaf7f4}
+.rowcard .hd span{color:#9fb0c0;font-size:13px}
+.rowcard .kv{display:flex;justify-content:space-between;gap:14px;padding:3.5px 0;font-size:12.5px;line-height:1.5}
+.rowcard .kv i{font-style:normal;color:#7f8d9c;flex:0 0 auto;max-width:42%}
+.rowcard .kv b{font-weight:600;color:#dbe7f0;text-align:right;min-width:0}
+.empty{border-radius:18px;padding:18px 16px;margin:12px 0;font-size:13.5px;color:#a9b8c7;line-height:1.85;
+  background:linear-gradient(155deg,rgba(255,255,255,.075),rgba(255,255,255,.018));border:1px solid rgba(255,255,255,.12)}
+.empty b{color:#eaf7f4}
+.pklist{display:flex;flex-direction:column}
+.pk{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:11px 4px;font-size:13.5px;
+  border-bottom:1px solid rgba(255,255,255,.055);cursor:pointer;transition:background .18s}
+.pk:last-child{border-bottom:0}
+.pk:active{background:rgba(255,255,255,.045)}
+.pk span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.pk b{flex:0 0 auto;font-variant-numeric:tabular-nums;margin-left:10px}
+
+/* ===== 玻璃交互层 v1 ===== */
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+button,a,.btn,.chip,.pk,.legend button,.seg button,.row,.gsel button{touch-action:manipulation;cursor:pointer}
+.panel{overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch}
+
+/* —— 触屏：热区、按下反馈、滚动惯性 —— */
+@media (hover:none){
+  nav button{min-height:44px;padding-top:11px;padding-bottom:11px}
+  .seg button{min-height:42px;padding:10px 16px;font-size:14px}
+  .gsel button{min-height:38px;padding:8px 15px}
+  .legend button{min-height:34px;padding:6px 11px}
+  .news-filter button{min-height:38px;padding:9px 15px}
+  .btn,.more-btn{min-height:42px;display:inline-flex;align-items:center;justify-content:center}
+  .pk{padding:13px 4px}
+  .pickbox .pk:active,.pk:active{background:rgba(255,255,255,.07);border-radius:10px}
+  .card:active,.ncard:active,.tile:active{transform:scale(.994)}
+  .btn:active,.seg button:active,.gsel button:active,.legend button:active,.more-btn:active{transform:scale(.95)}
+  .chartcard svg{touch-action:pan-y}
+}
+
+/* —— 鼠标：玻璃抬升、跟随高光、边缘发光 —— */
+@media (hover:hover) and (pointer:fine){
+  .card,.ncard,.tile,.pk,.btn,.more-btn,.seg button,.legend button,.gsel button,nav button{
+    position:relative;isolation:isolate}
+  .card,.ncard,.tile{
+    transition:transform .5s var(--spring),box-shadow .55s var(--ease),
+      border-color .45s var(--ease),background .5s var(--ease)}
+  .card:hover,.ncard:hover,.tile:hover{
+    transform:translateY(-3px);
+    border-color:rgba(255,255,255,.30);
+    box-shadow:0 34px 68px -30px rgba(0,0,0,.96),
+      0 0 0 1px rgba(94,234,212,.20),
+      0 0 38px -12px rgba(94,234,212,.40),
+      inset 0 1px 0 rgba(255,255,255,.34)}
+  .btn:hover,.more-btn:hover,.seg button:hover,.legend button:hover,.gsel button:hover,nav button:hover{
+    transform:translateY(-1px);
+    border-color:rgba(94,234,212,.42)}
+  .btn:hover,.more-btn:hover{box-shadow:0 16px 34px -18px rgba(94,234,212,.9)}
+  .row:hover{background:rgba(255,255,255,.035);border-radius:12px}
+  .card.press,.ncard.press,.tile.press{transform:scale(.988) translateY(-1px)}
+  .btn.press,.seg button.press,.gsel button.press,.legend button.press{transform:scale(.94)}
+}
+
+/* 跟随指针的玻璃高光 */
+.gfx{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0;opacity:0;
+  transition:opacity .52s var(--ease);
+  background:
+    radial-gradient(300px 210px at var(--mx,50%) var(--my,50%),
+      rgba(255,255,255,.20),rgba(125,211,252,.13) 32%,rgba(94,234,212,.07) 52%,transparent 70%),
+    radial-gradient(120px 90px at var(--mx,50%) var(--my,50%),
+      rgba(255,255,255,.16),transparent 72%)}
+.gfx.on{opacity:1}
+.card>.gfx,.ncard>.gfx,.tile>.gfx{z-index:0}
+.card>*:not(.gfx),.ncard>*:not(.gfx),.tile>*:not(.gfx){position:relative;z-index:1}
+
+/* 按下涟漪 */
+.rip{position:absolute;width:18px;height:18px;border-radius:50%;pointer-events:none;z-index:3;
+  transform:translate(-50%,-50%) scale(0);
+  background:radial-gradient(circle,rgba(255,255,255,.55),rgba(94,234,212,.38) 42%,rgba(94,234,212,0) 72%);
+  animation:ripOut .66s var(--ease) forwards}
+@keyframes ripOut{60%{opacity:.9}100%{transform:translate(-50%,-50%) scale(13);opacity:0}}
+
+/* —— 桌面：正文居中成栏，图表不随屏宽无限放大 —— */
+@media (min-width:900px){
+  header{max-width:860px;margin:0 auto;padding:30px 24px 8px}
+  nav{width:fit-content;max-width:860px;margin:0 auto;justify-content:center}
+  .panel{max-width:100%;padding-left:max(24px,calc(50% - 430px));padding-right:max(24px,calc(50% - 430px))}
+  .chartcard{max-width:660px;margin-left:auto;margin-right:auto}
+  .tbl-wrap{max-height:440px}
+  .sheet{width:min(600px,100%);left:50%;right:auto;transform:translate(-50%,114%)}
+  .sheet.on{transform:translate(-50%,0)}
+  .toast{left:50%}
+  body{overflow-y:auto}
+  .deck, #deck{will-change:transform}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .gfx,.rip{display:none}
+}
+</style></head><body>
+<header>
+  <h1><span>K-Pulse 周报 · 第 3 期</span>｜五代 / 六代</h1>
+  <div class="meta">截止 2026-12-06 · 第 3 期 · 八源（五源＋Circle＋Spotify＋Apple） · 点曲线读数，左右滑动切分区</div>
+  <div class="badge" id="badge">八源口径 · 与上期源数不同</div>
+</header>
+<nav id="nav"></nav>
+<div id="deck"></div>
+<div class="toast" id="toast"></div>
+<div class="sheet-mask" id="sheetMask"></div>
+<div class="sheet" id="sheet"><div class="grab"></div><button class="x" id="sheetX">✕</button><div id="sheetBody"></div></div>
+<script>
+const D = {"day": "2026-12-06", "no": 3, "src": "第 3 期 · 八源（五源＋Circle＋Spotify＋Apple）", "schema": "B", "note": "上期为五源口径、本期为八源且旧权重已作废，两期不可直接连线比较。", "groups": [{"g": "A2O", "gen": 6, "title": "NEON", "score": 0.9763, "prev": null, "delta": null, "cov": 8, "pr": {"melon": 5, "genie": 4, "flo": 5, "vibe": 4, "bugs": 3, "circle_kr": 2, "spotify_kr": 3, "apple_kr": 2}, "stream": 16137065.0}, {"g": "ILLIT", "gen": 6, "title": "You're Under Arrest", "score": 0.9613, "prev": null, "delta": null, "cov": 8, "pr": {"melon": 3, "genie": 3, "flo": 10, "vibe": 3, "bugs": 4, "circle_kr": 4, "spotify_kr": 2, "apple_kr": 1}, "stream": 14951157.0}, {"g": "RESCENE", "gen": 6, "title": "With", "score": 0.9348, "prev": null, "delta": null, "cov": 8, "pr": {"melon": 4, "genie": 8, "flo": 14, "vibe": 6, "bugs": 6, "circle_kr": 3, "spotify_kr": 5, "apple_kr": 5}, "stream": 15620781.0}, {"g": "ATEEZ", "gen": 5, "title": "BAD", "score": 0.8601, "prev": null, "delta": null, "cov": 8, "pr": {"melon": 17, "genie": 12, "flo": 19, "vibe": 9, "bugs": 14, "circle_kr": 15, "spotify_kr": 16, "apple_kr": 26}, "stream": 7966053.0}, {"g": "IVE", "gen": 5, "title": "Looks Can Kill", "score": 0.8307, "prev": null, "delta": null, "cov": 8, "pr": {"melon": 15, "genie": 14, "flo": 37, "vibe": 13, "bugs": 15, "circle_kr": 14, "spotify_kr": 23, "apple_kr": 33}, "stream": 8093972.0}, {"g": "CORTIS", "gen": 6, "title": "REDRED", "score": 0.7562, "prev": null, "delta": null, "cov": 8, "pr": {"melon": 16, "genie": 13, "flo": 22, "vibe": 12, "bugs": 23, "circle_kr": 12, "spotify_kr": 8, "apple_kr": 6}, "stream": 8518799.0}, {"g": "aespa", "gen": 5, "title": "LEMONADE", "score": 0.6307, "prev": null, "delta": null, "cov": 8, "pr": {"melon": 37, "genie": 33, "flo": 67, "vibe": 46, "bugs": 30, "circle_kr": 28, "spotify_kr": 25, "apple_kr": 23}, "stream": 5706326.0}, {"g": "Hearts2Hearts", "gen": 6, "title": "RUDE!", "score": 0.5037, "prev": null, "delta": null, "cov": 8, "pr": {"melon": 38, "genie": 49, "flo": 71, "vibe": 38, "bugs": 64, "circle_kr": 24, "spotify_kr": 18, "apple_kr": 10}, "stream": 6188684.0}, {"g": "TOMORROW X TOGETHER", "gen": 5, "title": "Angel Bite", "score": 0.3574, "prev": null, "delta": null, "cov": 5, "pr": {"melon": 86, "genie": null, "flo": null, "vibe": null, "bugs": 55, "circle_kr": 25, "spotify_kr": 26, "apple_kr": 13}, "stream": 6023364.0}, {"g": "NMIXX", "gen": 5, "title": "Heavy Serenade", "score": 0.3391, "prev": null, "delta": null, "cov": 7, "pr": {"melon": 48, "genie": null, "flo": 66, "vibe": 59, "bugs": 87, "circle_kr": 50, "spotify_kr": 84, "apple_kr": 84}, "stream": 4188987.0}, {"g": "ALLDAY PROJECT", "gen": 6, "title": "CRASH", "score": 0.2872, "prev": null, "delta": null, "cov": 7, "pr": {"melon": 79, "genie": null, "flo": 79, "vibe": 41, "bugs": 46, "circle_kr": 39, "spotify_kr": 50, "apple_kr": 68}, "stream": 4680776.0}, {"g": "KiiiKiii", "gen": 6, "title": "404", "score": 0.2846, "prev": null, "delta": null, "cov": 7, "pr": {"melon": 65, "genie": null, "flo": 87, "vibe": 65, "bugs": 78, "circle_kr": 41, "spotify_kr": 31, "apple_kr": 31}, "stream": 4637621.0}, {"g": "PLAVE", "gen": 6, "title": "Star Trace", "score": 0.2612, "prev": null, "delta": null, "cov": 5, "pr": {"melon": 83, "genie": 36, "flo": 3, "vibe": null, "bugs": null, "circle_kr": 103, "spotify_kr": 58}, "stream": 2333829.0}, {"g": "ENHYPEN", "gen": 5, "title": "I Want You", "score": 0.1782, "prev": null, "delta": null, "cov": 2, "pr": {"melon": null, "genie": null, "flo": null, "vibe": null, "bugs": null, "circle_kr": 27, "spotify_kr": 156}, "stream": 5725524.0}, {"g": "NewJeans", "gen": 5, "title": "Ditto", "score": 0.1645, "prev": null, "delta": null, "cov": 3, "pr": {"melon": null, "genie": null, "flo": null, "vibe": null, "bugs": 36, "circle_kr": 100, "spotify_kr": 67}, "stream": 2373751.0}, {"g": "TWS", "gen": 6, "title": "첫 만남은 계획대로 되지 않아", "score": 0.1382, "prev": null, "delta": null, "cov": 3, "pr": {"melon": 77, "genie": null, "flo": null, "vibe": null, "bugs": 61, "circle_kr": 88}, "stream": 2864420.0}, {"g": "fromis_9", "gen": 5, "title": "Vitamin ME", "score": 0.0459, "prev": null, "delta": null, "cov": 1, "pr": {"melon": null, "genie": null, "flo": null, "vibe": null, "bugs": null, "circle_kr": 156}, "stream": 1655830.0}, {"g": "BOYNEXTDOOR", "gen": 6, "title": "Only Today I LOVE YOU", "score": 0.0449, "prev": null, "delta": null, "cov": 1, "pr": {"melon": null, "genie": null, "flo": null, "vibe": null, "bugs": null, "circle_kr": 93}, "stream": 2789006.0}, {"g": "izna", "gen": 6, "title": "SIGN", "score": 0.0353, "prev": null, "delta": null, "cov": 2, "pr": {"melon": null, "genie": null, "flo": null, "vibe": null, "bugs": null, "circle_kr": 174, "spotify_kr": 125}, "stream": 1546769.0}, {"g": "RIIZE", "gen": 6, "title": "Insomnia", "score": 0.0311, "prev": null, "delta": null, "cov": 1, "pr": {"melon": null, "genie": null, "flo": null, "vibe": null, "bugs": null, "circle_kr": 133}, "stream": 1927632.0}], "g5": ["ATEEZ", "IVE", "aespa", "TOMORROW X TOGETHER", "NMIXX", "ENHYPEN", "NewJeans", "fromis_9"], "g6": ["A2O", "ILLIT", "RESCENE", "CORTIS", "Hearts2Hearts", "ALLDAY PROJECT", "KiiiKiii", "PLAVE", "TWS", "BOYNEXTDOOR", "izna", "RIIZE"], "plats": [{"k": "melon", "cn": "Melon"}, {"k": "genie", "cn": "Genie"}, {"k": "bugs", "cn": "Bugs"}, {"k": "flo", "cn": "FLO"}, {"k": "vibe", "cn": "VIBE"}, {"k": "circle_kr", "cn": "Circle"}, {"k": "spotify_kr", "cn": "Spotify"}, {"k": "apple_kr", "cn": "Apple"}], "three": [{"k": "六代领先，但真实差距远小于首版", "v": "八源口径：六代榜首 A2O《NEON》0.976，五代榜首 ATEEZ《BAD》0.860，分差 0.12（v1.0 曾算出 0.43，属口径失真）", "s": "高（八源交叉）"}, {"k": "本周最大异动", "v": "ATEEZ《Drip》Circle 数字由 #94 → #9（+242.3%），但属版本重发+专辑活动叠加，非自然增长", "s": "高（可溯源版本）"}, {"k": "TXT 全球第一、韩国本土失速", "v": "《Angel Bite》全球分 0.826 排第一，但 Circle 数字 #5 → #25（−56.7%），两极分化", "s": "高（三指标齐全）"}], "news_a": [{"no": "8.1", "t": "AAA 2026 大赏揭晓（12-05/06，高雄国家体育场，Disney+ 直播）", "p": "六代与五代团体几乎\"分包\"了大赏： ATEEZ：Album of the Year 大赏（连续两年） + Best Artist + San 获 Global Hot Trend。 RIIZE：Stage of the Year 大赏 + Listeners' Choice + Wonbin 获 Asia Celebrity。来源：asiaartistawards.com 官方结果页。 ITZY：Music Icon of the Year 大赏。 TXT：连准（연준）Best Musician（Solo）+ Grand Presence of K-pop。", "src": "starnewskorea.com 2026-12-05 现场报道", "note": ""}, {"no": "8.2", "t": "ENHYPEN《THE SIN : PARALLEL WORLD》回归首周", "p": "11-23 发行 spin-off 单曲，Hanteo 首日 708,868 张，Circle W48 770,244（多版本合并 844,744，专辑榜第 1）。 12-04《Music Bank》以《I Want You》拿下首个一位；《THE SIN》系列累计突破 550 万张。 日本：Oricon 单曲日榜 11-27 首日 105,522 居首，并在东京巨蛋开唱。", "src": "allkpop 11-26、chosun.com 12-05、MBC／tvdaily 放送结果", "note": ""}, {"no": "8.3", "t": "ILLIT 达成音乐放送 5 冠", "p": "12-05《Show! Music Core》以《체포하겠어（You're Under Arrest）》一位，累计 5 冠。该曲同时进 Billboard Global 200 / Global（除美）连续 5 周（12-05 榜），Oricon 周流媒榜（11-23–29）连续 5 周。", "src": "Billboard 榜单页、Oricon News", "note": ""}, {"no": "8.4", "t": "ATEEZ《Drip》版本重发引发榜单跃升", "p": "《Drip (IÖN Ver.)》11-23 发行，《Drip》Circle 数字由 #94 → #9（+242.3%）。这是本周最大单项异动，但不是\"自然爆红\"——版本重发 + 专辑活动期的叠加效应，详见 §十 A-1。", "src": "", "note": ""}, {"no": "8.5", "t": "12 月后续日程（已定档）", "p": "| 日期 | 事件 | 置信度 | |---|---|---| | 12-09 | NMIXX 日本出道（五代，日本市场） | 中（kprofiles／theidol.ai 一致） | | 12-14 | ZEROBASEONE 金智雄 solo | 中 | | 12-18 | H//PE Princess 出道 | 中 | | 2027-01-18 | ZEROBASEONE 回归 | 中 | | 2027-01-27 | tripleS 日本回归 | 中 | | Q4 2026（未定档） | ITZY／TWICE／CORTIS 回归 | 低（仅\"Q4\"表述，无具体日期） | 12-01/02 的 EXO-KASE（카이×세훈）小分队出道、D.O. 单曲，11-30 T…", "src": "", "note": ""}], "news_b": [], "tables": {"gl5": {"head": ["#", "团体", "作品", "全球分", "Circle 全球位次", "YouTube 周播放", "Spotify KR 位次/流媒", "置信度"], "rows": [["1", "TOMORROW X TOGETHER", "Angel Bite", "0.826", "#11", "#26／1,319.9 万", "#26／35,739", "高（3/3）"], ["2", "ATEEZ", "BAD", "0.766", "#10", "—", "#16／44,367", "中（2/3）"], ["3", "IVE", "Looks Can Kill", "0.686", "#15", "—", "#23／37,771", "中（2/3）"], ["4", "aespa", "LEMONADE", "0.669", "#16", "—", "#25／36,130", "中（2/3）"], ["5", "ATEEZ", "Drip", "0.605", "#17", "—", "#117／16,122", "中（2/3）"], ["6", "aespa", "Whiplash", "0.365", "#36", "—", "#91／17,464", "中（2/3）"], ["7", "ENHYPEN", "I Want You", "0.332", "#38", "—", "#156／14,439", "中（2/3）"], ["8", "NewJeans", "Ditto", "0.282", "#43", "—", "#67／20,151", "中（2/3）"], ["9", "NMIXX", "Heavy Serenade", "0.046", "#101", "—", "#84／18,196", "中（2/3）"], ["10", "NMIXX", "Blue Valentine", "0.041", "#146", "—", "#120／16,022", "中（2/3）"]]}, "kr5": {"head": ["#", "团体", "作品", "本土分", "覆盖", "Melon", "Genie", "Bugs", "FLO", "VIBE", "Circle", "Apple", "Spotify KR"], "rows": [["1", "ATEEZ", "BAD", "0.860", "8/8", "#17", "#12", "#14", "#19", "#9", "#15", "#26", "#16"], ["2", "IVE", "Looks Can Kill", "0.831", "8/8", "#15", "#14", "#15", "#37", "#13", "#14", "#33", "#23"], ["3", "aespa", "LEMONADE", "0.631", "8/8", "#37", "#33", "#30", "#67", "#46", "#28", "#23", "#25"], ["4", "ATEEZ", "Drip ⚠️", "0.405", "5/8", "—", "—", "#27", "#90", "#61", "#9", "—", "#117"], ["5", "TOMORROW X TOGETHER", "Angel Bite", "0.357", "5/8", "#86", "—", "#55", "—", "—", "#25", "#13", "#26"], ["6", "NMIXX", "Heavy Serenade", "0.339", "7/8", "#48", "—", "#87", "#66", "#59", "#50", "#84", "#84"], ["7", "aespa", "Whiplash", "0.308", "7/8", "#70", "—", "#75", "#88", "#57", "#56", "#51", "#91"], ["8", "IVE", "BANG BANG", "0.294", "6/8", "#66", "—", "#68", "#80", "#45", "#63", "—", "#131"], ["9", "NMIXX", "Blue Valentine", "0.290", "5/8", "#47", "—", "#70", "#82", "—", "#61", "—", "#120"], ["10", "ENHYPEN", "I Want You", "0.178", "2/8", "—", "—", "—", "—", "—", "#27", "—", "#156"]]}, "gl6": {"head": ["#", "团体", "作品", "全球分", "Circle 全球位次", "YouTube 周播放", "Spotify KR", "置信度"], "rows": [["1", "ILLIT", "You're Under Arrest", "0.871", "#3", "#51／894.6 万", "#2／90,933", "高（3/3）"], ["2", "CORTIS", "REDRED", "0.820", "#9", "—", "#8／60,580", "中（2/3）"], ["3", "ILLIT", "It's Me", "0.790", "#8", "#72／691.4 万", "#17／43,565", "高（3/3）"], ["4", "A2O", "NEON", "0.788", "#2", "#111／577.7 万", "#3／86,585", "高（3/3）"], ["5", "RESCENE", "With", "0.765", "#14", "—", "#5／64,016", "中（2/3）"], ["6", "Hearts2Hearts", "RUDE!", "0.661", "#18", "—", "#18／43,279", "中（2/3）"], ["7", "ILLIT", "Magnetic", "0.527", "#24", "—", "#64／20,583", "中（2/3）"], ["8", "RESCENE", "Inside Out", "0.480", "#34", "—", "#10／52,722", "中（2/3）"], ["9", "ILLIT", "NOT CUTE ANYMORE", "0.428", "#31", "—", "#104／16,986", "中（2/3）"], ["10", "RESCENE", "LOVE ATTACK", "0.298", "#49", "—", "#9／56,979", "中（2/3）"]]}, "kr6": {"head": ["#", "团体", "作品", "本土分", "覆盖", "Melon", "Genie", "Bugs", "FLO", "VIBE", "Circle", "Apple", "Spotify KR"], "rows": [["1", "A2O", "NEON", "0.976", "8/8", "#5", "#4", "#3", "#5", "#4", "#2", "#2", "#3"], ["2", "ILLIT", "You're Under Arrest", "0.961", "8/8", "#3", "#3", "#4", "#10", "#3", "#4", "#1", "#2"], ["3", "RESCENE", "With", "0.935", "8/8", "#4", "#8", "#6", "#14", "#6", "#3", "#5", "#5"], ["4", "RESCENE", "LOVE ATTACK", "0.829", "8/8", "#6", "#9", "#10", "#15", "#8", "#7", "#12", "#9"], ["5", "CORTIS", "REDRED", "0.756", "8/8", "#16", "#13", "#23", "#22", "#12", "#12", "#6", "#8"], ["6", "RESCENE", "Inside Out", "0.726", "8/8", "#9", "#37", "#16", "#40", "#24", "#10", "#8", "#10"], ["7", "ILLIT", "It's Me", "0.686", "8/8", "#23", "#16", "#20", "#35", "#17", "#18", "#14", "#17"], ["8", "RESCENE", "Deja Vu", "0.669", "8/8", "#10", "#21", "#28", "#44", "#31", "#16", "#37", "#21"], ["9", "RESCENE", "Pretty Girl", "0.579", "8/8", "#13", "#25", "#47", "#52", "#22", "#20", "#93", "#28"], ["10", "Hearts2Hearts", "RUDE!", "0.504", "8/8", "#38", "#49", "#64", "#71", "#38", "#24", "#10", "#18"]]}}, "anom": [{"id": "A-1", "t": "ATEEZ《Drip》#94 → #9（+242.3%）", "p": "事实：《Drip (IÖN Ver.)》11-23 发行；Circle 数字指数 274.1 万 → 938.2 万。｜判定：版本重发 + 专辑活动期叠加，非自然增长。同团《BAD》同期仅 #14→#15（几乎持平），可反证不是\"团体整体爆红\"。｜处置：进榜但加⚠️，影响力榜给 ATEEZ 第 1 时在正文说明驱动力来源。"}, {"id": "A-2", "t": "TXT《Angel Bite》Circle #5 → #25（−56.7%），但全球分仍第一", "p": "事实：指数 1,389.8 万 → 602.3 万；但 YouTube 周播放 1,319.9 万（全球视频榜 #26）仍是五代最高。｜判定：韩国本土收听衰减速度快于海外 MV 消费。属真实的两极化，不是数据错误。｜处置：两张榜分别呈现，不做\"综合排名\"。"}, {"id": "A-3", "t": "ATEEZ《UP》从 YouTube 周榜消失（上期 #1／3,380 万 → 本期 200 强外）", "p": "判定：未解释异常，置信度低。可能原因：①其 MV 在 11-27 后被重新上传/合并，kworb 跟踪 ID 变更；②上期读到的\"#1\"来自不同口径页面。｜处置：本期不给《UP》任何播放量数值，仅在\"新晋榜\"标\"待补\"。这一条我宁可留空，也不拿上期数字续命。"}, {"id": "A-4", "t": "aespa《KISS N TELL》日本发行回流", "p": "事实：日本迷你专辑（2026-07-23）主打，11-27 发英文版；Apple KR #7、Spotify KR #39，但 Circle 韩国数字榜无成绩。｜判定：进韩国本土榜第 1 是平台口径偏差，已加⚠️与完整说明。"}, {"id": "B-1", "t": "韩国五源已全部打通（v1.2 已解决）", "p": ""}, {"id": "B-2", "t": "六代 YouTube 频道累计结构性缺失", "p": ""}, {"id": "B-3", "t": "Circle W49（11/29–12/05）未发布", "p": ""}, {"id": "B-4", "t": "Circle 全球日榜 12-04／12-05 返回空值", "p": ""}, {"id": "B-5", "t": "Apple Music 日本接口返回 0 字节；Apple US Top100 中 K-pop 命中 0 条", "p": ""}, {"id": "B-6", "t": "A2O 出道日与代际归属存疑", "p": ""}], "infl": {"5": [["ATEEZ", "0.430"], ["ENHYPEN", "0.419"], ["aespa", "0.303"], ["IVE", "0.256"], ["NewJeans", "0.244"], ["TOMORROW X TOGETHER", "0.214"], ["NMIXX", "0.122"]], "6": [["CORTIS", "0.698"], ["ILLIT", "0.541"], ["RESCENE", "0.404"], ["Hearts2Hearts", "0.388"], ["izna", "0.322"], ["BOYNEXTDOOR", "0.252"], ["A2O", "0.246"], ["KiiiKiii", "0.231"], ["ALLDAY PROJECT", "0.200"], ["TWS", "0.046"]]}, "comparable": false, "hasScore": true, "trendNote": "上期为五源口径、本期为八源且旧权重已作废，两期不能直接连线。"};
+const TABS = ["概览","榜单","走势","新闻","明细"];
+let cur = 0;
+const nav = document.getElementById('nav'), deck = document.getElementById('deck');
+
+// ---------- 通用 ----------
+function h(s){return String(s==null?"":s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function toast(t){const el=document.getElementById('toast');el.textContent=t;el.classList.add('on');
+clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),1600)}
+function fmt(n){return n>=10000? (n/10000).toFixed(1)+'万' : n.toLocaleString()}
+
+// ---------- 分区 ----------
+const navPill=document.createElement('span');navPill.id='navPill';nav.appendChild(navPill);
+const navBtns=[];
+TABS.forEach((t,i)=>{const b=document.createElement('button');b.textContent=t;
+b.onclick=()=>go(i);nav.appendChild(b);navBtns.push(b)});
+TABS.forEach(t=>{const s=document.createElement('section');s.className='panel';deck.appendChild(s)});
+const panels=[...deck.children];
+function go(i){cur=Math.max(0,Math.min(TABS.length-1,i));
+deck.style.transform=`translate3d(${-cur*w()}px,0,0)`;
+navBtns.forEach((b,k)=>b.classList.toggle('on',k===cur));
+const b=navBtns[cur];
+if(b){navPill.style.width=b.offsetWidth+'px';
+  navPill.style.transform=`translate3d(${b.offsetLeft}px,0,0)`;
+  const nr=b.getBoundingClientRect(), pr=nav.getBoundingClientRect();
+  if(nr.left<pr.left+8||nr.right>pr.right-8)nav.scrollTo({left:b.offsetLeft-60,behavior:'smooth'})}
+panels.forEach((p,i)=>p.classList.toggle('act',i===cur));
+panels[cur].scrollTop=0;window.scrollTo({top:0,behavior:'smooth'})}
+panels[0].classList.add('act');
+requestAnimationFrame(()=>go(0));
+function w(){return deck.clientWidth||window.innerWidth}
+let sx=0,sy=0,dx=0,decided=false,horiz=false,moved=false,lastT=0,lastX=0,vel=0;
+document.addEventListener('touchstart',e=>{
+  const tg=e.target instanceof Element?e.target:null;
+  if(e.touches.length>1||(tg&&tg.closest('.sheet,.gsel,.seg,.news-filter,nav')))return;
+  const t=e.touches[0];sx=lastX=t.clientX;sy=t.clientY;dx=0;decided=false;horiz=false;moved=false;
+  lastT=performance.now();vel=0;
+},{passive:true});
+document.addEventListener('touchmove',e=>{
+  if(e.touches.length>1)return;
+  const t=e.touches[0],ddx=t.clientX-sx,ddy=t.clientY-sy;
+  if(!decided){
+    if(Math.abs(ddx)>7||Math.abs(ddy)>7){decided=true;horiz=Math.abs(ddx)>Math.abs(ddy)*1.15;
+      if(horiz)deck.classList.add('drag')}
+  }
+  if(!decided||!horiz)return;
+  e.preventDefault();
+  moved=true;
+  const now=performance.now(),dt=now-lastT;
+  if(dt>0){vel=(t.clientX-lastX)/dt;lastX=t.clientX;lastT=now}
+  let off=-cur*w()+ddx*0.92;
+  const min=-(TABS.length-1)*w(), max=0;
+  if(off>max)off=max+(off-max)*0.28;
+  if(off<min)off=min+(off-min)*0.28;
+  dx=off;
+  deck.style.transform=`translate3d(${off}px,0,0)`;
+},{passive:false});
+document.addEventListener('touchend',e=>{
+  if(!horiz||!decided){decided=false;return}
+  deck.classList.remove('drag');
+  const fast=Math.abs(vel)>0.45;
+  if(fast||Math.abs(dx+cur*w())>w()*0.22)go(cur+(vel<0||dx+cur*w()<0?1:-1));
+  else go(cur);
+  setTimeout(()=>{deck.classList.remove('drag')},0);
+  decided=false;horiz=false;
+},{passive:true});
+window.addEventListener('resize',()=>go(cur));
+
+const G = {}; D.groups.forEach(x=>G[x.g]=x);
+const gens = {'五代':D.g5,'六代':D.g6};
+const PAL2=['#5eead4','#60a5fa','#a78bfa','#f472b6','#fbbf24','#34d399','#f87171','#c4b5fd','#fb923c','#22d3ee'];
+function profSeries(gen,solo,limit){
+  const list = gens[gen].filter(g=>G[g]);
+  return list.map((g,i)=>({name:g,color:PAL2[i%PAL2.length],
+    vals:D.plats.map(p=>{const v=G[g].pr[p.k];return v==null?null:v}),
+    off: solo? g!==solo : i>=(limit||6)}));
+}
+
+const PAL=['#5eead4','#f97316','#a78bfa','#60a5fa','#f472b6','#fbbf24','#34d399','#f87171','#c4b5fd'];
+function fmtV(n){return n>=1e8?(n/1e8).toFixed(2)+'亿':n>=1e4?(n/1e4).toFixed(1)+'万':String(n)}
+function fmt3(v){return v==null?'—':v.toFixed(3)}
+let CH_UID=0;
+function drawChart(svg,opt){
+  const U='c'+(++CH_UID);
+  const W=380,H=250,L=38,R=12,T=18,B=30;
+  const labels=opt.labels,ser=opt.series;
+  let mn=opt.yMin,mx=opt.yMax;
+  if(mn==null||mx==null){
+    const all=[];ser.forEach(s=>s.vals.forEach(v=>{if(v!=null&&!s.off)all.push(v)}));
+    mn=Math.min(...all);mx=Math.max(...all);
+    if(opt.zero)mn=0;
+    if(mn===mx){mn=mn*0.95;mx=(mx||1)*1.05}
+    if(!opt.zero){const pad=(mx-mn)*0.12;mn=Math.max(0,mn-pad);mx=mx+pad}
+  }
+  const X=i=>labels.length===1?L+(W-L-R)/2:L+i*(W-L-R)/(labels.length-1);
+  const sq=opt.yScale==='sqrt';
+  const tv=v=>sq?Math.sqrt(Math.max(0,v)):v;
+  const Y=v=>{const t=(tv(v)-tv(mn))/((tv(mx)-tv(mn))||1);
+    return opt.flip? T+(1-t)*(H-T-B) : T+t*(H-T-B)};
+  // 渐变与光晕
+  let defs='<defs>';
+  ser.forEach((s,i)=>{
+    defs+=`<linearGradient id="${U}a${i}" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="${s.color}" stop-opacity=".34"/>
+      <stop offset="70%" stop-color="${s.color}" stop-opacity=".06"/>
+      <stop offset="100%" stop-color="${s.color}" stop-opacity="0"/></linearGradient>
+      <linearGradient id="${U}s${i}" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="${s.color}" stop-opacity=".72"/>
+      <stop offset="55%" stop-color="${s.color}"/>
+      <stop offset="100%" stop-color="${s.color}" stop-opacity=".92"/></linearGradient>`;
+  });
+  defs+=`<filter id="${U}g" x="-40%" y="-40%" width="180%" height="180%">
+    <feGaussianBlur stdDeviation="3.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>`;
+  let g='';
+  let tks;
+  if(sq){tks = opt.quad? [0,.0625,.25,.5625,1].map(f=>mx*f) : [1,3,10,30,100]}
+  else if(opt.intTick){tks=[];const st=Math.max(1,Math.round((mx-mn)/4));for(let v=Math.ceil(mn);v<=mx+0.001;v+=st)tks.push(v)}
+  else {tks=[0,1,2,3,4].map(k=>mn+(mx-mn)*k/4)}
+  for(let k=0;k<tks.length;k++){const t=tks[k],y=Y(t);
+    g+=`<line x1="${L}" y1="${y.toFixed(1)}" x2="${W-R}" y2="${y.toFixed(1)}" stroke="rgba(255,255,255,.065)" stroke-dasharray="2 7"/>
+      <text x="${L-7}" y="${(y+3.4).toFixed(1)}" fill="#7f8d9c" font-size="9" letter-spacing=".04em" text-anchor="end">${opt.yFmt?opt.yFmt(t):Math.round(t)}</text>`}
+  labels.forEach((lb,i)=>{g+=`<text x="${X(i).toFixed(1)}" y="${H-B+16}" fill="#7f8d9c" font-size="9" letter-spacing=".04em" text-anchor="${i===0?'start':(i===labels.length-1?'end':'middle')}">${h(lb)}</text>`});
+  let p='';
+  const visible=ser.filter(s=>!s.off);
+  const solo=visible.length===1;
+  ser.forEach((s,si)=>{
+    let d='',pts=[],seg=[];
+    s.vals.forEach((v,i)=>{if(v==null){if(seg.length>1)d+='M'+seg.join(' L');seg=[]}
+      else {seg.push(X(i).toFixed(1)+' '+Y(v).toFixed(1));pts.push([X(i),Y(v),i,v])}});
+    if(seg.length>1)d+='M'+seg.join(' L'); else if(seg.length===1)d+='M'+seg[0]+' L'+seg[0];
+    if(s.off){p+=`<path d="${d}" fill="none" stroke="${s.color}" stroke-width="1" opacity=".1" stroke-linecap="round"/>`;return}
+    if(solo&&pts.length>1){
+      const base=(H-B).toFixed(1);
+      p+=`<path d="${d} L${pts[pts.length-1][0].toFixed(1)} ${base} L${pts[0][0].toFixed(1)} ${base} Z" fill="url(#${U}a${si})" opacity=".9"/>`;
+    }
+    p+=`<path d="${d}" fill="none" stroke="${s.color}" stroke-width="5.5" opacity=".22" stroke-linecap="round" filter="url(#${U}g)"/>`;
+    p+=`<path class="ln" d="${d}" fill="none" stroke="url(#${U}s${si})" stroke-width="${solo?2.9:2.1}" stroke-linejoin="round" stroke-linecap="round"/>`;
+    if(opt.vlabel){
+      const V=s.vals, n=V.length, keep=new Set([0,n-1]);
+      for(let i=1;i<n-1;i++){if(V[i]==null)continue;
+        const a=V[i-1],b=V[i+1];
+        if(a!=null&&b!=null&&((V[i]-a)*(b-V[i])<=0))keep.add(i)}
+      let k=0;
+      [...keep].sort((x,y)=>x-y).forEach(i=>{const v=V[i];if(v==null)return;
+        const up=(k++%2===0);
+        p+=`<text class="dotlab" style="animation-delay:${520+i*55}ms" x="${(X(i)+(i===0?2:(i===n-1?-2:0))).toFixed(1)}" y="${(Y(v)+(up?-11:17)).toFixed(1)}" fill="${s.color}" font-size="10.5" font-weight="700" letter-spacing=".02em" text-anchor="${i===0?'start':(i===n-1?'end':'middle')}">${opt.vFmt?opt.vFmt(v):v}</text>`});
+    }
+    pts.forEach((q,idx)=>{const i=q[2];
+      p+=`<circle class="dt" style="animation-delay:${300+i*55}ms" cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="7" fill="${s.color}" opacity=".16"/>`;
+      p+=`<circle class="dt" style="animation-delay:${300+i*55}ms" cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="3.2" fill="#08100f" stroke="${s.color}" stroke-width="1.8"/>`;
+    });
+  });
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  svg.innerHTML=defs+g+p+`<line id="xh" x1="0" y1="${T}" x2="0" y2="${H-B}" stroke="#5eead4" stroke-width="1.2" stroke-dasharray="4 5" opacity="0"/>`;
+  [...svg.querySelectorAll('path.ln')].forEach(el=>{
+    el.setAttribute('pathLength','1');el.style.strokeDasharray='1';el.style.strokeDashoffset='1';
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{el.style.strokeDashoffset='0'}));
+  });
+  svg._g={X,Y,labels,W,H,L,R,T,B};
+}
+function legend(el,opt,redraw){
+  el.innerHTML=opt.series.map((s,i)=>`<button data-i="${i}" class="${s.off?'off':''}"><i style="background:${s.color}"></i>${h(s.name)}</button>`).join('');
+  [...el.children].forEach(b=>b.onclick=()=>{opt.series[+b.dataset.i].off=!opt.series[+b.dataset.i].off;redraw()});
+}
+function bindPick(svg,pick,valFmt,better,onPick){
+  svg.onclick=e=>{
+    const g=svg._g,opt=svg._opt;if(!g||!opt)return;
+    const rect=svg.getBoundingClientRect();
+    const px=(e.clientX-rect.left)/rect.width*g.W;
+    let best=0,bd=1e9;
+    g.labels.forEach((_,i)=>{const d=Math.abs(g.X(i)-px);if(d<bd){bd=d;best=i}});
+    const xh=svg.querySelector('#xh');
+    if(xh){xh.setAttribute('x1',g.X(best));xh.setAttribute('x2',g.X(best));xh.setAttribute('opacity','.85')}
+    const rows=opt.series.filter(s=>!s.off&&s.vals[best]!=null)
+      .map(s=>({n:s.name,v:s.vals[best],c:s.color}))
+      .sort((a,b)=>better?a.v-b.v:b.v-a.v);
+    pick.innerHTML=`<div class="hint" style="margin:0 0 4px">${h(g.labels[best])}：点图内其他位置可切换</div>`+
+      rows.map(r=>`<div class="pk" data-n="${h(r.n)}" style="cursor:pointer"><span style="display:flex;gap:6px;align-items:center"><i style="width:8px;height:8px;border-radius:2px;background:${r.c};display:inline-block"></i>${h(r.n)}</span><b style="color:${r.c}">${valFmt(r.v)}</b></div>`).join('')+
+      (onPick?'<div class="hint" style="margin:6px 0 0">点团名可只看该团</div>':'');
+    if(onPick)[...pick.querySelectorAll('.pk')].forEach(el=>el.onclick=()=>onPick(el.dataset.n));
+  };
+}
+
+
+// ---------- 概览 ----------
+panels[0].innerHTML = `
+  <h2>本期要点</h2>
+  ${D.three.length?`<div class="card"><div class="three">${D.three.map((t,i)=>`<div class="it"><div class="no">${i+1}</div>
+    <div class="tx"><b>${h(t.k)}</b>：${h(t.v)}<span style="display:block;margin-top:6px;font-size:11.5px;color:#7f8d9c">${h(t.s)}</span></div></div>`).join('')}</div></div>`
+  :`<div class="empty">本期 md 没有「速读」小节，要点见下方新闻与明细。</div>`}
+  <div class="note">口径：${h(D.src)}${D.note?'。'+h(D.note):''}</div>
+  <div id="ovKpi"></div>
+  <div class="hint">「榜单」是各平台位次曲线（#1 在最上）；「走势」看本期与上期同式分的位移；新闻按信源分档。</div>`;
+
+(function(){
+  const el=document.getElementById('ovKpi'); if(!el) return;
+  const six=D.g6.map(n=>G[n]).filter(Boolean), fiv=D.g5.map(n=>G[n]).filter(Boolean);
+  if(!six.length && !fiv.length){
+    el.innerHTML=`<div class="empty"><b>本期无逐团数值</b><br>${h(D.note||'')}<br>不拿文字位次凑成数值分。</div>`;
+    return;
+  }
+  const a=six[0]||fiv[0], b=six[1]||fiv[1]||{g:'—',score:0};
+  const gap=Math.abs((a.score||0)-(b.score||0)).toFixed(3);
+  const bestCov=[...D.groups].filter(x=>x.cov!=null).sort((x,y)=>y.cov-x.cov)[0]||{cov:0};
+  el.innerHTML=`<div class="ovkpi">
+    <div class="tile"><div class="k">六代头名</div><div class="v">${h(a.g)}</div><div class="s">${(a.score||0).toFixed(3)}</div></div>
+    <div class="tile"><div class="k">与次席之差</div><div class="v">${gap}</div><div class="s">${h(b.g)} ${(b.score||0).toFixed(3)}</div></div>
+    <div class="tile"><div class="k">最高覆盖</div><div class="v">${bestCov.cov}/8</div><div class="s">源数越多分越稳</div></div>
+  </div>`;
+})();
+
+// ---------- 榜单 ----------
+let bGen='六代', bSolo=null;
+panels[1].innerHTML = `
+  <h2>平台位次剖面</h2>
+  <div class="seg" id="genSeg"><button data-g="五代">五代</button><button data-g="六代" class="on">六代</button></div>
+  <div id="profWrap">
+    <div class="card chartcard"><svg id="chProf"></svg></div>
+    <div class="legend" id="lgProf"></div>
+    <div id="pkProf" class="pklist"></div>
+    <div class="hint">纵轴为位次（#1 在顶部），跨平台连线看「哪边强、哪边断档」；点团名可只看该团。</div>
+  </div>`;
+let segBtn=[...panels[1].querySelectorAll('#genSeg button')];
+segBtn.forEach(b=>b.onclick=()=>{bGen=b.dataset.g;bSolo=null;
+  segBtn.forEach(x=>x.classList.toggle('on',x.dataset.g===bGen));renderProf()});
+function renderProf(){
+  const wrap=document.getElementById('profWrap');
+  const list=gens[bGen].filter(g=>G[g]);
+  if(!list.length || !D.plats.length){
+    wrap.innerHTML=`<div class="empty"><b>本期没有逐平台位次落库</b><br>${h(D.note||'')}<br>榜单看「明细」页的原始表。</div>`;
+    return;
+  }
+  const ser=profSeries(bGen,bSolo,6);
+  const sv=document.getElementById('chProf');
+  sv._opt={labels:D.plats.map(p=>p.cn),series:ser,yScale:'sqrt',flip:false,
+    yMin:1,yMax:100,vlabel:!!bSolo,vlabelEnd:true,vFmt:v=>'#'+v,yFmt:v=>v<=1?'#1':('#'+Math.round(v))};
+  drawChart(sv,sv._opt);
+  bindPick(sv,document.getElementById('pkProf'),v=>'#'+v,true,g=>{bSolo=g;renderProf();toast('已只看 '+g)});
+  legend(document.getElementById('lgProf'),sv._opt,renderProf);
+}
+renderProf();
+
+// ---------- 走势 ----------
+let tGen='六代';
+panels[2].innerHTML = `<h2>本期 vs 上期</h2><div id="trendWrap"></div>`;
+function renderTrend(){
+  const wrap=document.getElementById('trendWrap');
+  const list=gens[tGen].filter(g=>G[g]&&G[g].score!=null);
+  const seg="";
+  if(!D.comparable){
+    wrap.innerHTML=`
+      <div class="empty"><b>本期不画位移线</b><br>${h(D.trendNote || D.note || '上期与本期口径不同，不能直接连线。')}
+        ${(D.g5.length||D.g6.length)?'<br>下面是本期分数，可作下期基准。</div>':'</div>'}
+      ${(D.g5.length||D.g6.length)?`<div class="card pickbox">${['六代','五代'].map(gn=>{const arr=gens[gn].filter(g=>G[g]&&G[g].score!=null);
+        return arr.length?`<div class="hint" style="margin:6px 0 2px">${gn}</div>`+arr.map(g=>`<div class="pk"><span>${h(g)}<i style="font-style:normal;color:#7f8d9c;font-size:11.5px;margin-left:6px">${h(G[g].title||'')}</i></span><b>${G[g].score.toFixed(3)}</b></div>`).join(''):''}).join('')}</div>`
+      :`<div style="margin-top:12px"><button onclick="go(4)" style="width:100%;padding:13px;border-radius:16px;border:1px solid rgba(94,234,212,.35);background:rgba(94,234,212,.1);color:#cdf5ec;font-size:14px;font-weight:700">去看本期原表</button></div>`}`;
+    return;
+  }
+  wrap.innerHTML=`
+    <div class="seg" id="genSegT"><button data-g="五代" class="${tGen==='五代'?'on':''}">五代</button>
+      <button data-g="六代" class="${tGen==='六代'?'on':''}">六代</button></div>
+    <div class="card chartcard"><svg id="chTrend"></svg></div>
+    <div class="legend" id="lgTrend"></div>
+    <div id="pkTrend" class="pklist"></div>
+    <div class="hint">上下两点的落差就是这两周的真实位移；点图内任意位置读该期全部数值。</div>
+    <div id="deltaList"></div>`;
+  [...wrap.querySelectorAll('#genSegT button')].forEach(b=>b.onclick=()=>{tGen=b.dataset.g;renderTrend()});
+  const ser=list.map((g,i)=>({name:g,color:PAL2[i%PAL2.length],vals:[G[g].prev,G[g].score],off:i>=5}));
+  const vis=[];ser.filter(x=>!x.off).forEach(x=>x.vals.forEach(v=>{if(v!=null)vis.push(v)}));
+  const sv=document.getElementById('chTrend');
+  sv._opt={labels:['上期','本期'],series:ser,flip:true,
+    yMin:Math.max(0,Math.min(...vis)-0.03),yMax:Math.min(1,Math.max(...vis)+0.02),yFmt:v=>v.toFixed(2)};
+  drawChart(sv,sv._opt);
+  legend(document.getElementById('lgTrend'),sv._opt,renderTrend);
+  bindPick(sv,document.getElementById('pkTrend'),v=>v.toFixed(3),false);
+  const sorted=[...list].sort((x,y)=>(G[y].delta||0)-(G[x].delta||0));
+  document.getElementById('deltaList').innerHTML=`<div class="hint" style="margin-top:14px">按变化排序</div><div class="card">`+
+    sorted.map(g=>{const x=G[g],d=x.delta;const col=d==null?'#8d9aa8':(d>=0?'#5eead4':'#f87171');
+      return `<div class="pk" data-n="${h(g)}"><span>${h(g)}<i style="font-style:normal;color:#7f8d9c;font-size:11.5px;margin-left:6px">${x.prev==null?'—':x.prev.toFixed(3)} → ${(x.score||0).toFixed(3)}</i></span><b style="color:${col}">${d==null?'—':(d>=0?'+':'')+d.toFixed(3)}</b></div>`}).join('')+`</div>`;
+  [...document.querySelectorAll('#deltaList .pk')].forEach(el=>el.onclick=()=>openGroup(el.dataset.n));
+}
+renderTrend();
+
+// ---------- 新闻 ----------
+panels[3].innerHTML = `
+  <h2>本周新闻</h2>
+  <div class="note">A 档＝两家以上独立信源一致；B 档＝单源待核，只作线索。</div>
+  <div id="newsA"></div><div id="newsB"></div>`;
+(function(){
+  const A=D.news_a||[], B=D.news_b||[];
+  document.getElementById('newsA').innerHTML = A.length ? A.map(n=>`
+    <div class="ncard red"><div class="top"><span class="tag">${h(n.no)}</span></div>
+      <div class="zh">${h(n.t)}</div><div class="sum">${h(n.p)}</div>
+      ${n.note?`<div class="also">${h(n.note)}</div>`:''}
+      ${n.src?`<div class="foot"><span>${h(n.src)}</span></div>`:''}</div>`).join('')
+    : `<div class="empty">本期 md 的新闻不是 A/B 结构，内容已并入要点与明细。</div>`;
+  document.getElementById('newsB').innerHTML = B.length
+    ? `<div class="hint" style="margin-top:16px">B 档 · 单源待核</div>` + B.map(n=>`
+      <div class="ncard black"><div class="zh">${h(n.t)}</div><div class="sum">${h(n.p)}</div></div>`).join('') : '';
+})();
+
+// ---------- 明细 ----------
+const TK=[['kr6','六代本土'],['kr5','五代本土'],['gl6','六代全球'],['gl5','五代全球']].filter(x=>D.tables[x[0]]);
+panels[4].innerHTML = `
+  <h2>榜单原始表</h2>
+  <div class="seg" id="tblSeg">${TK.map((x,i)=>`<button data-k="${x[0]}" class="${i?'':'on'}">${x[1]}</button>`).join('')}</div>
+  <div class="tbl-wrap" id="tblBox"></div>
+  <h2 style="margin-top:24px">数据异常与可信度</h2><div id="anomBox"></div>
+  <div id="inflBox"></div>`;
+let tKey=TK.length?TK[0][0]:null;
+[...panels[4].querySelectorAll('#tblSeg button')].forEach(b=>b.onclick=()=>{
+  tKey=b.dataset.k;
+  [...panels[4].querySelectorAll('#tblSeg button')].forEach(x=>x.classList.toggle('on',x.dataset.k===tKey));
+  renderTbl()});
+function renderTbl(){
+  const t=D.tables[tKey];
+  if(!t||!t.rows.length){document.getElementById('tblBox').innerHTML='<div class="empty">本期该榜未落库。</div>';return}
+  const box=document.getElementById('tblBox');
+  const wide = t.head.length>7 || t.head.some(c=>c.length>=14);
+  if(wide){
+    box.classList.remove('tbl-wrap');
+    const isPlat=c=>/melon|genie|bugs|flo|vibe|circle|apple|spotify|youtube/i.test(c);
+    const cols=t.head.slice(3);
+    box.innerHTML=t.rows.map(r=>{
+      const kv=cols.map((c,i)=>({c,v:r[i+3]||''})).filter(x=>!isPlat(x.c));
+      const pl=cols.map((c,i)=>({c,v:r[i+3]||''})).filter(x=>isPlat(x.c));
+      return `<div class="rowcard"><div class="hd"><em>${h(r[0])}</em>
+        <b>${h(r[1]||'')}</b><span>${h(r[2]||'')}</span></div>
+        ${kv.map(x=>`<div class="kv"><i>${h(x.c)}</i><b>${h(x.v)}</b></div>`).join('')}
+        ${pl.length?`<div class="chips" style="margin-top:8px">${pl.map(x=>`<span class="chip">${h(x.c)} <b>${h(x.v)}</b></span>`).join('')}</div>`:''}</div>`}).join('');
+    return;
+  }
+  box.classList.add('tbl-wrap');
+  box.innerHTML=`<table><thead><tr>${t.head.map(c=>`<th>${h(c)}</th>`).join('')}</tr></thead>
+    <tbody>${t.rows.map(r=>`<tr>${r.map((c,i)=>`<td class="${i===0?'num':''}">${h(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+}
+if(tKey) renderTbl();
+setTimeout(()=>{const w=document.getElementById('tblBox');
+  if(w&&w.scrollWidth-w.clientWidth>8&&!document.getElementById('tblHint')){
+    const d=document.createElement('div');d.className='tblhint';d.id='tblHint';
+    d.textContent='表格较宽，左右滑动看全列';w.parentNode.insertBefore(d,w);}},60);
+document.getElementById('anomBox').innerHTML=(D.anom&&D.anom.length)
+  ? D.anom.map(x=>`<div class="ncard"><div class="top"><span class="tag">${h(x.id)}</span></div>
+      <div class="zh" style="font-size:14.5px">${h(x.t)}</div><div class="sum">${h(x.p)}</div></div>`).join('')
+  : '<div class="empty">本期未单列异常清单。</div>';
+(function(){
+  const i6=D.infl['6']||[], i5=D.infl['5']||[];
+  if(!i6.length && !i5.length) return;
+  document.getElementById('inflBox').innerHTML=`<h2 style="margin-top:24px">周影响力</h2><div class="card">
+    ${i6.length?`<div class="hint" style="margin:0 0 6px">六代</div>`+i6.map(r=>`<div class="pk"><span>${h(r[0])}</span><b>${h(r[1])}</b></div>`).join(''):''}
+    ${i5.length?`<div class="hint" style="margin:14px 0 6px">五代</div>`+i5.map(r=>`<div class="pk"><span>${h(r[0])}</span><b>${h(r[1])}</b></div>`).join(''):''}
+  </div>`;
+})();
+
+// ---------- 抽屉 ----------
+const sheet=document.getElementById('sheet'), sheetMask=document.getElementById('sheetMask'),
+sheetBody=document.getElementById('sheetBody');
+function closeSheet(){sheet.classList.remove('on');sheetMask.classList.remove('on')}
+sheetMask.onclick=closeSheet; document.getElementById('sheetX').onclick=closeSheet;
+function openGroup(g){
+  const x=G[g]; if(!x) return;
+  const d=x.delta;
+  sheetBody.innerHTML=`
+    <h3>${h(g)}</h3>
+    <div class="sub">${x.gen===5?'五代':'六代'} · ${h(x.title||'')} · 覆盖 ${x.cov==null?'—':x.cov}</div>
+    <div class="kpi">
+      <div><div class="l">本期分</div><div class="v">${x.score==null?'—':x.score.toFixed(3)}</div></div>
+      <div><div class="l">上期同式</div><div class="v">${x.prev==null?'—':x.prev.toFixed(3)}</div></div>
+      <div><div class="l">变化</div><div class="v" style="color:${d==null?'#8d9aa8':(d>=0?'#5eead4':'#f87171')}">${d==null?'—':(d>=0?'+':'')+d.toFixed(3)}</div></div>
+    </div>
+    <div class="chips">${D.plats.map(p=>`<span class="chip ${x.pr[p.k]!=null?'':'miss'}">${p.cn} <b>${x.pr[p.k]!=null?'#'+x.pr[p.k]:'—'}</b></span>`).join('')}</div>
+    ${D.plats.length?`<div class="hint" style="margin-top:14px">平台位次剖面</div>
+      <div class="card chartcard" style="margin:6px 0 10px"><svg id="shProf"></svg></div>`:''}
+    <div style="display:flex;gap:8px;margin:16px 0 4px">
+      <button id="shOnly" style="flex:1;padding:12px;border-radius:15px;border:1px solid rgba(94,234,212,.45);background:linear-gradient(135deg,rgba(94,234,212,.24),rgba(125,211,252,.16));color:#eaf6f4;font-size:14.5px;font-weight:700">只看这个团</button>
+      <button id="shClose" style="flex:0 0 88px;padding:12px;border-radius:15px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);color:#8d9aa8;font-size:14.5px">关闭</button>
+    </div>`;
+  sheet.classList.add('on'); sheetMask.classList.add('on');
+  requestAnimationFrame(()=>{
+    const s1=document.getElementById('shProf');
+    if(s1){
+      s1._opt={labels:D.plats.map(p=>p.cn),series:[{name:g,color:'#5eead4',
+        vals:D.plats.map(p=>x.pr[p.k]==null?null:x.pr[p.k])}],yScale:'sqrt',flip:false,
+        yMin:1,yMax:100,vlabel:true,vlabelEnd:true,vFmt:v=>'#'+v,yFmt:v=>v<=1?'#1':('#'+Math.round(v))};
+      drawChart(s1,s1._opt);
+    }
+  });
+  document.getElementById('shClose').onclick=closeSheet;
+  document.getElementById('shOnly').onclick=()=>{bGen=x.gen===6?'六代':'五代';bSolo=g;closeSheet();go(1);renderProf();toast('已只看 '+g)};
+}
+document.addEventListener('click',e=>{
+  const t=e.target instanceof Element?e.target.closest('.pk'):null;
+  if(t&&t.dataset.n&&!t.closest('#deltaList'))openGroup(t.dataset.n);
+});
+go(0);
+</script><script>
+(function(){
+  var canHover = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+  var SEL = '.card,.ncard,.tile,.btn,.more-btn,.seg button,.legend button,.gsel button,nav button';
+  function prep(el){
+    if(el.__fx) return; el.__fx = 1;
+    if(getComputedStyle(el).position === 'static') el.style.position = 'relative';
+    var fx = document.createElement('i'); fx.className = 'gfx';
+    el.insertBefore(fx, el.firstChild);
+    el.addEventListener('pointermove', function(e){
+      if(!canHover || e.pointerType === 'touch') return;
+      var r = el.getBoundingClientRect();
+      el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      fx.classList.add('on');
+    }, {passive:true});
+    el.addEventListener('pointerleave', function(){ fx.classList.remove('on'); });
+    el.addEventListener('pointerdown', function(e){
+      var r = el.getBoundingClientRect();
+      var rp = document.createElement('i'); rp.className = 'rip';
+      rp.style.left = (e.clientX - r.left) + 'px';
+      rp.style.top  = (e.clientY - r.top)  + 'px';
+      el.appendChild(rp);
+      setTimeout(function(){ rp.remove(); }, 680);
+      el.classList.add('press');
+      setTimeout(function(){ el.classList.remove('press'); }, 280);
+      if(navigator.vibrate && e.pointerType !== 'mouse'){ try{ navigator.vibrate(7); }catch(_){} }
+    }, {passive:true});
+  }
+  function scan(){ document.querySelectorAll(SEL).forEach(prep); }
+  scan();
+  new MutationObserver(scan).observe(document.body, {childList:true, subtree:true});
+
+  // 桌面端：鼠标划过图表即出十字游标与读数
+  if(canHover){
+    var wire = function(){
+      document.querySelectorAll('svg').forEach(function(sv){
+        if(sv.__hov || !sv.onclick) return;
+        sv.__hov = 1; var raf = 0;
+        sv.addEventListener('pointermove', function(e){
+          if(e.pointerType !== 'mouse') return;
+          cancelAnimationFrame(raf);
+          raf = requestAnimationFrame(function(){ if(sv.onclick) sv.onclick(e); });
+        }, {passive:true});
+      });
+    };
+    wire();
+    new MutationObserver(wire).observe(document.body, {childList:true, subtree:true});
+  }
+})();
+</script></body></html>

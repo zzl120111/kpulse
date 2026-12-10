@@ -267,6 +267,36 @@ td.num{font-variant-numeric:tabular-nums;text-align:right}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.001ms !important;transition-duration:.001ms !important}}
 
+#tblBox.tbl-wrap table{table-layout:auto}
+#tblBox.tbl-wrap th,#tblBox.tbl-wrap td{white-space:normal;overflow:visible;text-overflow:clip;width:auto;padding:10px 6px}
+#tblBox.tbl-wrap th:nth-child(1),#tblBox.tbl-wrap td:nth-child(1){width:30px;text-align:center}
+#tblBox.tbl-wrap td{font-size:12.5px;line-height:1.55}
+#tblBox{max-height:none;overflow-x:auto;-webkit-overflow-scrolling:touch}
+#tblBox table{min-width:max-content}
+#tblBox th{white-space:nowrap;font-size:11.5px;letter-spacing:.02em}
+#tblBox td:nth-child(1),#tblBox th:nth-child(1){position:sticky;left:0;z-index:2;background:rgba(16,23,30,.97)}
+#tblBox td:nth-child(2),#tblBox th:nth-child(2){position:sticky;left:32px;z-index:2;background:rgba(16,23,30,.97);box-shadow:6px 0 12px -8px rgba(0,0,0,.9)}
+.tblhint{font-size:11.5px;color:#7f8d9c;margin:2px 0 8px}
+.rowcard{padding:13px 2px;border-bottom:1px solid rgba(255,255,255,.055)}
+.rowcard:last-child{border-bottom:0}
+.rowcard .hd{display:flex;gap:8px;align-items:baseline;font-size:14.5px;margin-bottom:7px}
+.rowcard .hd em{font-style:normal;font-size:12px;color:#5eead4;font-variant-numeric:tabular-nums;flex:0 0 26px}
+.rowcard .hd b{color:#eaf7f4}
+.rowcard .hd span{color:#9fb0c0;font-size:13px}
+.rowcard .kv{display:flex;justify-content:space-between;gap:14px;padding:3.5px 0;font-size:12.5px;line-height:1.5}
+.rowcard .kv i{font-style:normal;color:#7f8d9c;flex:0 0 auto;max-width:42%}
+.rowcard .kv b{font-weight:600;color:#dbe7f0;text-align:right;min-width:0}
+.empty{border-radius:18px;padding:18px 16px;margin:12px 0;font-size:13.5px;color:#a9b8c7;line-height:1.85;
+  background:linear-gradient(155deg,rgba(255,255,255,.075),rgba(255,255,255,.018));border:1px solid rgba(255,255,255,.12)}
+.empty b{color:#eaf7f4}
+.pklist{display:flex;flex-direction:column}
+.pk{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:11px 4px;font-size:13.5px;
+  border-bottom:1px solid rgba(255,255,255,.055);cursor:pointer;transition:background .18s}
+.pk:last-child{border-bottom:0}
+.pk:active{background:rgba(255,255,255,.045)}
+.pk span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.pk b{flex:0 0 auto;font-variant-numeric:tabular-nums;margin-left:10px}
+
 /* ===== 玻璃交互层 v1 ===== */
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 button,a,.btn,.chip,.pk,.legend button,.seg button,.row,.gsel button{touch-action:manipulation;cursor:pointer}
@@ -346,20 +376,11 @@ button,a,.btn,.chip,.pk,.legend button,.seg button,.row,.gsel button{touch-actio
 @media (prefers-reduced-motion:reduce){
   .gfx,.rip{display:none}
 }
-</style>
-<style>
-#tblBox.tbl-wrap table{table-layout:auto}
-#tblBox.tbl-wrap th,#tblBox.tbl-wrap td{white-space:normal;overflow:visible;text-overflow:clip;width:auto;padding:10px 5px}
-#tblBox.tbl-wrap th:nth-child(1),#tblBox.tbl-wrap td:nth-child(1){width:26px;text-align:center}
-#tblBox.tbl-wrap th:nth-child(2),#tblBox.tbl-wrap td:nth-child(2){width:36%}
-#tblBox.tbl-wrap th:nth-child(4),#tblBox.tbl-wrap td:nth-child(4){width:56px;text-align:right;font-variant-numeric:tabular-nums}
-#tblBox.tbl-wrap th:nth-child(5),#tblBox.tbl-wrap td:nth-child(5){width:44px;text-align:right;color:#8d9aa8;font-size:12px}
-#tblBox{max-height:none}
 </style></head><body>
 <header>
   <h1><span>K-Pulse 周报 · 第 4 期</span>｜五代 / 六代</h1>
-  <div class="meta">截止 2026-12-09 · Genie 全站 503 · 本期四源（Melon/Bugs/FLO/VIBE） · 点曲线读数，左右滑动切分区</div>
-  <div class="badge" id="badge">四源口径 · 与上期同式重算</div>
+  <div class="meta">截止 2026-12-09 · 第 4 期 · 四源（Genie 全站 503，缺一源） · 点曲线读数，左右滑动切分区</div>
+  <div class="badge" id="badge">四源快照 · 上期同式重算</div>
 </header>
 <nav id="nav"></nav>
 <div id="deck"></div>
@@ -367,7 +388,7 @@ button,a,.btn,.chip,.pk,.legend button,.seg button,.row,.gsel button{touch-actio
 <div class="sheet-mask" id="sheetMask"></div>
 <div class="sheet" id="sheet"><div class="grab"></div><button class="x" id="sheetX">✕</button><div id="sheetBody"></div></div>
 <script>
-const D = {"day": "2026-12-09", "issue": 4, "stamp": "2026-12-09 11:21", "src": "Genie 全站 503 · 本期四源（Melon/Bugs/FLO/VIBE）", "groups": [{"g": "A2O", "gen": 6, "title": "NEON", "kr": 0.9625, "prev": 0.9675, "delta": -0.005, "cov": 4, "pr": {"melon": 5, "bugs": 3, "flo": 7, "vibe": 4, "spotify_kr": 3, "apple_kr": 2}, "stream": 8116286, "ntitle": 2}, {"g": "ILLIT", "gen": 6, "title": "체포하겠어", "kr": 0.955, "prev": 0.96, "delta": -0.005, "cov": 4, "pr": {"melon": 3, "bugs": 5, "flo": 11, "vibe": 3, "spotify_global": 137, "spotify_kr": 1, "apple_kr": 1}, "stream": 34966713, "ntitle": 5}, {"g": "RESCENE", "gen": 6, "title": "With", "kr": 0.92, "prev": 0.935, "delta": -0.015, "cov": 4, "pr": {"melon": 4, "bugs": 12, "flo": 14, "vibe": 6, "spotify_kr": 5, "apple_kr": 7}, "stream": 12904554, "ntitle": 10}, {"g": "ATEEZ", "gen": 5, "title": "BAD", "kr": 0.8725, "prev": 0.8625, "delta": 0.01, "cov": 4, "pr": {"melon": 17, "bugs": 9, "flo": 20, "vibe": 9, "spotify_kr": 18, "apple_kr": 28}, "stream": 7299223, "ntitle": 2}, {"g": "CORTIS", "gen": 6, "title": "REDRED", "kr": 0.8425, "prev": 0.8275, "delta": 0.015, "cov": 4, "pr": {"melon": 16, "bugs": 14, "flo": 25, "vibe": 12, "spotify_kr": 6, "apple_kr": 8}, "stream": 19122661, "ntitle": 1}, {"g": "IVE", "gen": 5, "title": "Looks Can Kill", "kr": 0.7925, "prev": 0.81, "delta": -0.0175, "cov": 4, "pr": {"melon": 15, "bugs": 21, "flo": 38, "vibe": 13, "spotify_kr": 26, "apple_kr": 42}, "stream": 5773194, "ntitle": 4}, {"g": "Hearts2Hearts", "gen": 6, "title": "RUDE!", "kr": 0.565, "prev": 0.4825, "delta": 0.0825, "cov": 4, "pr": {"melon": 38, "bugs": 32, "flo": 68, "vibe": 40, "spotify_kr": 16, "apple_kr": 10}, "stream": 15017207, "ntitle": 2}, {"g": "aespa", "gen": 5, "title": "LEMONADE", "kr": 0.555, "prev": 0.56, "delta": -0.005, "cov": 4, "pr": {"melon": 37, "bugs": 35, "flo": 64, "vibe": 46, "spotify_kr": 29, "apple_kr": 6}, "stream": 19705877, "ntitle": 3}, {"g": "NMIXX", "gen": 5, "title": "Heavy Serenade", "kr": 0.54, "prev": 0.36, "delta": 0.18, "cov": 4, "pr": {"melon": 47, "bugs": 29, "flo": 58, "vibe": 54, "spotify_kr": 86, "apple_kr": 43}, "stream": 10855472, "ntitle": 2}, {"g": "KiiiKiii", "gen": 6, "title": "404 (New Era)", "kr": 0.4025, "prev": 0.2925, "delta": 0.11, "cov": 4, "pr": {"melon": 66, "bugs": 42, "flo": 87, "vibe": 48, "spotify_kr": 38, "apple_kr": 30}, "stream": 13098245, "ntitle": 2}, {"g": "ALLDAY PROJECT", "gen": 6, "title": "CRASH", "kr": 0.385, "prev": 0.3975, "delta": -0.0125, "cov": 4, "pr": {"melon": 81, "bugs": 48, "flo": 78, "vibe": 43, "spotify_kr": 59, "apple_kr": 75}, "stream": 2639553, "ntitle": 1}, {"g": "PLAVE", "gen": 6, "title": "이 밤을 빌려 말해요", "kr": 0.2652, "prev": 0.2051, "delta": 0.0601, "cov": 2, "pr": {"melon": 50, "flo": 2, "spotify_kr": 102}, "stream": 3545058, "ntitle": 9}, {"g": "TOMORROW X TOGETHER", "gen": 5, "title": "Angel Bite", "kr": 0.1008, "prev": 0.1078, "delta": -0.007, "cov": 2, "pr": {"melon": 85, "bugs": 60, "spotify_kr": 31, "apple_kr": 11}, "stream": 781617, "ntitle": 1}, {"g": "NewJeans", "gen": 5, "title": "Ditto", "kr": 0.0775, "prev": 0.0813, "delta": -0.0038, "cov": 1, "pr": {"bugs": 39, "spotify_kr": 69, "apple_kr": 40}, "stream": 26873844, "ntitle": 2}, {"g": "TWS", "gen": 6, "title": "첫 만남은 계획대로 되지 않아", "kr": 0.0424, "prev": 0.1131, "delta": -0.0707, "cov": 2, "pr": {"melon": 82, "bugs": 96}, "stream": 0, "ntitle": 1}, {"g": "BOYNEXTDOOR", "gen": 6, "title": "오늘만 I LOVE YOU", "kr": 0.0088, "prev": null, "delta": null, "cov": 1, "pr": {"melon": 94}, "stream": 0, "ntitle": 1}], "g5": ["ATEEZ", "IVE", "aespa", "NMIXX", "TOMORROW X TOGETHER", "NewJeans"], "g6": ["A2O", "ILLIT", "RESCENE", "CORTIS", "Hearts2Hearts", "KiiiKiii", "ALLDAY PROJECT", "PLAVE", "TWS", "BOYNEXTDOOR"], "plats": [{"k": "melon", "cn": "Melon"}, {"k": "bugs", "cn": "Bugs"}, {"k": "flo", "cn": "FLO"}, {"k": "vibe", "cn": "VIBE"}, {"k": "spotify_kr", "cn": "Spotify"}, {"k": "apple_kr", "cn": "Apple"}], "three": [{"k": "六代双雄继续咬死", "v": "A2O《NEON》0.963 vs ILLIT《체포하겠어》0.955，分差 0.008——比上期（0.02）更窄", "s": "高（四源交叉）"}, {"k": "本周真正的动能冠军是 NMIXX", "v": "团体分 0.360 → 0.540（+0.180，全榜最大涨幅），动力来自 12-07 冬季特别专", "s": "高（榜单＋发行双证）"}, {"k": "ILLIT 拿下双一位", "v": "12-05《音乐中心》、12-06《人气歌谣》各一冠，音乐放送累计 6 冠", "s": "高（iMBC／Soompi／스포츠투데이）"}], "news_a": [{"no": "8.1", "t": "ILLIT《체포하겠어》拿下双一位，音乐放送累计 6 冠", "p": "12-05 MBC《Show! Music Core》一位（总分 7,733，击败 RESCENE《With》7,440、A2O LITE《NEON》6,497）；12-06 SBS《人气歌谣》再一位（6,552 分）。", "src": "iMBC（12-06）、Soompi（12-06）、스포츠투데이（12-06）、한국경제TV（12-06）、indies.es（12-06）。", "note": "数据互证：与本期榜单一致——ILLIT Melon 第 3、Bugs 第 5、VIBE 第 3。"}, {"no": "8.2", "t": "NMIXX 12-07 发《Winter Special Album》，12-09 日本出道", "p": "冬季特别专 6 首：`O.O`／`TANK`／`DICE`／`COOL (Your Rainbow)`／`Funky Glitter Christmas` 的六人重录版 ＋ 主打《Funky Glitter Christmas (Band Ver.)》。12-09 0 时发行日本出道精选《N=MIXX》（含《Blue Valentine》等日语版），12–13 名古屋 Showcase。", "src": "JYP／NMIXX 官方 discography 与 notice（12-07）、Warner Music Japan（12-07）、스타뉴스（12-09）、더팩트（12-09）、Real Sound（12-09）、QQ 音乐（12-07）。", "note": "数据互证：NMIXX 团体分本周 +0.180，是全榜最大涨幅。"}, {"no": "8.3", "t": "ENHYPEN《I Want You》12-04 音乐银行一位", "p": "源：iMBC（12-05）、노놀 매거진（12-07）。", "src": "", "note": "注意：ENHYPEN 属五代（2020-11-30 出道），但该曲在韩四源均未进前 100——一位由放送分数与专辑销量驱动，不代表音源成绩，两者不可混做一张榜看。"}, {"no": "8.4", "t": "AI 歌手 머무르 让出《人气歌谣》一位，规则争议公开化", "p": "12-06《人气歌谣》中，长期占据音源首位的 AI 音乐项目 머무르 在放送／SNS／事前投票三项得分为零，最终把一位让给 ILLIT（머무르 5,219 分）。韩媒就此集中讨论「AI 生成音源是否应计入放送分数」。", "src": "한국경제TV（12-06）、Respecx（12-07）、노놀 매거진（12-07）。", "note": "与本报告的关系：这正是我们把 AI 音乐项目列 `SINGLE_OUT`、不计入五代／六代团榜的现实理由——它占榜首但不参与「团体竞争」这套评价体系。"}], "news_b": [{"t": "CHUU《Christmas Tree》（12-08）", "p": "首支圣诞季单曲，本人参与词曲。目前 Rolling Stone Korea、동아일보、연예투데이 三家报道，但均为通稿口径、无音源榜数据支撑，且 CHUU 属个人活动不进球团榜，故不入头条。"}, {"t": "RESCENE Billboard 位次口径冲突", "p": "movieforest（12-02）称「Billboard Global 22 位」，allkpop（11-22）称「Global 200 第 58 位」。两家数字矛盾且均未给榜单截图，具体位次一律不采信，只保留「进入 Billboard Global 200」这一事实。"}, {"t": "Circle W49 数字周榜转载值", "p": "（kstories.kr，12-04）：1 位 머무르、2 位 A2O《NEON》、3 位 RESCENE《With》、4 位 ILLIT《체포하겠어》。属第三方转载，仅作交叉验证，不进主榜。"}], "tables": {"gl5": [["1", "TOMORROW X TOGETHER", "Angel Bite", "0.435", "2/3", "31", "—", "11"], ["2", "ATEEZ", "BAD", "0.425", "2/3", "18", "—", "28"], ["3", "aespa", "LEMONADE", "0.403", "2/3", "29", "—", "25"], ["4", "IVE", "Looks Can Kill", "0.365", "2/3", "26", "—", "42"], ["5", "NMIXX", "Heavy Serenade", "0.199", "2/3", "86", "—", "43"], ["6", "aespa", "KISS N TELL", "0.183", "1/3", "—", "—", "6"], ["7", "NewJeans", "Hype Boy", "0.150", "2/3", "146", "—", "46"], ["8", "aespa", "Whiplash", "0.144", "2/3", "132", "—", "48"], ["9", "NewJeans", "How Sweet", "0.117", "1/3", "—", "—", "40"], ["10", "NewJeans", "Attention", "0.096", "1/3", "—", "—", "51"]], "kr5": [["1", "ATEEZ", "BAD", "0.873", "4/4", "17", "9", "20", "9"], ["2", "IVE", "Looks Can Kill", "0.792", "4/4", "15", "21", "38", "13"], ["3", "aespa", "LEMONADE", "0.555", "4/4", "37", "35", "64", "46"], ["4", "NMIXX", "Heavy Serenade", "0.540", "4/4", "47", "29", "58", "54"], ["5", "IVE", "BANG BANG", "0.378", "4/4", "67", "59", "82", "45"], ["6", "aespa", "Whiplash", "0.328", "4/4", "73", "53", "89", "58"], ["7", "ATEEZ", "Drip", "0.299", "3/4", "—", "19", "86", "60"], ["8", "NMIXX", "Blue Valentine", "0.279", "3/4", "48", "46", "80", "—"], ["9", "TOMORROW X TOGETHER", "Angel Bite", "0.101", "2/4", "85", "60", "—", "—"], ["10", "NewJeans", "Ditto", "0.077", "1/4", "—", "39", "—", "—"]], "gl6": [["1", "ILLIT", "체포하겠어", "0.667", "3/3", "1", "137", "1"], ["2", "A2O", "NEON (w/ A2O LITE)", "0.536", "2/3", "3", "—", "2"], ["3", "RESCENE", "With", "0.517", "2/3", "5", "—", "7"], ["4", "CORTIS", "REDRED", "0.512", "2/3", "6", "—", "8"], ["5", "RESCENE", "LOVE ATTACK", "0.493", "2/3", "9", "—", "12"], ["6", "Hearts2Hearts", "RUDE!", "0.479", "2/3", "16", "—", "10"], ["7", "ILLIT", "It's Me", "0.465", "2/3", "17", "—", "14"], ["8", "RESCENE", "Deja Vu", "0.387", "2/3", "21", "—", "39"], ["9", "KiiiKiii", "404 (New Era)", "0.365", "2/3", "38", "—", "30"], ["10", "ILLIT", "Magnetic", "0.302", "2/3", "65", "—", "26"]], "kr6": [["1", "A2O", "NEON", "0.963", "4/4", "5", "3", "7", "4"], ["2", "ILLIT", "체포하겠어", "0.955", "4/4", "3", "5", "11", "3"], ["3", "RESCENE", "With", "0.920", "4/4", "4", "12", "14", "6"], ["4", "RESCENE", "LOVE ATTACK", "0.897", "4/4", "6", "15", "16", "8"], ["5", "CORTIS", "REDRED", "0.843", "4/4", "16", "14", "25", "12"], ["6", "RESCENE", "백화요란 (Inside Out)", "0.770", "4/4", "9", "23", "40", "24"], ["7", "ILLIT", "It′s Me", "0.723", "4/4", "25", "34", "39", "17"], ["8", "RESCENE", "Deja Vu", "0.695", "4/4", "10", "43", "42", "31"], ["9", "RESCENE", "Pretty Girl", "0.632", "4/4", "12", "62", "55", "22"], ["10", "Hearts2Hearts", "RUDE!", "0.565", "4/4", "38", "32", "68", "40"]]}, "anom": [{"id": "A-1", "t": "Genie 整站 503", "p": "四条链路全灭，韩本土降为四源。影响面：所有团队分的绝对水平（系统偏低约 0.02–0.03），以及六代头名顺序（见 §〇·B-3）。"}, {"id": "A-2", "t": "六代头名在四源与五源下互换", "p": "不是数据错误，是权重效应。在 Genie 恢复前应表述为「A2O／ILLIT 并列领先」。"}, {"id": "A-3", "t": "RESCENE 单曲 5 首进 TOP10", "p": "同一专辑长尾，非重复计数。团体分取最佳曲、不叠加，避免人为放大。"}, {"id": "A-4", "t": "TWS 从 0.113 掉到 0.042", "p": "Melon 82／Bugs 96，双源均在尾部，覆盖仅 2/4，属真实滑落而非采集错误。"}, {"id": "B-2", "t": "Circle Chart 周榜", "p": "未取（kp 无 circle 链路），仅用第三方转载值交叉验证。"}, {"id": "B-3", "t": "YouTube 周榜（202648）", "p": "未取，故全球分不含 YouTube 分量。"}, {"id": "B-4", "t": "六代 YouTube 频道累计与 MV 日增", "p": "kworb 无艺人页，连续第 3 期缺口。"}], "infl": {"5": [], "6": []}};
+const D = {"day": "2026-12-09", "no": 4, "src": "第 4 期 · 四源（Genie 全站 503，缺一源）", "schema": "A", "note": "", "groups": [{"g": "A2O", "gen": 6, "title": "NEON", "score": 0.9625, "prev": 0.9675, "delta": -0.005, "cov": 4, "pr": {"melon": 5, "bugs": 3, "flo": 7, "vibe": 4, "spotify_kr": 3, "apple_kr": 2}, "stream": 8116286}, {"g": "ILLIT", "gen": 6, "title": "체포하겠어", "score": 0.955, "prev": 0.96, "delta": -0.005, "cov": 4, "pr": {"melon": 3, "bugs": 5, "flo": 11, "vibe": 3, "spotify_global": 137, "spotify_kr": 1, "apple_kr": 1}, "stream": 34966713}, {"g": "RESCENE", "gen": 6, "title": "With", "score": 0.92, "prev": 0.935, "delta": -0.015, "cov": 4, "pr": {"melon": 4, "bugs": 12, "flo": 14, "vibe": 6, "spotify_kr": 5, "apple_kr": 7}, "stream": 12904554}, {"g": "ATEEZ", "gen": 5, "title": "BAD", "score": 0.8725, "prev": 0.8625, "delta": 0.01, "cov": 4, "pr": {"melon": 17, "bugs": 9, "flo": 20, "vibe": 9, "spotify_kr": 18, "apple_kr": 28}, "stream": 7299223}, {"g": "CORTIS", "gen": 6, "title": "REDRED", "score": 0.8425, "prev": 0.8275, "delta": 0.015, "cov": 4, "pr": {"melon": 16, "bugs": 14, "flo": 25, "vibe": 12, "spotify_kr": 6, "apple_kr": 8}, "stream": 19122661}, {"g": "IVE", "gen": 5, "title": "Looks Can Kill", "score": 0.7925, "prev": 0.81, "delta": -0.0175, "cov": 4, "pr": {"melon": 15, "bugs": 21, "flo": 38, "vibe": 13, "spotify_kr": 26, "apple_kr": 42}, "stream": 5773194}, {"g": "Hearts2Hearts", "gen": 6, "title": "RUDE!", "score": 0.565, "prev": 0.4825, "delta": 0.0825, "cov": 4, "pr": {"melon": 38, "bugs": 32, "flo": 68, "vibe": 40, "spotify_kr": 16, "apple_kr": 10}, "stream": 15017207}, {"g": "aespa", "gen": 5, "title": "LEMONADE", "score": 0.555, "prev": 0.56, "delta": -0.005, "cov": 4, "pr": {"melon": 37, "bugs": 35, "flo": 64, "vibe": 46, "spotify_kr": 29, "apple_kr": 6}, "stream": 19705877}, {"g": "NMIXX", "gen": 5, "title": "Heavy Serenade", "score": 0.54, "prev": 0.36, "delta": 0.18, "cov": 4, "pr": {"melon": 47, "bugs": 29, "flo": 58, "vibe": 54, "spotify_kr": 86, "apple_kr": 43}, "stream": 10855472}, {"g": "KiiiKiii", "gen": 6, "title": "404 (New Era)", "score": 0.4025, "prev": 0.2925, "delta": 0.11, "cov": 4, "pr": {"melon": 66, "bugs": 42, "flo": 87, "vibe": 48, "spotify_kr": 38, "apple_kr": 30}, "stream": 13098245}, {"g": "ALLDAY PROJECT", "gen": 6, "title": "CRASH", "score": 0.385, "prev": 0.3975, "delta": -0.0125, "cov": 4, "pr": {"melon": 81, "bugs": 48, "flo": 78, "vibe": 43, "spotify_kr": 59, "apple_kr": 75}, "stream": 2639553}, {"g": "PLAVE", "gen": 6, "title": "이 밤을 빌려 말해요", "score": 0.2652, "prev": 0.2051, "delta": 0.0601, "cov": 2, "pr": {"melon": 50, "flo": 2, "spotify_kr": 102}, "stream": 3545058}, {"g": "TOMORROW X TOGETHER", "gen": 5, "title": "Angel Bite", "score": 0.1008, "prev": 0.1078, "delta": -0.007, "cov": 2, "pr": {"melon": 85, "bugs": 60, "spotify_kr": 31, "apple_kr": 11}, "stream": 781617}, {"g": "NewJeans", "gen": 5, "title": "Ditto", "score": 0.0775, "prev": 0.0813, "delta": -0.0038, "cov": 1, "pr": {"bugs": 39, "spotify_kr": 69, "apple_kr": 40}, "stream": 26873844}, {"g": "TWS", "gen": 6, "title": "첫 만남은 계획대로 되지 않아", "score": 0.0424, "prev": 0.1131, "delta": -0.0707, "cov": 2, "pr": {"melon": 82, "bugs": 96}, "stream": 0}, {"g": "BOYNEXTDOOR", "gen": 6, "title": "오늘만 I LOVE YOU", "score": 0.0088, "prev": null, "delta": null, "cov": 1, "pr": {"melon": 94}, "stream": 0}], "g5": ["ATEEZ", "IVE", "aespa", "NMIXX", "TOMORROW X TOGETHER", "NewJeans"], "g6": ["A2O", "ILLIT", "RESCENE", "CORTIS", "Hearts2Hearts", "KiiiKiii", "ALLDAY PROJECT", "PLAVE", "TWS", "BOYNEXTDOOR"], "plats": [{"k": "melon", "cn": "Melon"}, {"k": "bugs", "cn": "Bugs"}, {"k": "flo", "cn": "FLO"}, {"k": "vibe", "cn": "VIBE"}, {"k": "spotify_kr", "cn": "Spotify"}, {"k": "apple_kr", "cn": "Apple"}], "three": [{"k": "六代双雄继续咬死", "v": "A2O《NEON》0.963 vs ILLIT《체포하겠어》0.955，分差 0.008——比上期（0.02）更窄", "s": "高（四源交叉）"}, {"k": "本周真正的动能冠军是 NMIXX", "v": "团体分 0.360 → 0.540（+0.180，全榜最大涨幅），动力来自 12-07 冬季特别专", "s": "高（榜单＋发行双证）"}, {"k": "ILLIT 拿下双一位", "v": "12-05《音乐中心》、12-06《人气歌谣》各一冠，音乐放送累计 6 冠", "s": "高（iMBC／Soompi／스포츠투데이）"}], "news_a": [{"no": "8.1", "t": "ILLIT《체포하겠어》拿下双一位，音乐放送累计 6 冠", "p": "12-05 MBC《Show! Music Core》一位（总分 7,733，击败 RESCENE《With》7,440、A2O LITE《NEON》6,497）；12-06 SBS《人气歌谣》再一位（6,552 分）。", "src": "iMBC（12-06）、Soompi（12-06）、스포츠투데이（12-06）、한국경제TV（12-06）、indies.es（12-06）。", "note": "数据互证：与本期榜单一致——ILLIT Melon 第 3、Bugs 第 5、VIBE 第 3。"}, {"no": "8.2", "t": "NMIXX 12-07 发《Winter Special Album》，12-09 日本出道", "p": "冬季特别专 6 首：`O.O`／`TANK`／`DICE`／`COOL (Your Rainbow)`／`Funky Glitter Christmas` 的六人重录版 ＋ 主打《Funky Glitter Christmas (Band Ver.)》。12-09 0 时发行日本出道精选《N=MIXX》（含《Blue Valentine》等日语版），12–13 名古屋 Showcase。", "src": "JYP／NMIXX 官方 discography 与 notice（12-07）、Warner Music Japan（12-07）、스타뉴스（12-09）、더팩트（12-09）、Real Sound（12-09）、QQ 音乐（12-07）。", "note": "数据互证：NMIXX 团体分本周 +0.180，是全榜最大涨幅。"}, {"no": "8.3", "t": "ENHYPEN《I Want You》12-04 音乐银行一位", "p": "源：iMBC（12-05）、노놀 매거진（12-07）。", "src": "", "note": "注意：ENHYPEN 属五代（2020-11-30 出道），但该曲在韩四源均未进前 100——一位由放送分数与专辑销量驱动，不代表音源成绩，两者不可混做一张榜看。"}, {"no": "8.4", "t": "AI 歌手 머무르 让出《人气歌谣》一位，规则争议公开化", "p": "12-06《人气歌谣》中，长期占据音源首位的 AI 音乐项目 머무르 在放送／SNS／事前投票三项得分为零，最终把一位让给 ILLIT（머무르 5,219 分）。韩媒就此集中讨论「AI 生成音源是否应计入放送分数」。", "src": "한국경제TV（12-06）、Respecx（12-07）、노놀 매거진（12-07）。", "note": "与本报告的关系：这正是我们把 AI 音乐项目列 `SINGLE_OUT`、不计入五代／六代团榜的现实理由——它占榜首但不参与「团体竞争」这套评价体系。"}], "news_b": [{"t": "CHUU《Christmas Tree》（12-08）", "p": "首支圣诞季单曲，本人参与词曲。目前 Rolling Stone Korea、동아일보、연예투데이 三家报道，但均为通稿口径、无音源榜数据支撑，且 CHUU 属个人活动不进球团榜，故不入头条。"}, {"t": "RESCENE Billboard 位次口径冲突", "p": "movieforest（12-02）称「Billboard Global 22 位」，allkpop（11-22）称「Global 200 第 58 位」。两家数字矛盾且均未给榜单截图，具体位次一律不采信，只保留「进入 Billboard Global 200」这一事实。"}, {"t": "Circle W49 数字周榜转载值", "p": "（kstories.kr，12-04）：1 位 머무르、2 位 A2O《NEON》、3 位 RESCENE《With》、4 位 ILLIT《체포하겠어》。属第三方转载，仅作交叉验证，不进主榜。"}], "tables": {"gl5": {"head": ["#", "团体", "作品", "分", "覆盖", "Spotify KR", "Spotify 全球", "Apple KR"], "rows": [["1", "TOMORROW X TOGETHER", "Angel Bite", "0.435", "2/3", "31", "—", "11"], ["2", "ATEEZ", "BAD", "0.425", "2/3", "18", "—", "28"], ["3", "aespa", "LEMONADE", "0.403", "2/3", "29", "—", "25"], ["4", "IVE", "Looks Can Kill", "0.365", "2/3", "26", "—", "42"], ["5", "NMIXX", "Heavy Serenade", "0.199", "2/3", "86", "—", "43"], ["6", "aespa", "KISS N TELL", "0.183", "1/3", "—", "—", "6"], ["7", "NewJeans", "Hype Boy", "0.150", "2/3", "146", "—", "46"], ["8", "aespa", "Whiplash", "0.144", "2/3", "132", "—", "48"], ["9", "NewJeans", "How Sweet", "0.117", "1/3", "—", "—", "40"], ["10", "NewJeans", "Attention", "0.096", "1/3", "—", "—", "51"]]}, "kr5": {"head": ["#", "团体", "作品", "分", "覆盖", "Melon", "Bugs", "FLO", "VIBE"], "rows": [["1", "ATEEZ", "BAD", "0.873", "4/4", "17", "9", "20", "9"], ["2", "IVE", "Looks Can Kill", "0.792", "4/4", "15", "21", "38", "13"], ["3", "aespa", "LEMONADE", "0.555", "4/4", "37", "35", "64", "46"], ["4", "NMIXX", "Heavy Serenade", "0.540", "4/4", "47", "29", "58", "54"], ["5", "IVE", "BANG BANG", "0.378", "4/4", "67", "59", "82", "45"], ["6", "aespa", "Whiplash", "0.328", "4/4", "73", "53", "89", "58"], ["7", "ATEEZ", "Drip", "0.299", "3/4", "—", "19", "86", "60"], ["8", "NMIXX", "Blue Valentine", "0.279", "3/4", "48", "46", "80", "—"], ["9", "TOMORROW X TOGETHER", "Angel Bite", "0.101", "2/4", "85", "60", "—", "—"], ["10", "NewJeans", "Ditto", "0.077", "1/4", "—", "39", "—", "—"]]}, "gl6": {"head": ["#", "团体", "作品", "分", "覆盖", "Spotify KR", "Spotify 全球", "Apple KR"], "rows": [["1", "ILLIT", "체포하겠어", "0.667", "3/3", "1", "137", "1"], ["2", "A2O", "NEON (w/ A2O LITE)", "0.536", "2/3", "3", "—", "2"], ["3", "RESCENE", "With", "0.517", "2/3", "5", "—", "7"], ["4", "CORTIS", "REDRED", "0.512", "2/3", "6", "—", "8"], ["5", "RESCENE", "LOVE ATTACK", "0.493", "2/3", "9", "—", "12"], ["6", "Hearts2Hearts", "RUDE!", "0.479", "2/3", "16", "—", "10"], ["7", "ILLIT", "It's Me", "0.465", "2/3", "17", "—", "14"], ["8", "RESCENE", "Deja Vu", "0.387", "2/3", "21", "—", "39"], ["9", "KiiiKiii", "404 (New Era)", "0.365", "2/3", "38", "—", "30"], ["10", "ILLIT", "Magnetic", "0.302", "2/3", "65", "—", "26"]]}, "kr6": {"head": ["#", "团体", "作品", "分", "覆盖", "Melon", "Bugs", "FLO", "VIBE"], "rows": [["1", "A2O", "NEON", "0.963", "4/4", "5", "3", "7", "4"], ["2", "ILLIT", "체포하겠어", "0.955", "4/4", "3", "5", "11", "3"], ["3", "RESCENE", "With", "0.920", "4/4", "4", "12", "14", "6"], ["4", "RESCENE", "LOVE ATTACK", "0.897", "4/4", "6", "15", "16", "8"], ["5", "CORTIS", "REDRED", "0.843", "4/4", "16", "14", "25", "12"], ["6", "RESCENE", "백화요란 (Inside Out)", "0.770", "4/4", "9", "23", "40", "24"], ["7", "ILLIT", "It′s Me", "0.723", "4/4", "25", "34", "39", "17"], ["8", "RESCENE", "Deja Vu", "0.695", "4/4", "10", "43", "42", "31"], ["9", "RESCENE", "Pretty Girl", "0.632", "4/4", "12", "62", "55", "22"], ["10", "Hearts2Hearts", "RUDE!", "0.565", "4/4", "38", "32", "68", "40"]]}}, "anom": [{"id": "A-1", "t": "Genie 整站 503", "p": "四条链路全灭，韩本土降为四源。影响面：所有团队分的绝对水平（系统偏低约 0.02–0.03），以及六代头名顺序（见 §〇·B-3）。"}, {"id": "A-2", "t": "六代头名在四源与五源下互换", "p": "不是数据错误，是权重效应。在 Genie 恢复前应表述为「A2O／ILLIT 并列领先」。"}, {"id": "A-3", "t": "RESCENE 单曲 5 首进 TOP10", "p": "同一专辑长尾，非重复计数。团体分取最佳曲、不叠加，避免人为放大。"}, {"id": "A-4", "t": "TWS 从 0.113 掉到 0.042", "p": "Melon 82／Bugs 96，双源均在尾部，覆盖仅 2/4，属真实滑落而非采集错误。"}, {"id": "B-2", "t": "Circle Chart 周榜", "p": "未取（kp 无 circle 链路），仅用第三方转载值交叉验证。"}, {"id": "B-3", "t": "YouTube 周榜（202648）", "p": "未取，故全球分不含 YouTube 分量。"}, {"id": "B-4", "t": "六代 YouTube 频道累计与 MV 日增", "p": "kworb 无艺人页，连续第 3 期缺口。"}], "infl": {"5": [], "6": []}, "comparable": true, "hasScore": true, "trendNote": ""};
 const TABS = ["概览","榜单","走势","新闻","明细"];
 let cur = 0;
 const nav = document.getElementById('nav'), deck = document.getElementById('deck');
@@ -435,16 +456,14 @@ document.addEventListener('touchend',e=>{
 },{passive:true});
 window.addEventListener('resize',()=>go(cur));
 
-// ---------- 周报：公共 ----------
 const G = {}; D.groups.forEach(x=>G[x.g]=x);
 const gens = {'五代':D.g5,'六代':D.g6};
 const PAL2=['#5eead4','#60a5fa','#a78bfa','#f472b6','#fbbf24','#34d399','#f87171','#c4b5fd','#fb923c','#22d3ee'];
-function profSeries(gen,solo){
+function profSeries(gen,solo,limit){
   const list = gens[gen].filter(g=>G[g]);
-  const ser = list.map((g,i)=>({name:g,color:PAL2[i%PAL2.length],
+  return list.map((g,i)=>({name:g,color:PAL2[i%PAL2.length],
     vals:D.plats.map(p=>{const v=G[g].pr[p.k];return v==null?null:v}),
-    off: solo? g!==solo : i>=6}));
-  return ser;
+    off: solo? g!==solo : i>=(limit||6)}));
 }
 
 const PAL=['#5eead4','#f97316','#a78bfa','#60a5fa','#f472b6','#fbbf24','#34d399','#f87171','#c4b5fd'];
@@ -555,77 +574,99 @@ function bindPick(svg,pick,valFmt,better,onPick){
 
 // ---------- 概览 ----------
 panels[0].innerHTML = `
-  <h2>本期三句话</h2>
-  <div class="card"><div class="three">${D.three.map((t,i)=>`<div class="it"><div class="no">${i+1}</div>
-    <div class="tx"><b>${h(t.k)}</b>：${h(t.v)}<span style="display:block;margin-top:6px;font-size:11.5px;color:#7f8d9c">证据强度 ${h(t.s)}</span></div></div>`).join('')}</div></div>
-  <div class="note">口径：${h(D.src)}。上期分数已用四源同式重算，可直接比较；不与上期八源分混算。</div>
+  <h2>本期要点</h2>
+  ${D.three.length?`<div class="card"><div class="three">${D.three.map((t,i)=>`<div class="it"><div class="no">${i+1}</div>
+    <div class="tx"><b>${h(t.k)}</b>：${h(t.v)}<span style="display:block;margin-top:6px;font-size:11.5px;color:#7f8d9c">${h(t.s)}</span></div></div>`).join('')}</div></div>`
+  :`<div class="empty">本期 md 没有「速读」小节，要点见下方新闻与明细。</div>`}
+  <div class="note">口径：${h(D.src)}${D.note?'。'+h(D.note):''}</div>
   <div id="ovKpi"></div>
-  <div class="hint">「榜单」是六平台位次曲线（位次越小越靠上）；「走势」是本期 vs 上期分数斜率；新闻按信源强度分 A/B 档。</div>`;
+  <div class="hint">「榜单」是各平台位次曲线（#1 在最上）；「走势」看本期与上期同式分的位移；新闻按信源分档。</div>`;
 
 (function(){
+  const el=document.getElementById('ovKpi'); if(!el) return;
   const six=D.g6.map(n=>G[n]).filter(Boolean), fiv=D.g5.map(n=>G[n]).filter(Boolean);
-  const a=six[0]||{g:'—',kr:0}, b=six[1]||{g:'—',kr:0}, c=fiv[0]||{g:'—',kr:0};
-  const grow=[...D.groups].filter(x=>x.delta!=null).sort((x,y)=>y.delta-x.delta)[0]||{g:'—',delta:0};
-  document.getElementById('ovKpi').innerHTML = `<div class="ovkpi">
-    <div class="tile"><div class="k">六代头名</div><div class="v">${h(a.g)}</div><div class="s">${(a.kr||0).toFixed(3)}</div></div>
-    <div class="tile"><div class="k">五代头名</div><div class="v">${h(c.g)}</div><div class="s">${(c.kr||0).toFixed(3)}</div></div>
-    <div class="tile"><div class="k">最大涨幅</div><div class="v">${h(grow.g)}</div><div class="s">+${(grow.delta||0).toFixed(3)}</div></div>
+  if(!six.length && !fiv.length){
+    el.innerHTML=`<div class="empty"><b>本期无逐团数值</b><br>${h(D.note||'')}<br>不拿文字位次凑成数值分。</div>`;
+    return;
+  }
+  const a=six[0]||fiv[0], b=six[1]||fiv[1]||{g:'—',score:0};
+  const gap=Math.abs((a.score||0)-(b.score||0)).toFixed(3);
+  const bestCov=[...D.groups].filter(x=>x.cov!=null).sort((x,y)=>y.cov-x.cov)[0]||{cov:0};
+  el.innerHTML=`<div class="ovkpi">
+    <div class="tile"><div class="k">六代头名</div><div class="v">${h(a.g)}</div><div class="s">${(a.score||0).toFixed(3)}</div></div>
+    <div class="tile"><div class="k">与次席之差</div><div class="v">${gap}</div><div class="s">${h(b.g)} ${(b.score||0).toFixed(3)}</div></div>
+    <div class="tile"><div class="k">最高覆盖</div><div class="v">${bestCov.cov}/8</div><div class="s">源数越多分越稳</div></div>
   </div>`;
 })();
 
 // ---------- 榜单 ----------
 let bGen='六代', bSolo=null;
 panels[1].innerHTML = `
-  <h2>六平台位次剖面</h2>
+  <h2>平台位次剖面</h2>
   <div class="seg" id="genSeg"><button data-g="五代">五代</button><button data-g="六代" class="on">六代</button></div>
-  <div class="card chartcard"><svg id="chProf"></svg></div>
-  <div class="legend" id="lgProf"></div>
-  <div id="pkProf" class="pklist"></div>
-  <div class="hint">纵轴为位次（1 在顶部），跨平台连线看「哪边强、哪边断档」。点团名可只看该团。</div>`;
-const segBtn=[...panels[1].querySelectorAll('#genSeg button')];
-segBtn.forEach(b=>b.onclick=()=>{bGen=b.dataset.g;bSolo=null;segBtn.forEach(x=>x.classList.toggle('on',x.dataset.g===bGen));renderProf()});
-const chProf=document.getElementById('chProf'), lgProf=document.getElementById('lgProf'), pkProf=document.getElementById('pkProf');
+  <div id="profWrap">
+    <div class="card chartcard"><svg id="chProf"></svg></div>
+    <div class="legend" id="lgProf"></div>
+    <div id="pkProf" class="pklist"></div>
+    <div class="hint">纵轴为位次（#1 在顶部），跨平台连线看「哪边强、哪边断档」；点团名可只看该团。</div>
+  </div>`;
+let segBtn=[...panels[1].querySelectorAll('#genSeg button')];
+segBtn.forEach(b=>b.onclick=()=>{bGen=b.dataset.g;bSolo=null;
+  segBtn.forEach(x=>x.classList.toggle('on',x.dataset.g===bGen));renderProf()});
 function renderProf(){
-  const ser=profSeries(bGen,bSolo);
-  chProf._opt={labels:D.plats.map(p=>p.cn),series:ser,yScale:'sqrt',flip:false,
+  const wrap=document.getElementById('profWrap');
+  const list=gens[bGen].filter(g=>G[g]);
+  if(!list.length || !D.plats.length){
+    wrap.innerHTML=`<div class="empty"><b>本期没有逐平台位次落库</b><br>${h(D.note||'')}<br>榜单看「明细」页的原始表。</div>`;
+    return;
+  }
+  const ser=profSeries(bGen,bSolo,6);
+  const sv=document.getElementById('chProf');
+  sv._opt={labels:D.plats.map(p=>p.cn),series:ser,yScale:'sqrt',flip:false,
     yMin:1,yMax:100,vlabel:!!bSolo,vlabelEnd:true,vFmt:v=>'#'+v,yFmt:v=>v<=1?'#1':('#'+Math.round(v))};
-  drawChart(chProf,chProf._opt);
-  bindPick(chProf,pkProf,v=>'#'+v,true,g=>{bSolo=g;renderProf();toast('已只看 '+g)});
-  chProf.onclick=e=>{bindPick._pick&&bindPick._pick(e)};
-  legend(lgProf,chProf._opt,renderProf);
+  drawChart(sv,sv._opt);
+  bindPick(sv,document.getElementById('pkProf'),v=>'#'+v,true,g=>{bSolo=g;renderProf();toast('已只看 '+g)});
+  legend(document.getElementById('lgProf'),sv._opt,renderProf);
 }
 renderProf();
 
 // ---------- 走势 ----------
 let tGen='六代';
-panels[2].innerHTML = `
-  <h2>本期 vs 上期（四源同式）</h2>
-  <div class="seg" id="genSegT"><button data-g="五代">五代</button><button data-g="六代" class="on">六代</button></div>
-  <div class="card chartcard"><svg id="chTrend"></svg></div>
-  <div class="legend" id="lgTrend"></div>
-  <div class="hint">两条竖线之间的距离就是这两周的真实位移；点图内任意位置可读该周全部数值，点图例可关团。</div>
-  <div id="pkTrend" class="pklist"></div>
-  <div id="deltaList"></div>`;
-const segT=[...panels[2].querySelectorAll('#genSegT button')];
-segT.forEach(b=>b.onclick=()=>{tGen=b.dataset.g;segT.forEach(x=>x.classList.toggle('on',x.dataset.g===tGen));renderTrend()});
-const chTrend=document.getElementById('chTrend'), lgTrend=document.getElementById('lgTrend');
+panels[2].innerHTML = `<h2>本期 vs 上期</h2><div id="trendWrap"></div>`;
 function renderTrend(){
-  const list=gens[tGen].filter(g=>G[g]&&G[g].kr!=null);
-  const ser=list.map((g,i)=>({name:g,color:PAL2[i%PAL2.length],
-    vals:[G[g].prev,G[g].kr],off:i>=5}));
+  const wrap=document.getElementById('trendWrap');
+  const list=gens[tGen].filter(g=>G[g]&&G[g].score!=null);
+  const seg="";
+  if(!D.comparable){
+    wrap.innerHTML=`
+      <div class="empty"><b>本期不画位移线</b><br>${h(D.trendNote || D.note || '上期与本期口径不同，不能直接连线。')}
+        ${(D.g5.length||D.g6.length)?'<br>下面是本期分数，可作下期基准。</div>':'</div>'}
+      ${(D.g5.length||D.g6.length)?`<div class="card pickbox">${['六代','五代'].map(gn=>{const arr=gens[gn].filter(g=>G[g]&&G[g].score!=null);
+        return arr.length?`<div class="hint" style="margin:6px 0 2px">${gn}</div>`+arr.map(g=>`<div class="pk"><span>${h(g)}<i style="font-style:normal;color:#7f8d9c;font-size:11.5px;margin-left:6px">${h(G[g].title||'')}</i></span><b>${G[g].score.toFixed(3)}</b></div>`).join(''):''}).join('')}</div>`
+      :`<div style="margin-top:12px"><button onclick="go(4)" style="width:100%;padding:13px;border-radius:16px;border:1px solid rgba(94,234,212,.35);background:rgba(94,234,212,.1);color:#cdf5ec;font-size:14px;font-weight:700">去看本期原表</button></div>`}`;
+    return;
+  }
+  wrap.innerHTML=`
+    <div class="seg" id="genSegT"><button data-g="五代" class="${tGen==='五代'?'on':''}">五代</button>
+      <button data-g="六代" class="${tGen==='六代'?'on':''}">六代</button></div>
+    <div class="card chartcard"><svg id="chTrend"></svg></div>
+    <div class="legend" id="lgTrend"></div>
+    <div id="pkTrend" class="pklist"></div>
+    <div class="hint">上下两点的落差就是这两周的真实位移；点图内任意位置读该期全部数值。</div>
+    <div id="deltaList"></div>`;
+  [...wrap.querySelectorAll('#genSegT button')].forEach(b=>b.onclick=()=>{tGen=b.dataset.g;renderTrend()});
+  const ser=list.map((g,i)=>({name:g,color:PAL2[i%PAL2.length],vals:[G[g].prev,G[g].score],off:i>=5}));
   const vis=[];ser.filter(x=>!x.off).forEach(x=>x.vals.forEach(v=>{if(v!=null)vis.push(v)}));
-  const lo=Math.max(0,Math.min(...vis)-0.03), hi=Math.min(1,Math.max(...vis)+0.02);
-  chTrend._opt={labels:['上期 12-06','本期 12-09'],series:ser,yMin:lo,yMax:hi,
-    yFmt:v=>v.toFixed(2)};
-  drawChart(chTrend,chTrend._opt);
-  legend(lgTrend,chTrend._opt,renderTrend);
-  bindPick(chTrend,document.getElementById('pkTrend'),v=>v.toFixed(3),false);
+  const sv=document.getElementById('chTrend');
+  sv._opt={labels:['上期','本期'],series:ser,flip:true,
+    yMin:Math.max(0,Math.min(...vis)-0.03),yMax:Math.min(1,Math.max(...vis)+0.02),yFmt:v=>v.toFixed(2)};
+  drawChart(sv,sv._opt);
+  legend(document.getElementById('lgTrend'),sv._opt,renderTrend);
+  bindPick(sv,document.getElementById('pkTrend'),v=>v.toFixed(3),false);
   const sorted=[...list].sort((x,y)=>(G[y].delta||0)-(G[x].delta||0));
-  document.getElementById('deltaList').innerHTML =
-    `<div class="hint" style="margin-top:14px">按变化排序</div><div class="card">`+
-    sorted.map(g=>{const x=G[g],d=x.delta==null?null:x.delta;
-      const col=d==null?'#8d9aa8':(d>=0?'#5eead4':'#f87171');
-      return `<div class="pk" data-n="${h(g)}"><span>${h(g)}<i style="font-style:normal;color:#7f8d9c;font-size:11.5px;margin-left:6px">${x.prev==null?'—':x.prev.toFixed(3)} → ${(x.kr||0).toFixed(3)}</i></span><b style="color:${col}">${d==null?'—':(d>=0?'+':'')+d.toFixed(3)}</b></div>`}).join('')+`</div>`;
+  document.getElementById('deltaList').innerHTML=`<div class="hint" style="margin-top:14px">按变化排序</div><div class="card">`+
+    sorted.map(g=>{const x=G[g],d=x.delta;const col=d==null?'#8d9aa8':(d>=0?'#5eead4':'#f87171');
+      return `<div class="pk" data-n="${h(g)}"><span>${h(g)}<i style="font-style:normal;color:#7f8d9c;font-size:11.5px;margin-left:6px">${x.prev==null?'—':x.prev.toFixed(3)} → ${(x.score||0).toFixed(3)}</i></span><b style="color:${col}">${d==null?'—':(d>=0?'+':'')+d.toFixed(3)}</b></div>`}).join('')+`</div>`;
   [...document.querySelectorAll('#deltaList .pk')].forEach(el=>el.onclick=()=>openGroup(el.dataset.n));
 }
 renderTrend();
@@ -633,80 +674,93 @@ renderTrend();
 // ---------- 新闻 ----------
 panels[3].innerHTML = `
   <h2>本周新闻</h2>
-  <div class="note">A 档＝两家以上独立信源一致；B 档＝单源待核，只作为线索。</div>
-  <div class="hint" style="margin-top:14px">A 档 · 已交叉验证</div>
-  <div id="newsA"></div>
-  <div class="hint" style="margin-top:18px">B 档 · 单源待核</div>
-  <div id="newsB"></div>`;
-document.getElementById('newsA').innerHTML = D.news_a.map(n=>`
-  <div class="ncard red">
-    <div class="top"><span class="tag">${h(n.no)}</span></div>
-    <div class="zh">${h(n.t)}</div>
-    <div class="sum">${h(n.p)}</div>
-    ${n.note?`<div class="also">${h(n.note)}</div>`:''}
-    <div class="foot"><span>${h(n.src)}</span></div>
-  </div>`).join('');
-document.getElementById('newsB').innerHTML = D.news_b.map(n=>`
-  <div class="ncard black">
-    <div class="zh">${h(n.t)}</div>
-    <div class="sum">${h(n.p)}</div>
-  </div>`).join('');
+  <div class="note">A 档＝两家以上独立信源一致；B 档＝单源待核，只作线索。</div>
+  <div id="newsA"></div><div id="newsB"></div>`;
+(function(){
+  const A=D.news_a||[], B=D.news_b||[];
+  document.getElementById('newsA').innerHTML = A.length ? A.map(n=>`
+    <div class="ncard red"><div class="top"><span class="tag">${h(n.no)}</span></div>
+      <div class="zh">${h(n.t)}</div><div class="sum">${h(n.p)}</div>
+      ${n.note?`<div class="also">${h(n.note)}</div>`:''}
+      ${n.src?`<div class="foot"><span>${h(n.src)}</span></div>`:''}</div>`).join('')
+    : `<div class="empty">本期 md 的新闻不是 A/B 结构，内容已并入要点与明细。</div>`;
+  document.getElementById('newsB').innerHTML = B.length
+    ? `<div class="hint" style="margin-top:16px">B 档 · 单源待核</div>` + B.map(n=>`
+      <div class="ncard black"><div class="zh">${h(n.t)}</div><div class="sum">${h(n.p)}</div></div>`).join('') : '';
+})();
 
 // ---------- 明细 ----------
+const TK=[['kr6','六代本土'],['kr5','五代本土'],['gl6','六代全球'],['gl5','五代全球']].filter(x=>D.tables[x[0]]);
 panels[4].innerHTML = `
-  <h2>四张 TOP10</h2>
-  <div class="seg" id="tblSeg">
-    <button data-k="kr6" class="on">六代本土</button><button data-k="kr5">五代本土</button>
-    <button data-k="gl6">六代全球</button><button data-k="gl5">五代全球</button>
-  </div>
+  <h2>榜单原始表</h2>
+  <div class="seg" id="tblSeg">${TK.map((x,i)=>`<button data-k="${x[0]}" class="${i?'':'on'}">${x[1]}</button>`).join('')}</div>
   <div class="tbl-wrap" id="tblBox"></div>
-  <h2 style="margin-top:24px">数据异常与可信度</h2>
-  <div id="anomBox"></div>
-  <h2 style="margin-top:24px">周影响力</h2>
+  <h2 style="margin-top:24px">数据异常与可信度</h2><div id="anomBox"></div>
   <div id="inflBox"></div>`;
-let tKey='kr6';
-const segK=[...panels[4].querySelectorAll('#tblSeg button')];
-segK.forEach(b=>b.onclick=()=>{tKey=b.dataset.k;segK.forEach(x=>x.classList.toggle('on',x.dataset.k===tKey));renderTbl()});
+let tKey=TK.length?TK[0][0]:null;
+[...panels[4].querySelectorAll('#tblSeg button')].forEach(b=>b.onclick=()=>{
+  tKey=b.dataset.k;
+  [...panels[4].querySelectorAll('#tblSeg button')].forEach(x=>x.classList.toggle('on',x.dataset.k===tKey));
+  renderTbl()});
 function renderTbl(){
-  const rowsArr=D.tables[tKey]||[];
-  document.getElementById('tblBox').innerHTML=`<table><thead><tr>${
-    ['#','团体','作品','分','覆盖'].map(t=>`<th>${t}</th>`).join('')}</tr></thead><tbody>${
-    rowsArr.map(r=>`<tr><td class="num">${h(r[0])}</td><td>${h(r[1])}</td><td>${h(r[2])}</td>
-      <td class="num">${h(r[3])}</td><td class="num">${h(r[4]||'')}</td></tr>`).join('')}</tbody></table>`;
+  const t=D.tables[tKey];
+  if(!t||!t.rows.length){document.getElementById('tblBox').innerHTML='<div class="empty">本期该榜未落库。</div>';return}
+  const box=document.getElementById('tblBox');
+  const wide = t.head.length>7 || t.head.some(c=>c.length>=14);
+  if(wide){
+    box.classList.remove('tbl-wrap');
+    const isPlat=c=>/melon|genie|bugs|flo|vibe|circle|apple|spotify|youtube/i.test(c);
+    const cols=t.head.slice(3);
+    box.innerHTML=t.rows.map(r=>{
+      const kv=cols.map((c,i)=>({c,v:r[i+3]||''})).filter(x=>!isPlat(x.c));
+      const pl=cols.map((c,i)=>({c,v:r[i+3]||''})).filter(x=>isPlat(x.c));
+      return `<div class="rowcard"><div class="hd"><em>${h(r[0])}</em>
+        <b>${h(r[1]||'')}</b><span>${h(r[2]||'')}</span></div>
+        ${kv.map(x=>`<div class="kv"><i>${h(x.c)}</i><b>${h(x.v)}</b></div>`).join('')}
+        ${pl.length?`<div class="chips" style="margin-top:8px">${pl.map(x=>`<span class="chip">${h(x.c)} <b>${h(x.v)}</b></span>`).join('')}</div>`:''}</div>`}).join('');
+    return;
+  }
+  box.classList.add('tbl-wrap');
+  box.innerHTML=`<table><thead><tr>${t.head.map(c=>`<th>${h(c)}</th>`).join('')}</tr></thead>
+    <tbody>${t.rows.map(r=>`<tr>${r.map((c,i)=>`<td class="${i===0?'num':''}">${h(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
 }
-renderTbl();
-document.getElementById('anomBox').innerHTML=D.anom.map(x=>`<div class="ncard"><div class="top">
-  <span class="tag">${h(x.id)}</span></div><div class="zh" style="font-size:14.5px">${h(x.t)}</div>
-  <div class="sum">${h(x.p)}</div></div>`).join('');
-document.getElementById('inflBox').innerHTML=`<div class="card">
-  <div class="hint" style="margin:0 0 6px">六代</div>
-  ${D.infl['6'].map(r=>`<div class="pk"><span>${h(r[0])}</span><b>${h(r[1])}</b></div>`).join('')}
-  <div class="hint" style="margin:14px 0 6px">五代</div>
-  ${D.infl['5'].map(r=>`<div class="pk"><span>${h(r[0])}</span><b>${h(r[1])}</b></div>`).join('')}
-</div>`;
+if(tKey) renderTbl();
+setTimeout(()=>{const w=document.getElementById('tblBox');
+  if(w&&w.scrollWidth-w.clientWidth>8&&!document.getElementById('tblHint')){
+    const d=document.createElement('div');d.className='tblhint';d.id='tblHint';
+    d.textContent='表格较宽，左右滑动看全列';w.parentNode.insertBefore(d,w);}},60);
+document.getElementById('anomBox').innerHTML=(D.anom&&D.anom.length)
+  ? D.anom.map(x=>`<div class="ncard"><div class="top"><span class="tag">${h(x.id)}</span></div>
+      <div class="zh" style="font-size:14.5px">${h(x.t)}</div><div class="sum">${h(x.p)}</div></div>`).join('')
+  : '<div class="empty">本期未单列异常清单。</div>';
+(function(){
+  const i6=D.infl['6']||[], i5=D.infl['5']||[];
+  if(!i6.length && !i5.length) return;
+  document.getElementById('inflBox').innerHTML=`<h2 style="margin-top:24px">周影响力</h2><div class="card">
+    ${i6.length?`<div class="hint" style="margin:0 0 6px">六代</div>`+i6.map(r=>`<div class="pk"><span>${h(r[0])}</span><b>${h(r[1])}</b></div>`).join(''):''}
+    ${i5.length?`<div class="hint" style="margin:14px 0 6px">五代</div>`+i5.map(r=>`<div class="pk"><span>${h(r[0])}</span><b>${h(r[1])}</b></div>`).join(''):''}
+  </div>`;
+})();
 
 // ---------- 抽屉 ----------
 const sheet=document.getElementById('sheet'), sheetMask=document.getElementById('sheetMask'),
 sheetBody=document.getElementById('sheetBody');
 function closeSheet(){sheet.classList.remove('on');sheetMask.classList.remove('on')}
-sheetMask.onclick=closeSheet;
-document.getElementById('sheetX').onclick=closeSheet;
+sheetMask.onclick=closeSheet; document.getElementById('sheetX').onclick=closeSheet;
 function openGroup(g){
-  const x=G[g]; if(!x)return;
+  const x=G[g]; if(!x) return;
   const d=x.delta;
   sheetBody.innerHTML=`
     <h3>${h(g)}</h3>
-    <div class="sub">${x.gen===5?'五代':'六代'} · ${h(x.title||'')} · 四源覆盖 ${x.cov||0}/4</div>
+    <div class="sub">${x.gen===5?'五代':'六代'} · ${h(x.title||'')} · 覆盖 ${x.cov==null?'—':x.cov}</div>
     <div class="kpi">
-      <div><div class="l">本期本土分</div><div class="v">${(x.kr||0).toFixed(3)}</div></div>
-      <div><div class="l">上期（同式）</div><div class="v">${x.prev==null?'—':x.prev.toFixed(3)}</div></div>
+      <div><div class="l">本期分</div><div class="v">${x.score==null?'—':x.score.toFixed(3)}</div></div>
+      <div><div class="l">上期同式</div><div class="v">${x.prev==null?'—':x.prev.toFixed(3)}</div></div>
       <div><div class="l">变化</div><div class="v" style="color:${d==null?'#8d9aa8':(d>=0?'#5eead4':'#f87171')}">${d==null?'—':(d>=0?'+':'')+d.toFixed(3)}</div></div>
     </div>
     <div class="chips">${D.plats.map(p=>`<span class="chip ${x.pr[p.k]!=null?'':'miss'}">${p.cn} <b>${x.pr[p.k]!=null?'#'+x.pr[p.k]:'—'}</b></span>`).join('')}</div>
-    <div class="hint" style="margin-top:14px">六平台位次剖面</div>
-    <div class="card chartcard" style="margin:6px 0 10px"><svg id="shProf"></svg></div>
-    <div class="hint">分数位移</div>
-    <div class="card chartcard" style="margin:6px 0 8px"><svg id="shTrend"></svg></div>
+    ${D.plats.length?`<div class="hint" style="margin-top:14px">平台位次剖面</div>
+      <div class="card chartcard" style="margin:6px 0 10px"><svg id="shProf"></svg></div>`:''}
     <div style="display:flex;gap:8px;margin:16px 0 4px">
       <button id="shOnly" style="flex:1;padding:12px;border-radius:15px;border:1px solid rgba(94,234,212,.45);background:linear-gradient(135deg,rgba(94,234,212,.24),rgba(125,211,252,.16));color:#eaf6f4;font-size:14.5px;font-weight:700">只看这个团</button>
       <button id="shClose" style="flex:0 0 88px;padding:12px;border-radius:15px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);color:#8d9aa8;font-size:14.5px">关闭</button>
@@ -714,22 +768,15 @@ function openGroup(g){
   sheet.classList.add('on'); sheetMask.classList.add('on');
   requestAnimationFrame(()=>{
     const s1=document.getElementById('shProf');
-    s1._opt={labels:D.plats.map(p=>p.cn),series:[{name:g,color:'#5eead4',
-      vals:D.plats.map(p=>x.pr[p.k]==null?null:x.pr[p.k])}],yScale:'sqrt',flip:false,
-      yMin:1,yMax:100,vlabel:true,vlabelEnd:true,vFmt:v=>'#'+v,yFmt:v=>v<=1?'#1':('#'+Math.round(v))};
-    drawChart(s1,s1._opt);
-    const s2=document.getElementById('shTrend');
-    s2._opt={labels:['上期','本期'],series:[{name:g,color:'#a78bfa',vals:[x.prev,x.kr]}],
-      yFmt:v=>v.toFixed(2)};
-    drawChart(s2,s2._opt);
+    if(s1){
+      s1._opt={labels:D.plats.map(p=>p.cn),series:[{name:g,color:'#5eead4',
+        vals:D.plats.map(p=>x.pr[p.k]==null?null:x.pr[p.k])}],yScale:'sqrt',flip:false,
+        yMin:1,yMax:100,vlabel:true,vlabelEnd:true,vFmt:v=>'#'+v,yFmt:v=>v<=1?'#1':('#'+Math.round(v))};
+      drawChart(s1,s1._opt);
+    }
   });
   document.getElementById('shClose').onclick=closeSheet;
-  document.getElementById('shOnly').onclick=()=>{
-    const is6=x.gen===6; bGen=is6?'六代':'五代'; tGen=bGen; bSolo=g;
-    segBtn.forEach(s=>s.classList.toggle('on',s.dataset.g===bGen));
-    segT.forEach(s=>s.classList.toggle('on',s.dataset.g===tGen));
-    closeSheet(); go(1); renderProf(); toast('已只看 '+g);
-  };
+  document.getElementById('shOnly').onclick=()=>{bGen=x.gen===6?'六代':'五代';bSolo=g;closeSheet();go(1);renderProf();toast('已只看 '+g)};
 }
 document.addEventListener('click',e=>{
   const t=e.target instanceof Element?e.target.closest('.pk'):null;
