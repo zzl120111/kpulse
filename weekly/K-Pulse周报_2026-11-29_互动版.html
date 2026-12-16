@@ -530,7 +530,7 @@ function drawChart(svg,opt){
     }
     p+=`<path d="${d}" fill="none" stroke="${s.color}" stroke-width="5.5" opacity=".22" stroke-linecap="round" filter="url(#${U}g)"/>`;
     p+=`<path class="ln" d="${d}" fill="none" stroke="url(#${U}s${si})" stroke-width="${solo?2.9:2.1}" stroke-linejoin="round" stroke-linecap="round"/>`;
-    if(opt.vlabel){
+    if(opt.vlabel&&(!opt.labelNames||opt.labelNames.indexOf(s.name)>=0)){
       const V=s.vals, n=V.length, keep=new Set([0,n-1]);
       for(let i=1;i<n-1;i++){if(V[i]==null)continue;
         const a=V[i-1],b=V[i+1];
@@ -612,6 +612,7 @@ panels[1].innerHTML = `
   <div id="profWrap">
     <div class="card chartcard"><svg id="chProf"></svg></div>
     <div class="legend" id="lgProf"></div>
+    <div id="soloProf" style="display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 2px"></div>
     <div id="pkProf" class="pklist"></div>
     <div class="hint">纵轴为位次（#1 在顶部），跨平台连线看「哪边强、哪边断档」；点团名可只看该团。</div>
   </div>`;
@@ -629,10 +630,18 @@ function renderProf(){
   const ser=profSeries(bGen,bSolo,6);
   const sv=document.getElementById('chProf');
   sv._opt={labels:D.plats.map(p=>p.cn),series:ser,yScale:'sqrt',flip:false,
-    yMin:1,yMax:100,vlabel:!!bSolo,vlabelEnd:true,vFmt:v=>'#'+v,yFmt:v=>v<=1?'#1':('#'+Math.round(v))};
+    yMin:1,yMax:100,vlabel:true,vlabelEnd:true,labelNames:bSolo?null:ser.slice(0,1).map(x=>x.name),vFmt:v=>'#'+v,yFmt:v=>v<=1?'#1':('#'+Math.round(v))};
   drawChart(sv,sv._opt);
   bindPick(sv,document.getElementById('pkProf'),v=>'#'+v,true,g=>{bSolo=g;renderProf();toast('已只看 '+g)});
   legend(document.getElementById('lgProf'),sv._opt,renderProf);
+  const sb=document.getElementById('soloProf');
+  if(sb){
+    const st=['padding:7px 12px;border-radius:14px;font-size:12.5px;font-weight:700;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#dfe9f2'];
+    const stOn='padding:7px 12px;border-radius:14px;font-size:12.5px;font-weight:800;border:1px solid rgba(94,234,212,.55);background:rgba(94,234,212,.16);color:#cdf5ec';
+    sb.innerHTML=`<button data-g="" style="${bSolo?'':'padding:7px 12px;border-radius:14px;font-size:12.5px;font-weight:800;border:1px solid rgba(94,234,212,.55);background:rgba(94,234,212,.16);color:#cdf5ec'}">全部</button>`+
+      list.map(g=>`<button data-g="${h(g)}" style="${bSolo===g?'padding:7px 12px;border-radius:14px;font-size:12.5px;font-weight:800;border:1px solid rgba(94,234,212,.55);background:rgba(94,234,212,.16);color:#cdf5ec;':st}">${h(g)}</button>`).join('');
+    [...sb.children].forEach(b=>b.onclick=()=>{bSolo=b.dataset.g||null;renderProf()});
+  }
 }
 renderProf();
 
