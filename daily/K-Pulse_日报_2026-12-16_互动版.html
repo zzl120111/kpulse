@@ -1,0 +1,936 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>K-Pulse 日报 · 2026-12-16 · 互动版</title>
+<style>
+:root{
+  --bg:#05080c; --ink:#eaf1f8; --dim:#93a1b1;
+  --glass1:rgba(255,255,255,.105); --glass2:rgba(255,255,255,.028);
+  --line:rgba(255,255,255,.13);
+  --acc:#5eead4; --ice:#7dd3fc; --vio:#a78bfa; --rose:#f472b6; --amber:#fbbf24; --red:#fb7185;
+  --ease:cubic-bezier(.16,1,.3,1); --spring:cubic-bezier(.34,1.42,.64,1);
+  --r:22px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:#05080c}
+html,body{margin:0;overflow-x:hidden;background:transparent;color:var(--ink);
+  font:16px/1.72 -apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC",sans-serif;
+  letter-spacing:.005em;-webkit-font-smoothing:antialiased}
+/* —— 背景：极光 + 颗粒 —— */
+body::before{content:'';position:fixed;inset:-25%;z-index:-2;pointer-events:none;
+  background:
+    radial-gradient(40% 34% at 16% 10%, rgba(94,234,212,.34), transparent 64%),
+    radial-gradient(36% 32% at 84% 4%, rgba(167,139,250,.32), transparent 66%),
+    radial-gradient(46% 40% at 72% 84%, rgba(125,211,252,.26), transparent 68%),
+    radial-gradient(32% 28% at 20% 90%, rgba(244,114,182,.22), transparent 64%),
+    radial-gradient(26% 22% at 52% 46%, rgba(94,234,212,.10), transparent 70%),
+    #05080c;
+  filter:blur(28px) saturate(120%);
+  animation:aurora 32s ease-in-out infinite alternate}
+body::after{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.045;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/></filter><rect width='140' height='140' filter='url(%23n)'/></svg>")}
+@keyframes aurora{0%{transform:translate3d(-2%,-1%,0) scale(1)}50%{transform:translate3d(2%,2%,0) scale(1.06)}100%{transform:translate3d(-1%,1%,0) scale(1.02)}}
+a{color:var(--ice);text-decoration:none}
+header{padding:26px 18px 10px;position:relative}
+header::before{content:'K-PULSE · DAILY BRIEF';display:block;font-size:10.5px;letter-spacing:.34em;
+  color:rgba(94,234,212,.62);margin-bottom:9px;font-weight:600}
+h1{font-size:25px;line-height:1.24;margin:0 0 8px;font-weight:800;letter-spacing:-.022em}
+h1 span{background:linear-gradient(96deg,#7dd3fc,#5eead4 38%,#a78bfa 92%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 2px 18px rgba(94,234,212,.28))}
+.meta{font-size:12.5px;color:var(--dim);line-height:1.6}
+.badge{display:inline-block;margin-top:11px;padding:4px 11px;border-radius:999px;font-size:11.5px;
+  background:rgba(251,191,36,.12);color:#fcd34d;border:1px solid rgba(251,191,36,.26);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);letter-spacing:.02em}
+/* —— 导航：玻璃胶囊 + 滑块 —— */
+nav{position:sticky;top:0;z-index:40;display:flex;gap:4px;padding:9px 12px 11px;
+  background:linear-gradient(180deg,rgba(6,9,13,.82),rgba(6,9,13,.42));
+  backdrop-filter:blur(26px) saturate(190%);-webkit-backdrop-filter:blur(26px) saturate(190%);
+  border-bottom:1px solid rgba(255,255,255,.07);overflow-x:auto;scrollbar-width:none;position:relative}
+nav::-webkit-scrollbar{display:none}
+nav button{position:relative;z-index:2;flex:0 0 auto;border:0;background:transparent;color:rgba(147,161,177,.9);
+  padding:8px 16px;border-radius:999px;font-size:14px;font-weight:600;letter-spacing:.01em;
+  transition:color .4s var(--ease),transform .35s var(--spring)}
+nav button:active{transform:scale(.94)}
+nav button.on{color:#04120f}
+#navPill{position:absolute;top:9px;left:0;height:36px;border-radius:999px;z-index:1;
+  background:linear-gradient(135deg,#7dd3fc,#5eead4 60%,#a7f3d0);
+  box-shadow:0 8px 26px -6px rgba(94,234,212,.65),inset 0 1px 0 rgba(255,255,255,.65);
+  transition:transform .58s var(--ease),width .58s var(--ease);pointer-events:none}
+/* —— 分区滑动 —— */
+#deck{display:flex;will-change:transform;transform:translate3d(0,0,0)}
+#deck.drag{transition:none}
+.panel{flex:0 0 100%;max-width:100%;min-width:0;padding:16px 15px 26px;
+  opacity:.35;transform:scale(.97) translateY(6px);
+  transition:opacity .55s var(--ease),transform .62s var(--ease)}
+.panel.act{opacity:1;transform:none}
+.panel:not(.act) .card,.panel:not(.act) .ncard{backdrop-filter:none;-webkit-backdrop-filter:none}
+.panel.act>*{animation:rise .72s var(--ease) both}
+.panel.act>*:nth-child(1){animation-delay:.02s}
+.panel.act>*:nth-child(2){animation-delay:.07s}
+.panel.act>*:nth-child(3){animation-delay:.12s}
+.panel.act>*:nth-child(4){animation-delay:.17s}
+.panel.act>*:nth-child(5){animation-delay:.22s}
+.panel.act>*:nth-child(6){animation-delay:.27s}
+.panel.act>*:nth-child(n+7){animation-delay:.31s}
+@keyframes rise{from{opacity:0;transform:translateY(14px) scale(.995)}to{opacity:1;transform:none}}
+/* —— 排版 —— */
+h2{font-size:17.5px;margin:22px 0 12px;font-weight:750;letter-spacing:-.01em;display:flex;align-items:center;gap:9px}
+h2::before{content:'';width:3px;height:17px;border-radius:2px;
+  background:linear-gradient(180deg,#7dd3fc,#5eead4);box-shadow:0 0 14px rgba(94,234,212,.7)}
+h3{font-size:14.5px;margin:18px 0 9px;color:#bfe9e2;letter-spacing:.02em;font-weight:650}
+/* —— 玻璃卡片 —— */
+.card{position:relative;overflow:hidden;border-radius:var(--r);padding:15px 16px;margin:12px 0;
+  background:
+    linear-gradient(152deg,rgba(255,255,255,.115),rgba(255,255,255,.028) 42%,rgba(255,255,255,.055)),
+    rgba(14,20,27,.42);
+  backdrop-filter:blur(26px) saturate(185%);-webkit-backdrop-filter:blur(26px) saturate(185%);
+  border:1px solid rgba(255,255,255,.145);
+  box-shadow:0 24px 50px -22px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.24),
+             inset 0 -26px 50px -40px rgba(94,234,212,.45);
+  transition:transform .45s var(--spring),box-shadow .5s var(--ease),border-color .4s}
+.card:active{transform:scale(.988)}
+.card::before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:radial-gradient(120% 60% at 8% -10%,rgba(255,255,255,.18),transparent 60%);opacity:.55}
+.card::after{content:'';position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
+  background:linear-gradient(142deg,rgba(255,255,255,.55),rgba(255,255,255,0) 34%,rgba(94,234,212,.45) 68%,rgba(167,139,250,.5));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  mask-composite:exclude;opacity:.5}
+.card>*{position:relative;z-index:1}
+.three .it{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.07)}
+.three .it:last-child{border-bottom:0;padding-bottom:2px}
+.three .it:first-child{padding-top:2px}
+.three .no{flex:0 0 26px;height:26px;border-radius:9px;display:flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:800;color:#04120f;letter-spacing:0;
+  background:linear-gradient(140deg,#7dd3fc,#5eead4);box-shadow:0 6px 18px -6px rgba(94,234,212,.8)}
+.three .tx{font-size:15px;line-height:1.82;color:#dde8f2}
+.three .tx b{color:#eafffb;font-weight:750}
+/* —— 分段控件 —— */
+.seg{display:flex;gap:7px;margin:12px 0 6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.seg::-webkit-scrollbar{display:none}
+.seg button{flex:0 0 auto;border:1px solid rgba(255,255,255,.11);border-radius:12px;padding:7px 14px;font-size:13.5px;
+  color:rgba(147,161,177,.95);background:rgba(255,255,255,.045);
+  backdrop-filter:blur(16px) saturate(150%);-webkit-backdrop-filter:blur(16px) saturate(150%);
+  transition:transform .3s var(--spring),color .35s var(--ease),background .35s,border-color .35s,box-shadow .4s}
+.seg button:active{transform:scale(.93)}
+.seg button.on{color:#eaf7f4;border-color:rgba(94,234,212,.55);
+  background:linear-gradient(135deg,rgba(94,234,212,.28),rgba(125,211,252,.16));
+  box-shadow:0 8px 26px -10px rgba(94,234,212,.9),inset 0 1px 0 rgba(255,255,255,.3)}
+.hint{font-size:12.5px;color:var(--dim);margin:8px 0;line-height:1.65}
+.swipe{position:relative;touch-action:pan-y}
+/* —— 团名 chip —— */
+.gsel{display:flex;gap:8px;overflow-x:auto;padding:6px 0 9px;scrollbar-width:none}
+.gsel::-webkit-scrollbar{display:none}
+.gsel button{flex:0 0 auto;border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:6px 14px;font-size:13px;
+  color:rgba(147,161,177,.95);background:rgba(255,255,255,.05);
+  backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);
+  transition:transform .32s var(--spring),color .3s,background .4s,box-shadow .45s,border-color .4s}
+.gsel button:active{transform:scale(.92)}
+.gsel button.on{color:#04120f;font-weight:750;border-color:transparent;
+  background:linear-gradient(135deg,#7dd3fc,#5eead4 55%,#a7f3d0);
+  box-shadow:0 10px 28px -8px rgba(94,234,212,.95),inset 0 1px 0 rgba(255,255,255,.6)}
+/* —— 图例 —— */
+.legend{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:10px}
+.legend button{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.11);border-radius:999px;
+  color:var(--dim);font-size:11.5px;padding:4px 10px;display:flex;align-items:center;gap:6px;
+  transition:transform .3s var(--spring),opacity .3s,color .3s,background .3s}
+.legend button:active{transform:scale(.93)}
+.legend button i{width:8px;height:8px;border-radius:50%;display:inline-block;box-shadow:0 0 10px currentColor}
+.legend button.off{opacity:.34;text-decoration:line-through}
+/* —— 图表 —— */
+.chartcard{padding:12px 9px 6px;margin:12px 0}
+.chartcard svg{width:100%;height:auto;display:block;touch-action:pan-y;overflow:visible}
+.ln{transition:stroke-dashoffset 1.15s var(--ease)}
+.dt{transform-box:fill-box;transform-origin:center;animation:pop .55s var(--spring) both}
+@keyframes pop{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+.dotlab{animation:fadeUp .6s var(--ease) both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.pickbox{margin-top:10px}
+.pickbox .pk{display:flex;justify-content:space-between;gap:8px;padding:9px 3px;font-size:13.5px;
+  border-bottom:1px solid rgba(255,255,255,.06);transition:background .25s}
+.pickbox .pk:last-child{border-bottom:0}
+.pickbox .pk:active{background:rgba(255,255,255,.05)}
+.pickbox .pk b{font-variant-numeric:tabular-nums;letter-spacing:.01em}
+/* —— 概览 KPI —— */
+.ovkpi{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 6px}
+.ovkpi .tile{position:relative;overflow:hidden;border-radius:18px;padding:13px 14px;
+  background:linear-gradient(155deg,rgba(255,255,255,.12),rgba(255,255,255,.03));
+  border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(20px) saturate(180%);
+  -webkit-backdrop-filter:blur(20px) saturate(180%);
+  box-shadow:0 18px 40px -22px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.24);
+  animation:rise .7s var(--ease) both}
+.ovkpi .tile:nth-child(2){animation-delay:.06s}
+.ovkpi .tile:nth-child(3){animation-delay:.12s;grid-column:span 2}
+.ovkpi .k{font-size:11px;letter-spacing:.14em;color:rgba(147,161,177,.95);text-transform:uppercase}
+.ovkpi .v{font-size:19px;font-weight:800;margin-top:5px;letter-spacing:-.02em;
+  background:linear-gradient(120deg,#eaf7f4,#7dd3fc);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ovkpi .s{font-size:13px;color:#9fb0c1;margin-top:2px;font-variant-numeric:tabular-nums}
+/* —— 详情卡 —— */
+.detail{margin-top:12px}
+.detail .big{font-size:27px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em;
+  background:linear-gradient(120deg,#eaf7f4,#5eead4);-webkit-background-clip:text;background-clip:text;color:transparent}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.chip{font-size:12.5px;padding:4px 10px;border-radius:9px;color:rgba(200,214,228,.9);
+  background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.1);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.chip b{color:#eaf7f4}
+.chip.miss{opacity:.4;text-decoration:line-through}
+svg.trend{width:100%;height:96px;display:block}
+.focusbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 2px 0}
+.focusbar .fb{font-size:12.5px;color:var(--ice);padding:4px 10px;border-radius:999px;
+  background:rgba(125,211,252,.1);border:1px solid rgba(125,211,252,.24)}
+/* —— 新闻 —— */
+.news-filter{display:flex;gap:7px;overflow-x:auto;padding:3px 0 8px;scrollbar-width:none}
+.news-filter::-webkit-scrollbar{display:none}
+.news-filter button{flex:0 0 auto;font-size:12.5px;padding:6px 13px;border-radius:999px;color:var(--dim);
+  border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.045);backdrop-filter:blur(14px);
+  transition:transform .3s var(--spring),color .3s,background .35s,box-shadow .4s}
+.news-filter button:active{transform:scale(.93)}
+.news-filter button.on{color:#04120f;font-weight:700;border-color:transparent;
+  background:linear-gradient(135deg,#7dd3fc,#5eead4);box-shadow:0 8px 24px -10px rgba(94,234,212,.95)}
+.ncard{position:relative;overflow:hidden;contain:paint;border-radius:20px;padding:14px 15px;margin:12px 0;
+  background:linear-gradient(155deg,rgba(255,255,255,.1),rgba(255,255,255,.025) 55%),rgba(14,20,27,.46);
+  backdrop-filter:blur(15px) saturate(170%);-webkit-backdrop-filter:blur(15px) saturate(170%);
+  border:1px solid rgba(255,255,255,.12);
+  box-shadow:0 20px 44px -24px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,255,255,.2);
+  animation:rise .6s var(--ease) both}
+.ncard.red{border-left:2px solid rgba(94,234,212,.85)}
+.ncard.black{border-left:2px solid rgba(251,113,133,.85)}
+.ncard .top{display:flex;align-items:center;gap:8px;margin-bottom:7px;flex-wrap:wrap}
+.tag{font-size:11.5px;padding:3px 9px;border-radius:7px;background:rgba(255,255,255,.07);color:var(--dim);
+  border:1px solid rgba(255,255,255,.08)}
+.tag.g{color:#f9a8d4;border-color:rgba(244,114,182,.32);background:rgba(244,114,182,.1)}
+.ncard .zh{font-size:15.5px;font-weight:750;line-height:1.55;letter-spacing:-.005em}
+.ncard .sum{font-size:13.5px;color:#b7c5d4;margin:7px 0 0;line-height:1.7}
+.ncard .ko{font-size:12px;color:var(--dim);margin-top:8px;display:-webkit-box;-webkit-line-clamp:2;
+  -webkit-box-orient:vertical;overflow:hidden}
+.ncard.open .ko{-webkit-line-clamp:unset}
+.ncard .foot{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:12px;color:var(--dim)}
+.ncard .more{color:var(--ice);font-size:12.5px}
+.also{margin:9px 0 0;padding:9px 11px;background:rgba(8,12,17,.55);border-radius:12px;font-size:12.5px;color:var(--dim);
+  border:1px solid rgba(255,255,255,.06)}
+.also div{margin:5px 0}
+/* —— 表格 —— */
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:9px 7px;text-align:left;border-bottom:1px solid rgba(255,255,255,.06)}
+th{color:#a7d8d1;font-weight:650;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+td.num{font-variant-numeric:tabular-nums;text-align:right}
+.tbl-wrap{max-height:330px;overflow:auto;border:1px solid rgba(255,255,255,.1);border-radius:16px;
+  background:rgba(10,14,19,.42);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.tbl-wrap table{min-width:0;table-layout:fixed}
+.tbl-wrap th,.tbl-wrap td{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tbl-wrap th:nth-child(1),.tbl-wrap td:nth-child(1){width:38px}
+.tbl-wrap th:nth-child(2),.tbl-wrap td:nth-child(2){width:54%}
+.more-btn{display:block;width:100%;margin:10px 0 2px;padding:11px;border-radius:14px;font-size:13.5px;
+  color:#d9f5f0;border:1px solid rgba(94,234,212,.35);
+  background:linear-gradient(135deg,rgba(94,234,212,.2),rgba(125,211,252,.12));
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  box-shadow:0 12px 30px -16px rgba(94,234,212,.9),inset 0 1px 0 rgba(255,255,255,.22);
+  transition:transform .3s var(--spring),box-shadow .4s}
+.more-btn:active{transform:scale(.97)}
+/* —— 抽屉 —— */
+.sheet-mask{position:fixed;inset:0;background:rgba(3,6,9,.55);opacity:0;pointer-events:none;z-index:59;
+  transition:opacity .5s var(--ease);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.sheet-mask.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:60;transform:translateY(114%);
+  transition:transform .68s var(--spring);padding:10px 18px calc(26px + env(safe-area-inset-bottom));
+  max-height:84vh;overflow:auto;border-radius:30px 30px 0 0;
+  background:linear-gradient(165deg,rgba(255,255,255,.13),rgba(255,255,255,.03) 40%),rgba(11,16,22,.72);
+  backdrop-filter:blur(34px) saturate(190%);-webkit-backdrop-filter:blur(34px) saturate(190%);
+  border:1px solid rgba(255,255,255,.16);border-bottom:0;
+  box-shadow:0 -30px 80px -30px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,255,255,.28)}
+.sheet.on{transform:translateY(0)}
+.sheet.drag{transition:none}
+.sheet .grab{width:46px;height:5px;border-radius:99px;background:rgba(255,255,255,.26);margin:6px auto 16px}
+.sheet h3{margin:2px 0 3px;font-size:22px;font-weight:800;letter-spacing:-.02em;color:#f2fbf9}
+.sheet .sub{font-size:12.5px;color:var(--dim);margin-bottom:14px}
+.sheet .x{position:absolute;right:16px;top:18px;width:32px;height:32px;border-radius:50%;
+  background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.14);color:#c8d6e4;font-size:14px;line-height:1;
+  backdrop-filter:blur(14px);transition:transform .35s var(--spring)}
+.sheet .x:active{transform:scale(.9)}
+.sheet .row{display:flex;justify-content:space-between;padding:10px 2px;font-size:13.5px;
+  border-bottom:1px solid rgba(255,255,255,.06)}
+.sheet .row:last-child{border-bottom:0}
+.sheet .kpi{display:flex;gap:9px;margin:6px 0 14px}
+.sheet .kpi>div{flex:1;border-radius:18px;padding:11px 12px;
+  background:linear-gradient(160deg,rgba(255,255,255,.11),rgba(255,255,255,.025));
+  border:1px solid rgba(255,255,255,.13);box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+.sheet .kpi .l{font-size:11px;color:var(--dim);letter-spacing:.02em}
+.sheet .kpi .v{font-size:20px;font-weight:780;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+/* —— Toast —— */
+.toast{position:fixed;left:50%;bottom:34px;transform:translate(-50%,18px);z-index:80;
+  padding:10px 18px;border-radius:999px;font-size:13px;color:#eaf7f4;opacity:0;pointer-events:none;
+  background:rgba(14,20,27,.72);border:1px solid rgba(255,255,255,.16);
+  backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);
+  box-shadow:0 18px 40px -18px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.25);
+  transition:opacity .38s var(--ease),transform .45s var(--spring)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.001ms !important;transition-duration:.001ms !important}}
+
+/* ===== 玻璃交互层 v1 ===== */
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+button,a,.btn,.chip,.pk,.legend button,.seg button,.row,.gsel button{touch-action:manipulation;cursor:pointer}
+.panel{overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch}
+
+/* —— 触屏：热区、按下反馈、滚动惯性 —— */
+@media (hover:none){
+  nav button{min-height:44px;padding-top:11px;padding-bottom:11px}
+  .seg button{min-height:42px;padding:10px 16px;font-size:14px}
+  .gsel button{min-height:38px;padding:8px 15px}
+  .legend button{min-height:34px;padding:6px 11px}
+  .news-filter button{min-height:38px;padding:9px 15px}
+  .btn,.more-btn{min-height:42px;display:inline-flex;align-items:center;justify-content:center}
+  .pk{padding:13px 4px}
+  .pickbox .pk:active,.pk:active{background:rgba(255,255,255,.07);border-radius:10px}
+  .card:active,.ncard:active,.tile:active{transform:scale(.994)}
+  .btn:active,.seg button:active,.gsel button:active,.legend button:active,.more-btn:active{transform:scale(.95)}
+  .chartcard svg{touch-action:pan-y}
+}
+
+/* —— 鼠标：玻璃抬升、跟随高光、边缘发光 —— */
+@media (hover:hover) and (pointer:fine){
+  .card,.ncard,.tile,.pk,.btn,.more-btn,.seg button,.legend button,.gsel button,nav button{
+    position:relative;isolation:isolate}
+  .card,.ncard,.tile{
+    transition:transform .5s var(--spring),box-shadow .55s var(--ease),
+      border-color .45s var(--ease),background .5s var(--ease)}
+  .card:hover,.ncard:hover,.tile:hover{
+    transform:translateY(-3px);
+    border-color:rgba(255,255,255,.30);
+    box-shadow:0 34px 68px -30px rgba(0,0,0,.96),
+      0 0 0 1px rgba(94,234,212,.20),
+      0 0 38px -12px rgba(94,234,212,.40),
+      inset 0 1px 0 rgba(255,255,255,.34)}
+  .btn:hover,.more-btn:hover,.seg button:hover,.legend button:hover,.gsel button:hover,nav button:hover{
+    transform:translateY(-1px);
+    border-color:rgba(94,234,212,.42)}
+  .btn:hover,.more-btn:hover{box-shadow:0 16px 34px -18px rgba(94,234,212,.9)}
+  .row:hover{background:rgba(255,255,255,.035);border-radius:12px}
+  .card.press,.ncard.press,.tile.press{transform:scale(.988) translateY(-1px)}
+  .btn.press,.seg button.press,.gsel button.press,.legend button.press{transform:scale(.94)}
+}
+
+/* 跟随指针的玻璃高光 */
+.gfx{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0;opacity:0;
+  transition:opacity .52s var(--ease);
+  background:
+    radial-gradient(300px 210px at var(--mx,50%) var(--my,50%),
+      rgba(255,255,255,.20),rgba(125,211,252,.13) 32%,rgba(94,234,212,.07) 52%,transparent 70%),
+    radial-gradient(120px 90px at var(--mx,50%) var(--my,50%),
+      rgba(255,255,255,.16),transparent 72%)}
+.gfx.on{opacity:1}
+.card>.gfx,.ncard>.gfx,.tile>.gfx{z-index:0}
+.card>*:not(.gfx),.ncard>*:not(.gfx),.tile>*:not(.gfx){position:relative;z-index:1}
+
+/* 按下涟漪 */
+.rip{position:absolute;width:18px;height:18px;border-radius:50%;pointer-events:none;z-index:3;
+  transform:translate(-50%,-50%) scale(0);
+  background:radial-gradient(circle,rgba(255,255,255,.55),rgba(94,234,212,.38) 42%,rgba(94,234,212,0) 72%);
+  animation:ripOut .66s var(--ease) forwards}
+@keyframes ripOut{60%{opacity:.9}100%{transform:translate(-50%,-50%) scale(13);opacity:0}}
+
+/* —— 桌面：正文居中成栏，图表不随屏宽无限放大 —— */
+@media (min-width:900px){
+  header{max-width:860px;margin:0 auto;padding:30px 24px 8px}
+  nav{width:fit-content;max-width:860px;margin:0 auto;justify-content:center}
+  .panel{max-width:100%;padding-left:max(24px,calc(50% - 430px));padding-right:max(24px,calc(50% - 430px))}
+  .chartcard{max-width:660px;margin-left:auto;margin-right:auto}
+  .tbl-wrap{max-height:440px}
+  .sheet{width:min(600px,100%);left:50%;right:auto;transform:translate(-50%,114%)}
+  .sheet.on{transform:translate(-50%,0)}
+  .toast{left:50%}
+  body{overflow-y:auto}
+  .deck, #deck{will-change:transform}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .gfx,.rip{display:none}
+}
+</style></head><body>
+<header>
+  <h1><span>K-Pulse 日报 · 2026-12-16</span>｜五代 / 六代</h1>
+  <div class="meta">韩音源取数 12-17 00:03 KST · 链路 12/12 · 曲线上点按读数，左右滑动切分区</div>
+  <div class="badge" id="badge"></div>
+</header>
+<nav id="nav"></nav>
+<div id="deck"></div>
+<div class="toast" id="toast"></div>
+<div class="sheet-mask" id="sheetMask"></div>
+<div class="sheet" id="sheet"><div class="grab"></div><button class="x" id="sheetX">✕</button><div id="sheetBody"></div></div>
+<script>
+const D = {"day": "2026-12-16", "stamp": "12-17 00:03 KST", "okn": 12, "tot": 12, "dates": ["2026-12-13", "2026-12-14", "2026-12-15", "2026-12-16"], "gen5": ["AB6IX", "ATEEZ", "Billlie", "ENHYPEN", "ITZY", "IVE", "Kep1er", "LE SSERAFIM", "NMIXX", "NewJeans", "STAYC", "Stray Kids", "THE BOYZ", "TOMORROW X TOGETHER", "TREASURE", "Weeekly", "aespa", "fromis_9"], "gen6": ["A2O", "ALLDAY PROJECT", "BABYMONSTER", "BOYNEXTDOOR", "CORTIS", "Hearts2Hearts", "ILLIT", "KATSEYE", "KISS OF LIFE", "KiiiKiii", "MEOVV", "PLAVE", "QWER", "RESCENE", "RIIZE", "TWS", "ZEROBASEONE", "izna", "tripleS"], "series": {"2026-12-13": {"ILLIT": {"s": 0.976, "c": 5, "p": {"melon": 3, "genie": 6, "bugs": 3, "flo": 3, "vibe": 2}}, "RESCENE": {"s": 0.884, "c": 5, "p": {"melon": 4, "genie": 30, "bugs": 10, "flo": 13, "vibe": 6}}, "A2O": {"s": 0.918, "c": 5, "p": {"melon": 5, "genie": 26, "bugs": 6, "flo": 5, "vibe": 4}}, "CORTIS": {"s": 0.806, "c": 5, "p": {"melon": 16, "genie": 39, "bugs": 17, "flo": 18, "vibe": 12}}, "ATEEZ": {"s": 0.838, "c": 5, "p": {"melon": 18, "genie": 34, "bugs": 8, "flo": 17, "vibe": 9}}, "IVE": {"s": 0.774, "c": 5, "p": {"melon": 19, "genie": 41, "bugs": 19, "flo": 26, "vibe": 13}}, "PLAVE": {"s": 0.64, "c": 3, "p": {"melon": 33, "genie": 18, "flo": 4}}, "aespa": {"s": 0.47, "c": 4, "p": {"melon": 46, "bugs": 42, "flo": 61, "vibe": 45}}, "NewJeans": {"s": 0.318, "c": 1, "p": {"bugs": 30}}, "NMIXX": {"s": 0.597, "c": 4, "p": {"melon": 25, "bugs": 20, "flo": 45, "vibe": 47}}, "TOMORROW X TOGETHER": {"s": 0.266, "c": 2, "p": {"melon": 62, "bugs": 56}}, "RIIZE": {"s": 0.358, "c": 1, "p": {"genie": 21}}, "Hearts2Hearts": {"s": 0.525, "c": 4, "p": {"melon": 40, "bugs": 27, "flo": 63, "vibe": 39}}, "ALLDAY PROJECT": {"s": 0.253, "c": 3, "p": {"bugs": 67, "flo": 94, "vibe": 44}}, "KiiiKiii": {"s": 0.273, "c": 4, "p": {"melon": 77, "bugs": 71, "flo": 85, "vibe": 49}}, "TWS": {"s": 0.13, "c": 2, "p": {"melon": 83, "bugs": 78}}, "QWER": {"s": 0.107, "c": 1, "p": {"bugs": 77}}}, "2026-12-14": {"ILLIT": {"s": 0.972, "c": 5, "p": {"melon": 4, "genie": 4, "bugs": 4, "flo": 5, "vibe": 2}}, "RESCENE": {"s": 0.892, "c": 5, "p": {"melon": 3, "genie": 31, "bugs": 7, "flo": 12, "vibe": 6}}, "A2O": {"s": 0.948, "c": 5, "p": {"melon": 5, "genie": 12, "bugs": 6, "flo": 4, "vibe": 4}}, "CORTIS": {"s": 0.806, "c": 5, "p": {"melon": 18, "genie": 37, "bugs": 15, "flo": 20, "vibe": 12}}, "ATEEZ": {"s": 0.828, "c": 5, "p": {"melon": 19, "genie": 34, "bugs": 11, "flo": 18, "vibe": 9}}, "IVE": {"s": 0.778, "c": 5, "p": {"melon": 21, "genie": 40, "bugs": 17, "flo": 25, "vibe": 13}}, "PLAVE": {"s": 0.676, "c": 3, "p": {"melon": 31, "genie": 7, "flo": 3}}, "aespa": {"s": 0.449, "c": 4, "p": {"melon": 51, "bugs": 41, "flo": 64, "vibe": 47}}, "NewJeans": {"s": 0.121, "c": 1, "p": {"bugs": 74}}, "NMIXX": {"s": 0.66, "c": 4, "p": {"melon": 15, "bugs": 9, "flo": 42, "vibe": 43}}, "TOMORROW X TOGETHER": {"s": 0.209, "c": 2, "p": {"melon": 65, "bugs": 71}}, "BOYNEXTDOOR": {"s": 0.027, "c": 1, "p": {"melon": 95}}, "RIIZE": {"s": 0.353, "c": 1, "p": {"genie": 22}}, "Hearts2Hearts": {"s": 0.501, "c": 4, "p": {"melon": 39, "bugs": 38, "flo": 67, "vibe": 36}}, "ALLDAY PROJECT": {"s": 0.206, "c": 4, "p": {"melon": 92, "bugs": 86, "flo": 92, "vibe": 42}}, "KiiiKiii": {"s": 0.329, "c": 4, "p": {"melon": 72, "bugs": 50, "flo": 87, "vibe": 48}}, "TWS": {"s": 0.281, "c": 2, "p": {"melon": 78, "bugs": 35}}, "QWER": {"s": 0.009, "c": 1, "p": {"bugs": 99}}}, "2026-12-15": {"ILLIT": {"s": 0.962, "c": 5, "p": {"melon": 4, "genie": 3, "bugs": 9, "flo": 5, "vibe": 3}}, "RESCENE": {"s": 0.928, "c": 5, "p": {"melon": 3, "genie": 13, "bugs": 6, "flo": 12, "vibe": 7}}, "A2O": {"s": 0.966, "c": 5, "p": {"melon": 5, "genie": 5, "bugs": 4, "flo": 4, "vibe": 4}}, "CORTIS": {"s": 0.81, "c": 5, "p": {"melon": 18, "genie": 37, "bugs": 14, "flo": 19, "vibe": 12}}, "ATEEZ": {"s": 0.828, "c": 5, "p": {"melon": 19, "genie": 35, "bugs": 10, "flo": 18, "vibe": 9}}, "IVE": {"s": 0.774, "c": 5, "p": {"melon": 21, "genie": 41, "bugs": 18, "flo": 25, "vibe": 13}}, "PLAVE": {"s": 0.674, "c": 3, "p": {"melon": 32, "genie": 7, "flo": 3}}, "aespa": {"s": 0.434, "c": 4, "p": {"melon": 52, "bugs": 45, "flo": 64, "vibe": 49}}, "NewJeans": {"s": 0.094, "c": 1, "p": {"bugs": 80}}, "NMIXX": {"s": 0.68, "c": 4, "p": {"melon": 16, "bugs": 11, "flo": 31, "vibe": 42}}, "TOMORROW X TOGETHER": {"s": 0.165, "c": 1, "p": {"melon": 64}}, "BOYNEXTDOOR": {"s": 0.045, "c": 1, "p": {"melon": 91}}, "RIIZE": {"s": 0.402, "c": 1, "p": {"genie": 11}}, "Hearts2Hearts": {"s": 0.494, "c": 4, "p": {"melon": 35, "bugs": 44, "flo": 65, "vibe": 39}}, "ALLDAY PROJECT": {"s": 0.291, "c": 4, "p": {"melon": 95, "bugs": 43, "flo": 93, "vibe": 43}}, "KiiiKiii": {"s": 0.318, "c": 4, "p": {"melon": 70, "bugs": 67, "flo": 78, "vibe": 47}}, "TWS": {"s": 0.094, "c": 1, "p": {"melon": 80}}}, "2026-12-16": {"ILLIT": {"s": 0.974, "c": 5, "p": {"melon": 4, "genie": 3, "bugs": 3, "flo": 5, "vibe": 3}}, "RESCENE": {"s": 0.892, "c": 5, "p": {"melon": 3, "genie": 30, "bugs": 7, "flo": 12, "vibe": 7}}, "A2O": {"s": 0.966, "c": 5, "p": {"melon": 5, "genie": 5, "bugs": 4, "flo": 4, "vibe": 4}}, "CORTIS": {"s": 0.79, "c": 5, "p": {"melon": 17, "genie": 38, "bugs": 24, "flo": 19, "vibe": 12}}, "ATEEZ": {"s": 0.826, "c": 5, "p": {"melon": 20, "genie": 36, "bugs": 8, "flo": 18, "vibe": 10}}, "IVE": {"s": 0.778, "c": 5, "p": {"melon": 21, "genie": 42, "bugs": 13, "flo": 26, "vibe": 14}}, "PLAVE": {"s": 0.666, "c": 3, "p": {"melon": 33, "genie": 9, "flo": 3}}, "aespa": {"s": 0.452, "c": 4, "p": {"melon": 53, "bugs": 34, "flo": 67, "vibe": 48}}, "NewJeans": {"s": 0.259, "c": 1, "p": {"bugs": 43}}, "NMIXX": {"s": 0.684, "c": 4, "p": {"melon": 18, "bugs": 11, "flo": 28, "vibe": 41}}, "TOMORROW X TOGETHER": {"s": 0.24, "c": 2, "p": {"melon": 67, "bugs": 59}}, "BOYNEXTDOOR": {"s": 0.031, "c": 1, "p": {"melon": 94}}, "RIIZE": {"s": 0.344, "c": 1, "p": {"genie": 24}}, "Hearts2Hearts": {"s": 0.492, "c": 4, "p": {"melon": 34, "bugs": 46, "flo": 62, "vibe": 42}}, "ALLDAY PROJECT": {"s": 0.309, "c": 4, "p": {"melon": 93, "bugs": 35, "flo": 94, "vibe": 44}}, "KiiiKiii": {"s": 0.335, "c": 4, "p": {"melon": 71, "bugs": 47, "flo": 86, "vibe": 50}}, "TWS": {"s": 0.13, "c": 2, "p": {"melon": 78, "bugs": 83}}, "QWER": {"s": 0.094, "c": 1, "p": {"bugs": 80}}}}, "social": {"ILLIT": {"gen": "六代", "d": 1311144, "w": 8370295, "n": 1, "t": "ILLIT '체포하겠어' Official MV"}, "A2O": {"gen": "六代", "d": 544496, "w": 5160403, "n": 1, "t": "A2O LITE 'NEON' Official Video"}, "NewJeans": {"gen": "五代", "d": 283464, "w": 2589009, "n": 2, "t": "NewJeans (뉴진스) 'OMG' Official MV (Performance ver.1)"}, "IVE": {"gen": "五代", "d": 144240, "w": 1636684, "n": 2, "t": "IVE 아이브 'I AM' MV"}, "ENHYPEN": {"gen": "五代", "d": 121872, "w": 1038625, "n": 2, "t": "ENHYPEN (엔하이픈) 'Bite Me' Official MV"}, "Stray Kids": {"gen": "五代", "d": 90864, "w": 1037900, "n": 2, "t": "Stray Kids \"神메뉴(God's Menu)\" M/V"}, "ITZY": {"gen": "五代", "d": 44184, "w": 395960, "n": 2, "t": "ITZY \"WANNABE\" M/V @ITZY"}, "CORTIS": {"gen": "六代", "d": 36960, "w": 233901, "n": 1, "t": "CORTIS 'TNT' Official MV"}, "TREASURE": {"gen": "五代", "d": 14808, "w": 130927, "n": 2, "t": "TREASURE - '직진 (JIKJIN)' M/V"}}, "news": {"date": "2026-12-16", "red": [{"cat": "巡演/演出", "group": "TWS", "zh": "TWS《연애의 조건》翻唱爆红幕后被拆解：改词、西装版型、戴眼镜，四家韩媒同日复盘「不是偶然」", "sum": "sports.khan／한국경제／일간스포츠／tenasia 同日发稿，指向同一事件：cover 播放破 2,500 万后，媒体把「改词方向＋西装合身度＋眼镜造型」当作策划点复盘。**但热度没有转成音源**——今日 TWS 综合分仅 0.130（Melon 78／Bugs 83，覆盖 2/5），比昨日 0.094 反弹 0.036，仍在六代末尾。", "ko": "‘SNS 강타’ 투어스 ‘연애의 조건’ 커버, 이렇게 탄생했다", "url": "https://sports.khan.co.kr/article/202612161000003?pt=nv", "domain": "sports.khan.co.kr · 2026-12-16", "n": 4, "also": [{"t": "개사·슈트핏·안경…투어스 '연애의 조건' 어떻게 탄생했나", "u": "https://www.hankyung.com/article/202612163011H", "d": "hankyung.com · 2026-12-16"}, {"t": "준비된 투어스, ‘연애의 조건’이 터진 건 우연이 아니다 [줌인]", "u": "https://isplus.com/article/view/isp202612160044", "d": "isplus.com · 2026-12-16"}, {"t": "'연애의 조건' 다시 터뜨린 투어스, 새 영상 업로드", "u": "https://www.tenasia.co.kr/article/2026121634374", "d": "tenasia.co.kr · 2026-12-16"}]}, {"cat": "成绩/榜单", "group": "Hearts2Hearts／KiiiKiii", "zh": "英国 NME「2026 年度最佳歌曲 50 选」：Hearts2Hearts《RUDE!》第 16、KiiiKiii《404》第 34，六代两组入英媒年榜", "sum": "newsis（12-15）先报完整名次，sports.khan（12-16）跟进 KiiiKiii 单条，两家独立平台一致。**这是编辑评选榜，不是销量或流媒榜**，只说明英媒口味，不构成商业成绩；H2H 名次（16）高于 KiiiKiii（34）这点粉丝口径里常被忽略。", "ko": "키키, ‘404 (New Era)’ 英 NME ‘2026년 최고의 노래 50선’ 선정", "url": "https://sports.khan.co.kr/article/202612161858003?pt=nv", "domain": "sports.khan.co.kr · 2026-12-16", "n": 2, "also": [{"t": "하츠투하츠 '루드!', 英 NME '올해의 노래' 16위…키키 '404' 34위", "u": "https://www.newsis.com/view/NISX20261215_0003909578", "d": "newsis.com · 2026-12-15"}]}, {"cat": "巡演/演出", "group": "BABYMONSTER", "zh": "BABYMONSTER 世界巡演 26 城 44 场：圣保罗首场售罄加场、欧洲接力售罄，4 月登 Coachella", "sum": "매일경제（12-16，44 场 26 城）＋news.tf「남미 이어 유럽도 매진」＋sportsseoul「상파울루 전석 매진·추가 회차」＋news1「오세아니아 피날레·4월 코첼라」四家互证。**六代女团里目前唯一把巡演规模做到「南美—欧洲—大洋洲」三线全售罄的团**；注意这是场馆售卖事实，不是音源成绩。", "ko": "베이비몬스터, 26개 도시 44회 월드투어…상파울루·유럽 매진 행렬", "url": "https://www.mk.co.kr/article/12235420", "domain": "mk.co.kr · 2026-12-16", "n": 4, "also": [{"t": "베이비몬스터, 남미 이어 유럽도 매진 행진", "u": "https://news.tf.co.kr/read/entertain/2401694.htm", "d": "news.tf.co.kr · 时间待核"}, {"t": "베이비몬스터, 브라질 상파울루 첫 단독 공연 전석 매진…추가 회차 전개", "u": "https://www.sportsseoul.com/news/read/1656718?ref=naver", "d": "sportsseoul.com · 时间待核"}, {"t": "베이비몬스터, 데뷔 첫 오세아니아 투어 피날레 성황…4월 '코첼라' 출격", "u": "https://www.news1.kr/entertain/music/6389218", "d": "news1.kr · 时间待核"}]}, {"cat": "成绩/榜单", "group": "ILLIT", "zh": "ILLIT《체포하겠어》Billboard Global 单曲榜单周上升 23 位，韩媒两家同日跟进", "sum": "sports.khan「순위 껐쩍」＋bntnews「23계단 상승」两家口径一致，具体名次两家均未在标题给出，**故本刊只记录「上升 23 位」，不写具体档位**。配合昨日已报的音乐节目 8 冠，说明歌在活动结束后仍在走强；今天音源侧同步回到六代第一（0.974）。", "ko": "아일릿 체포하겠어, 美 빌보드 23계단 상승", "url": "https://www.bntnews.co.kr/article/view/bnt202612160061", "domain": "bntnews.co.kr · 2026-12-16", "n": 2, "also": [{"t": "아일릿 ‘체포하겠어’, 美 빌보드 글로벌 송차트 순위 ‘껑충’", "u": "https://sports.khan.co.kr/article/202612160938003?pt=nv", "d": "sports.khan.co.kr · 2026-12-16"}]}, {"cat": "回归/新歌", "group": "Stray Kids", "zh": "Stray Kids《Irreplaceable》MV 正式公开，两家韩媒确认「MV」而非「预告」", "sum": "news.jtbc＋매일경제均以「뮤비 공개」发稿，属两支独立平台一致；但 sports.khan 同日仍写「티저 공개」，**同一时点三家口径不一**，本篇按两家多数采「MV 已公开」，并把口径冲突写进异常区。MV 内容评价（「감성 충만 영상미」）属媒体主观，不作事实引用。", "ko": "스트레이 키즈, 신곡 '이리플레이서블' 뮤비 공개", "url": "https://news.jtbc.co.kr/article/NB12333376?influxDiv=NAVER", "domain": "news.jtbc.co.kr · 时间待核", "n": 2, "also": [{"t": "스트레이 키즈, 신곡 ‘이리플레이서블’ MV 공개…감성 충만 영상미", "u": "https://www.mk.co.kr/article/12235299", "d": "mk.co.kr · 时间待核"}, {"t": "스트레이 키즈, 신곡 ‘Irreplaceable’ 뮤직비디오 티저 공개", "u": "https://sports.khan.co.kr/article/202612161000003?pt=nv", "d": "sports.khan.co.kr · 2026-12-16（口径不同，仅备注）"}]}, {"cat": "巡演/演出", "group": "LE SSERAFIM／ATEEZ（复核）", "zh": "复核确认：LE SSERAFIM 33 场巡演 592 亿韩元、ATEEZ Billboard 200 连续 4 周＋欧洲售罄，今日均有第二家韩媒同日跟进", "sum": "LE SSERAFIM：tenasia＋마이데일리＋sports.khan 三家同日；ATEEZ：starnewskorea＋tenasia 两家同日。**两条昨日已报，今日属「再确认」而非新增事件**，故不重复计入今日头条数量；LE SSERAFIM 的「四代女团巡演第一」是韩媒口径（本刊按 2022-05 出道算五代），引用时须带此说明。", "ko": "르세라핌, 33회 공연으로 592억 원…4세대 K팝 걸그룹 투어 매출 1위", "url": "https://www.tenasia.co.kr/article/2026121634374", "domain": "tenasia.co.kr · 2026-12-16", "n": 5, "also": [{"t": "르세라핌, 글로벌 투어 성적 보니…4세대 K팝 걸그룹 중 최고", "u": "https://mydaily.co.kr", "d": "mydaily.co.kr · 2026-12-16"}, {"t": "'AAA 대상' 에이티즈, 빌보드 200 4주 차트인+유럽투어 매진", "u": "https://www.starnewskorea.com", "d": "starnewskorea.com · 2026-12-16"}, {"t": "에이티즈, 빌보드 차트 4주 연속 진입…투어 매진까지 기쁜 소식", "u": "https://www.tenasia.co.kr", "d": "tenasia.co.kr · 2026-12-16"}]}], "black": [{"cat": "争议/风险", "group": "tripleS／Hearts2Hearts（延续）", "zh": "延续：tripleS 所属社就 CODE ZiGU 盗用图像「强烈抗议、法务应对」，H2H 恶评取证提告同步推进（今日 news1／sports.donga 再报）", "sum": "news1（tripleS 官方立场）＋sports.donga（H2H 恶评与盗图并列叙述）两家独立平台；另 sports.hankooki 记 CODE ZiGU 方已正式道歉。**属昨日已启动事件，今日只有「道歉」这一新进展，不是新增争议**。", "ko": "트리플에스 소속사, 코드지구 앱 이미지 무단 사용에 \"강력 항의…법적 대응\"", "url": "https://www.news1.kr/entertain/celebrity-topic/6384664", "domain": "news1.kr · 时间待核", "n": 3, "also": [{"t": "트리플에스 초상 도용·하츠투하츠 악플 채증…‘감시자’로 나선 팬덤", "u": "https://sports.donga.com", "d": "sports.donga.com · 2026-12-13"}, {"t": "엑소더스이엔티, 트리플에스 이미지 무단 노출 공식 사과", "u": "https://sports.hankooki.com", "d": "sports.hankooki.com · 时间待核"}]}, {"cat": "争议/风险", "group": "RESCENE（延续）", "zh": "延续：RESCENE 被卷入「特惠争议」年末联合舞台，JTBC 记录当事人원이以真诚回应平息", "sum": "spotvnews 报争议（嘉宾之女登台），JTBC 报「진정성으로 논란 잠재웠다」。**两家角度相反但同指一事，事实边界是「同台方」而非争议主体**，本刊不将其升级为 RESCENE 自身丑闻。今日 RESCENE 音源同步回落（0.892，−0.036）。", "ko": "'특혜논란' 이지혜 딸, 이번엔 리센느와 연말 합동무대 '파격 데뷔'", "url": "https://www.spotvnews.co.kr/news/articleView.html?idxno=1025416", "domain": "spotvnews.co.kr · 时间待核", "n": 2, "also": [{"t": "[이슈] 리센느 원이, 진정성으로 논란 잠재웠다", "u": "https://news.jtbc.co.kr", "d": "news.jtbc.co.kr · 时间待核"}]}], "stat": {"red_src": 31, "red_events": 6, "black_src": 5, "black_events": 2, "red_left": 25, "black_left": 3}}, "prof": {"ILLIT": {"melon": 4, "genie": 3, "bugs": 3, "flo": 5, "vibe": 3, "spotify_kr": 2, "apple_kr": 3, "circle_kr": 4}, "RESCENE": {"melon": 3, "genie": 30, "bugs": 7, "flo": 12, "vibe": 7, "spotify_kr": 6, "apple_kr": 7, "circle_kr": 3}, "A2O": {"melon": 5, "genie": 5, "bugs": 4, "flo": 4, "vibe": 4, "spotify_kr": 5, "apple_kr": 4, "circle_kr": 2}, "CORTIS": {"melon": 17, "genie": 38, "bugs": 24, "flo": 19, "vibe": 12, "spotify_kr": 8, "apple_kr": 9, "circle_kr": 12}, "ATEEZ": {"melon": 20, "genie": 36, "bugs": 8, "flo": 18, "vibe": 10, "spotify_kr": 18, "apple_kr": 28, "circle_kr": 9}, "IVE": {"melon": 21, "genie": 42, "bugs": 13, "flo": 26, "vibe": 14, "spotify_kr": 23, "apple_kr": 46, "circle_kr": 14}, "PLAVE": {"melon": 33, "genie": 9, "flo": 3, "spotify_kr": 80, "circle_kr": 62}, "aespa": {"melon": 53, "bugs": 34, "flo": 67, "vibe": 48, "spotify_kr": 24, "apple_kr": 6, "circle_kr": 28}, "NewJeans": {"bugs": 43, "spotify_kr": 53, "apple_kr": 38, "circle_kr": 98}, "NMIXX": {"melon": 18, "bugs": 11, "flo": 28, "vibe": 41, "spotify_kr": 28, "apple_kr": 13, "circle_kr": 50}, "ENHYPEN": {"apple_kr": 95, "circle_kr": 27}, "ITZY": {"circle_kr": 178}, "TOMORROW X TOGETHER": {"melon": 67, "bugs": 59, "spotify_kr": 49, "apple_kr": 20, "circle_kr": 25}, "fromis_9": {"circle_kr": 167}, "BOYNEXTDOOR": {"melon": 94, "circle_kr": 94}, "RIIZE": {"genie": 24, "circle_kr": 62}, "Hearts2Hearts": {"melon": 34, "bugs": 46, "flo": 62, "vibe": 42, "spotify_kr": 15, "apple_kr": 10, "circle_kr": 24}, "ALLDAY PROJECT": {"melon": 93, "bugs": 35, "flo": 94, "vibe": 44, "spotify_kr": 101, "apple_kr": 77, "circle_kr": 39}, "KiiiKiii": {"melon": 71, "bugs": 47, "flo": 86, "vibe": 50, "spotify_kr": 37, "apple_kr": 32, "circle_kr": 41}, "TWS": {"melon": 78, "bugs": 83, "circle_kr": 89}, "QWER": {"bugs": 80}, "izna": {"spotify_kr": 74, "circle_kr": 186}}, "profPlat": [{"k": "melon", "cn": "Melon"}, {"k": "genie", "cn": "Genie"}, {"k": "bugs", "cn": "Bugs"}, {"k": "flo", "cn": "FLO"}, {"k": "vibe", "cn": "VIBE"}, {"k": "spotify_kr", "cn": "Spotify"}, {"k": "apple_kr", "cn": "Apple"}, {"k": "circle_kr", "cn": "Circle"}], "socseries": {"dates": ["2026-12-06", "2026-12-07", "2026-12-08", "2026-12-09", "2026-12-10", "2026-12-11", "2026-12-12", "2026-12-13", "2026-12-14", "2026-12-15"], "groups": {"ILLIT": {"gen": "六代", "v": {"2026-12-06": 1199352, "2026-12-07": 1199352, "2026-12-08": 1168962, "2026-12-09": 1118280, "2026-12-10": 1118280, "2026-12-11": 1254925, "2026-12-12": 1311144, "2026-12-13": null, "2026-12-14": null, "2026-12-15": null}}, "A2O": {"gen": "六代", "v": {"2026-12-06": 806413, "2026-12-07": 734091, "2026-12-08": 708685, "2026-12-09": 740633, "2026-12-10": 731045, "2026-12-11": 840726, "2026-12-12": 871980, "2026-12-13": 743833, "2026-12-14": 687690, "2026-12-15": 544496}}, "NewJeans": {"gen": "五代", "v": {"2026-12-06": 334896, "2026-12-07": 334896, "2026-12-08": 370322, "2026-12-09": 384840, "2026-12-10": 368911, "2026-12-11": 432768, "2026-12-12": 432768, "2026-12-13": null, "2026-12-14": null, "2026-12-15": null}}, "IVE": {"gen": "五代", "v": {"2026-12-06": 226542, "2026-12-07": 216720, "2026-12-08": 216720, "2026-12-09": 228070, "2026-12-10": 250656, "2026-12-11": 250656, "2026-12-12": 233694, "2026-12-13": 240168, "2026-12-14": 240168, "2026-12-15": null}}, "ENHYPEN": {"gen": "五代", "v": {"2026-12-06": 141552, "2026-12-07": 138747, "2026-12-08": 135216, "2026-12-09": 135216, "2026-12-10": 155641, "2026-12-11": 160992, "2026-12-12": 160029, "2026-12-13": 152784, "2026-12-14": 152784, "2026-12-15": null}}, "Stray Kids": {"gen": "五代", "v": {"2026-12-06": 140684, "2026-12-07": 144456, "2026-12-08": 144533, "2026-12-09": 149928, "2026-12-10": 149928, "2026-12-11": 152131, "2026-12-12": 156240, "2026-12-13": 156240, "2026-12-14": null, "2026-12-15": null}}, "ITZY": {"gen": "五代", "v": {"2026-12-06": 54480, "2026-12-07": 54620, "2026-12-08": 54624, "2026-12-09": 54680, "2026-12-10": 59856, "2026-12-11": 59856, "2026-12-12": 56308, "2026-12-13": 56016, "2026-12-14": 56016, "2026-12-15": null}}, "CORTIS": {"gen": "六代", "v": {"2026-12-06": 33720, "2026-12-07": 33720, "2026-12-08": 32668, "2026-12-09": 30816, "2026-12-10": 30816, "2026-12-11": 35201, "2026-12-12": 36960, "2026-12-13": null, "2026-12-14": null, "2026-12-15": null}}, "TREASURE": {"gen": "五代", "v": {"2026-12-06": 18492, "2026-12-07": 17640, "2026-12-08": 17640, "2026-12-09": 18981, "2026-12-10": 18984, "2026-12-11": 19270, "2026-12-12": 19920, "2026-12-13": 19920, "2026-12-14": null, "2026-12-15": null}}}}, "three": ["**六代头名又换回来了，差 0.008**：ILLIT 0.974（**+0.012**）反超 A2O 0.966（±0.000）。ILLIT 的推力只有一处——Bugs **9→3**，其余四源（Melon 4／Genie 3／FLO 5／VIBE 3）原地不动；A2O 五个位次（5/5/4/4/4）一天没动。**这已是两天内头名第二次易手，属并列区噪声，不能写「断层」**。", "**RESCENE 单平台塌陷**：0.892（**−0.036**），Genie 从 13 掉到 **30**，Melon 仍守 3、Bugs 7。较 12 月初的 0.945–0.965 区间已退到第三，**掉分原因是单平台一次跳动，不是全盘退潮**；同一时段她在 12 月品牌평판榜仍排第 1（starnewskorea/stoo 双源）。", "**五代今日没有真上升，只有「覆盖折减」造成的假涨**：NewJeans 0.259（**+0.165**）全靠 Bugs 43 一首回到榜，覆盖仍 1/5；TXT 0.240（+0.075）也只有 Melon 67／Bugs 59 两条腿。**两者都按公式折减（(cov/5)^0.5），不能读作回归动能**；ATEEZ 0.826（−0.002）仍是五代第一，NMIXX 0.684 因 Genie 只返 50 行而未计入覆盖，**不等于掉出前 100**。"], "tables": {"melon": [[1, "꿈꾸던 어른이 되었나요?", "머무르"], [2, "연애의 조건 (Love Options)", "베스티"], [3, "With", "RESCENE (리센느)"], [4, "체포하겠어", "아일릿(ILLIT)"], [5, "NEON", "A2O"], [6, "LOVE ATTACK", "RESCENE (리센느)"], [7, "생각을 멈추다 보면", "최유리"], [8, "Drowning", "WOODZ"], [9, "백화요란 (Inside Out)", "RESCENE (리센느)"], [10, "Love is Blind (Feat. Jung Kook of BTS)", "코드 쿤스트 (CODE KUNST)"], [11, "Deja Vu", "RESCENE (리센느)"], [12, "기립 (GiiiRIP)", "BIGBANG (빅뱅)"], [13, "퇴사할게여 (Narr. 기안84)", "소연 (SOYEON)"], [14, "Pretty Girl", "RESCENE (리센느)"], [15, "외사랑 (feat. 최유리)", "진영 (GOT7)"], [16, "갑자기", "아이오아이 (I.O.I)"], [17, "REDRED", "CORTIS (코르티스)"], [18, "Heavy Serenade", "NMIXX"], [19, "만찬가", "태연 (TAEYEON)"], [20, "BAD", "ATEEZ(에이티즈)"], [21, "Looks Can Kill", "IVE (아이브)"], [22, "Runaway", "RESCENE (리센느)"], [23, "삐그덕 (Feat. 아이유)", "Crush"], [24, "너의 모든 순간", "성시경"], [25, "어떻게 이별까지 사랑하겠어, 널 사랑하는 거지", "AKMU (악뮤)"], [26, "사랑은 늘 도망가", "임영웅"], [27, "Good Goodbye", "화사 (HWASA)"], [28, "내게 사랑이 뭐냐고 물어본다면", "로이킴"], [29, "Pinball", "RESCENE (리센느)"], [30, "사랑하게 될 거야", "한로로"], [31, "It′s Me", "아일릿(ILLIT)"], [32, "첫 눈", "EXO"], [33, "이 밤을 빌려 말해요", "PLAVE"], [34, "RUDE!", "Hearts2Hearts (하츠투하츠)"], [35, "봄 내음보다 너를", "김나영"], [36, "HOME SWEET HOME (feat. 태양, 대성)", "G-DRAGON"], [37, "우리들의 블루스", "임영웅"], [38, "0+0", "한로로"], [39, "기쁨, 슬픔, 아름다운 마음", "AKMU (악뮤)"], [40, "또또", "임영웅"], [41, "MEME", "RESCENE (리센느)"], [42, "Seven (feat. Latto) - Clean Ver.", "정국"], [43, "Blue Valentine", "NMIXX"], [44, "Finest Thing", "RESCENE (리센느)"], [45, "어제보다 슬픈 오늘", "우디 (Woody)"], [46, "타임캡슐", "다비치"], [47, "봄날", "방탄소년단"], [48, "캐치 캐치", "YENA (최예나)"], [49, "Popcorn", "도경수(D.O.)"], [50, "Dragon", "RESCENE (리센느)"], [51, "REBELS", "이세계아이돌 (ISEGYE IDOL)"], [52, "BiiiG", "BIGBANG (빅뱅)"], [53, "LEMONADE", "aespa"], [54, "천상연", "이창섭"], [55, "SWIM", "방탄소년단"], [56, "그대만 있다면 (여름날 우리 X 너드커넥션 (Nerd Connection))", "너드커넥션 (Nerd Connection)"], [57, "모든 날, 모든 순간 (Every day, Every Moment)", "폴킴"], [58, "순간을 영원처럼", "임영웅"], [59, "눈이 오잖아(Feat.헤이즈)", "이무진"], [60, "Dynamite", "방탄소년단"], [61, "Star Trace", "PLAVE"], [62, "모르시나요(PROD.로코베리)", "조째즈"], [63, "소나기", "이클립스 (ECLIPSE)"], [64, "toxic till the end", "로제 (ROSÉ)"], [65, "주저하는 연인들을 위해", "잔나비"], [66, "그대 작은 나의 세상이 되어", "카더가든"], [67, "Angel Bite", "투모로우바이투게더"], [68, "멸종위기사랑", "이찬혁"], [69, "부디 행복해질 것", "임영웅"], [70, "소문의 낙원", "AKMU (악뮤)"], [71, "404 (New Era)", "KiiiKiii (키키)"], [72, "헤어지자 말해요", "박재정"], [73, "청춘만화", "이무진"], [74, "노스탈지아", "BIG Naughty (서동현)"], [75, "너에게 닿기를", "10CM"], [76, "나는 반딧불", "황가람"], [77, "All I Want for Christmas Is You", "Mariah Carey"], [78, "첫 만남은 계획대로 되지 않아", "TWS (투어스)"], [79, "한 페이지가 될 수 있게", "DAY6 (데이식스)"], [80, "Love wins all", "아이유"], [81, "BANG BANG", "IVE (아이브)"], [82, "예뻤어", "DAY6 (데이식스)"], [83, "청혼하지 않을 이유를 못 찾았어", "이무진"], [84, "사랑인가 봐", "멜로망스"], [85, "Whiplash", "aespa"], [86, "다정히 내 이름을 부르면", "경서예지"], [87, "HAPPY", "DAY6 (데이식스)"], [88, "Dear my crazy soulmate", "아이유"], [89, "입춘", "한로로"], [90, "Lemon Tang", "Hearts2Hearts (하츠투하츠)"], [91, "뛰어(JUMP)", "BLACKPINK"], [92, "Welcome to the Show", "DAY6 (데이식스)"], [93, "CRASH", "ALLDAY PROJECT"], [94, "오늘만 I LOVE YOU", "BOYNEXTDOOR"], [95, "Lowkey", "PLAVE"], [96, "Baila", "임영웅"], [97, "Pop Off Pop Off", "KiiiKiii (키키)"], [98, "모이세", "임영웅"], [99, "like JENNIE", "제니 (JENNIE)"], [100, "살아온 우리에게", "임영웅"]], "genie": [[1, "꿈꾸던 어른이 되었나요?", "머무르"], [2, "연애의 조건 (Love Options)", "베스티"], [3, "체포하겠어", "아일릿(ILLIT)"], [4, "사랑은 늘 도망가", "임영웅"], [5, "NEON", "A2O & A2O LITE"], [6, "생각을 멈추다 보면", "최유리"], [7, "우리들의 블루스", "임영웅"], [8, "또또", "임영웅"], [9, "Star Trace", "PLAVE"], [10, "부디 행복해질 것", "임영웅"], [11, "푸른 하늘에 단비", "PLAVE"], [12, "모이세", "임영웅"], [13, "순간을 영원처럼", "임영웅"], [14, "모래 알갱이 RE", "임영웅"], [15, "A Bientot RE", "임영웅"], [16, "Baila", "임영웅"], [17, "미워요 RE", "임영웅"], [18, "사랑은 늘 도망가 RE", "임영웅"], [19, "살아온 우리에게", "임영웅"], [20, "이 밤을 빌려 말해요", "PLAVE"], [21, "New York", "임영웅"], [22, "그댈 위한 멜로디", "임영웅"], [23, "퇴사할게여 (Narr. 기안84)", "소연 (SOYEON)"], [24, "Lowkey", "PLAVE & RIIZE"], [25, "나는야 HERO", "임영웅"], [26, "마음의 숲", "조선힙합"], [27, "The Answer Is Yes", "PLAVE"], [28, "꾼", "PLAVE"], [29, "Rewind", "PLAVE"], [30, "With", "RESCENE (리센느)"], [31, "Star Trace (Afro Remix by IMLAY)", "PLAVE"], [32, "Star Trace (Future House Remix by jeonghyeon)", "PLAVE"], [33, "LOVE ATTACK", "RESCENE (리센느)"], [34, "Drowning", "WOODZ"], [35, "갑자기", "아이오아이 (I.O.I)"], [36, "BAD", "ATEEZ (에이티즈)"], [37, "만찬가", "태연 (TAEYEON)"], [38, "REDRED", "CORTIS (코르티스)"], [39, "사랑하게 될 거야", "한로로"], [40, "내게 사랑이 뭐냐고 물어본다면", "로이킴"], [41, "Love is Blind (Feat. Jung Kook of BTS)", "코드 쿤스트 (CODE KUNST) & 정국"], [42, "Looks Can Kill", "IVE (아이브)"], [43, "It's Me", "아일릿(ILLIT)"], [44, "Deja Vu", "RESCENE (리센느)"], [45, "Good Goodbye", "화사 (HWASA)"], [46, "외사랑 (feat. 최유리)", "진영 (GOT7)"], [47, "0＋0", "한로로"], [48, "Pretty Girl", "RESCENE (리센느)"], [49, "Popcorn", "도경수 (D.O.)"], [50, "백화요란 (Inside Out)", "RESCENE (리센느)"]], "bugs": [[1, "꿈꾸던 어른이 되었나요?", "머무르"], [2, "연애의 조건 (Love Options)", "베스티(BESTie)"], [3, "체포하겠어", "아일릿(ILLIT)"], [4, "NEON", "A2O, A2O LITE"], [5, "Love is Blind (Feat. Jung Kook of BTS)", "코드 쿤스트, 정국"], [6, "This is our Christmas", "포레스텔라(Forestella)"], [7, "With", "RESCENE (리센느)"], [8, "BAD", "ATEEZ(에이티즈)"], [9, "생각을 멈추다 보면", "최유리"], [10, "외사랑 (feat. 최유리)", "진영 (GOT7)"], [11, "Heavy Serenade", "NMIXX"], [12, "LOVE ATTACK", "RESCENE (리센느)"], [13, "Looks Can Kill", "IVE (아이브)"], [14, "기립 (GiiiRIP)", "BIGBANG (빅뱅)"], [15, "퇴사할게여 (Narr. 기안84)", "소연 (SOYEON)"], [16, "All I Want for Christmas Is You", "Mariah Carey(머라이어 캐리)"], [17, "백화요란 (Inside Out)", "RESCENE (리센느)"], [18, "삐그덕 (Feat. 아이유)", "Crush"], [19, "미장센", "에픽하이 (EPIK HIGH), 다비치"], [20, "갑자기", "아이오아이(I.O.I)"], [21, "Drowning", "WOODZ"], [22, "It′s Me", "아일릿(ILLIT)"], [23, "만찬가", "태연 (TAEYEON)"], [24, "REDRED", "CORTIS (코르티스)"], [25, "Drip", "ATEEZ(에이티즈)"], [26, "Unspecial", "태연 (TAEYEON)"], [27, "사랑하게 될 거야", "한로로"], [28, "내게 사랑이 뭐냐고 물어본다면", "로이킴"], [29, "Deja Vu", "RESCENE (리센느)"], [30, "I AM", "IVE (아이브)"], [31, "Prankstar (Feat. DPR IAN)", "코드 쿤스트, DPR IAN"], [32, "Blue Valentine", "NMIXX"], [33, "사쿠란보", "YENA (최예나)"], [34, "Whiplash", "aespa"], [35, "CRASH", "ALLDAY PROJECT"], [36, "Pretty Girl", "RESCENE (리센느)"], [37, "천상연", "이창섭"], [38, "사랑은 봄비처럼... 이별은 겨울비처럼", "임현정"], [39, "Popcorn", "도경수(D.O.)"], [40, "한 페이지가 될 수 있게", "DAY6 (데이식스)"], [41, "기쁨, 슬픔, 아름다운 마음", "AKMU(악뮤)"], [42, "타임캡슐", "다비치"], [43, "Hype Boy", "NewJeans"], [44, "소문의 낙원", "AKMU(악뮤)"], [45, "너에게 닿기를", "10CM"], [46, "RUDE!", "Hearts2Hearts (하츠투하츠)"], [47, "404 (New Era)", "KiiiKiii (키키)"], [48, "그대만 있다면 (여름날 우리 X 너드커넥션 (Nerd Connection))", "너드커넥션(Nerd Connection)"], [49, "0+0", "한로로"], [50, "주저하는 연인들을 위해", "잔나비"], [51, "LEMONADE", "aespa"], [52, "Ditto", "NewJeans"], [53, "그대 작은 나의 세상이 되어", "카더가든"], [54, "Good Goodbye", "화사 (HWASA)"], [55, "모든 날, 모든 순간 (Every day, Every Moment)", "폴킴(Paul Kim)"], [56, "Lemon Tang", "Hearts2Hearts (하츠투하츠)"], [57, "첫 눈", "EXO"], [58, "어떻게 이별까지 사랑하겠어, 널 사랑하는 거지", "AKMU(악뮤)"], [59, "Angel Bite", "투모로우바이투게더"], [60, "Pop Off Pop Off", "KiiiKiii (키키)"], [61, "NOT CUTE ANYMORE", "아일릿(ILLIT)"], [62, "toxic till the end", "로제(ROSÉ)"], [63, "HAPPY", "DAY6 (데이식스)"], [64, "이 별로부터", "아이유(IU)"], [65, "달리 표현할 수 없어요", "로이킴"], [66, "BiiiG", "BIGBANG (빅뱅)"], [67, "입춘", "한로로"], [68, "Dear my crazy soulmate", "아이유(IU)"], [69, "Golden", "HUNTR/X, EJAE, AUDREY NUNA, REI AMI, KPo"], [70, "like JENNIE", "제니 (JENNIE)"], [71, "Magnetic", "아일릿(ILLIT)"], [72, "캐치 캐치", "YENA (최예나)"], [73, "뛰어(JUMP)", "BLACKPINK"], [74, "봄 내음보다 너를", "김나영"], [75, "Welcome to the Show", "DAY6 (데이식스)"], [76, "Skibidi", "소녀시대-효리수 (Girls' Generation-HRS)"], [77, "Less than a Lover", "제니 (JENNIE)"], [78, "BANG BANG", "IVE (아이브)"], [79, "모르시나요(PROD.로코베리)", "조째즈"], [80, "고민중독", "QWER"], [81, "Snowman", "Sia(시아)"], [82, "christmas song (with chan)", "죠지, Chan (찬)"], [83, "첫 만남은 계획대로 되지 않아", "TWS (투어스)"], [84, "사랑인가 봐", "멜로망스(MeloMance)"], [85, "Santa Tell Me", "Ariana Grande(아리아나 그란데)"], [86, "Guitarist", "도경수(D.O.)"], [87, "멸종위기사랑", "이찬혁"], [88, "나는 반딧불", "황가람"], [89, "FAMOUS", "ALLDAY PROJECT"], [90, "APT.", "로제(ROSÉ), Bruno Mars(브루노 마스)"], [91, "에피소드", "이무진"], [92, "소나기", "이클립스 (ECLIPSE)"], [93, "Pinball", "RESCENE (리센느)"], [94, "예뻤어", "DAY6 (데이식스)"], [95, "화이트 (White)", "온앤오프(ONF)"], [96, "Die With A Smile", "Lady Gaga(레이디 가가), Bruno Mars(브루노 마스)"], [97, "잘자 (Feat. ASH ISLAND)", "BE'O (비오)"], [98, "청춘만화", "이무진"], [99, "Supernova", "aespa"], [100, "REBEL HEART", "IVE (아이브)"]], "flo": [[1, "꿈꾸던 어른이 되었나요?", "머무르"], [2, "연애의 조건", "베스티 (BESTie)"], [3, "이 밤을 빌려 말해요", "PLAVE"], [4, "NEON", "A2O LITE"], [5, "체포하겠어", "아일릿(ILLIT)"], [6, "Star Trace", "PLAVE"], [7, "푸른 하늘에 단비", "PLAVE"], [8, "The Answer Is Yes", "PLAVE"], [9, "Lowkey", "PLAVE"], [10, "Rewind", "PLAVE"], [11, "꾼", "PLAVE"], [12, "With", "RESCENE (리센느)"], [13, "Star Trace (Future House Remix by jeonghyeon)", "PLAVE"], [14, "생각을 멈추다 보면", "최유리"], [15, "LOVE ATTACK", "RESCENE (리센느)"], [16, "Star Trace (Afro Remix by IMLAY)", "PLAVE"], [17, "퇴사할게여 (Narr. 기안84)", "소연 (SOYEON)"], [18, "BAD", "ATEEZ(에이티즈)"], [19, "REDRED", "CORTIS (코르티스)"], [20, "사랑은 늘 도망가", "임영웅"], [21, "갑자기", "아이오아이 (I.O.I)"], [22, "외사랑 (feat. 최유리)", "진영"], [23, "우리들의 블루스", "임영웅"], [24, "It′s Me", "아일릿(ILLIT)"], [25, "Drowning", "WOODZ"], [26, "Looks Can Kill", "IVE (아이브)"], [27, "또또", "임영웅"], [28, "Heavy Serenade", "NMIXX"], [29, "순간을 영원처럼", "임영웅"], [30, "Love is Blind (Feat. Jung Kook of BTS)", "코드 쿤스트 (CODE KUNST)"], [31, "부디 행복해질 것", "임영웅"], [32, "Baila", "임영웅"], [33, "모래 알갱이 RE", "임영웅"], [34, "그댈 위한 멜로디", "임영웅"], [35, "모이세", "임영웅"], [36, "A Bientot RE", "임영웅"], [37, "살아온 우리에게", "임영웅"], [38, "만찬가", "태연 (TAEYEON)"], [39, "사랑은 늘 도망가 RE", "임영웅"], [40, "New York", "임영웅"], [41, "미워요 RE", "임영웅"], [42, "내게 사랑이 뭐냐고 물어본다면", "로이킴"], [43, "나는야 HERO", "임영웅"], [44, "Good Goodbye", "화사 (HWASA)"], [45, "Deja Vu", "RESCENE (리센느)"], [46, "백화요란 (Inside Out)", "RESCENE (리센느)"], [47, "Popcorn", "도경수(D.O.)"], [48, "봄 내음보다 너를", "김나영"], [49, "Santa Tell Me", "Ariana Grande"], [50, "Pretty Girl", "RESCENE (리센느)"], [51, "어떻게 이별까지 사랑하겠어, 널 사랑하는 거지", "AKMU (악뮤)"], [52, "기쁨, 슬픔, 아름다운 마음", "AKMU (악뮤)"], [53, "빛이 나는 사람", "김호중"], [54, "쏜살", "김호중"], [55, "그대... 떠나도", "김호중"], [56, "함께 가 줄래", "김호중"], [57, "봄날에", "김호중"], [58, "바람이 부는 날엔", "김호중"], [59, "별 헤는 밤", "김호중"], [60, "그대만 있다면 (여름날 우리 X 너드커넥션 (Nerd Connection))", "너드커넥션 (Nerd Connection)"], [61, "사랑하게 될 거야", "한로로"], [62, "RUDE!", "Hearts2Hearts (하츠투하츠)"], [63, "All I Want for Christmas Is You", "Mariah Carey"], [64, "캐치 캐치", "YENA (최예나)"], [65, "타임캡슐", "다비치"], [66, "어제보다 슬픈 오늘", "우디 (Woody)"], [67, "LEMONADE", "aespa"], [68, "Flower", "오반(OVAN)"], [69, "기립 (GiiiRIP)", "BIGBANG (빅뱅)"], [70, "마음의 숲", "조선힙합"], [71, "소나기", "이클립스 (ECLIPSE)"], [72, "삐그덕 (Feat. 아이유)", "Crush"], [73, "Blue Valentine", "NMIXX"], [74, "첫 눈", "EXO"], [75, "인사", "범진"], [76, "눈이 오잖아(Feat.헤이즈)", "이무진"], [77, "천상연", "이창섭"], [78, "Make It To Christmas", "Alessia Cara"], [79, "다정히 내 이름을 부르면", "경서예지"], [80, "너의 모든 순간", "성시경"], [81, "BANG BANG", "IVE (아이브)"], [82, "0+0", "한로로"], [83, "모르시나요(PROD.로코베리)", "조째즈"], [84, "멸종위기사랑", "이찬혁"], [85, "소문의 낙원", "AKMU (악뮤)"], [86, "404 (New Era)", "KiiiKiii (키키)"], [87, "떠나가요, 떠나지마요 : 시대를 초월한 마음", "순순희(기태)"], [88, "가까운 듯 먼 그대여", "카더가든"], [89, "Drip", "ATEEZ(에이티즈)"], [90, "Snowman", "Sia"], [91, "toxic till the end", "로제 (ROSÉ)"], [92, "사쿠란보", "YENA (최예나)"], [93, "Whiplash", "aespa"], [94, "CRASH", "ALLDAY PROJECT"], [95, "Pop Off Pop Off", "KiiiKiii (키키)"], [96, "크리스마스니까", "성시경"], [97, "like JENNIE", "제니 (JENNIE)"], [98, "헤어지자 말해요", "박재정"], [99, "나는 반딧불", "황가람"], [100, "뛰어(JUMP)", "BLACKPINK"]], "vibe": [[1, "꿈꾸던 어른이 되었나요?", "머무르"], [2, "연애의 조건 (Love Options)", "베스티"], [3, "체포하겠어", "아일릿(ILLIT)"], [4, "NEON", "A2O"], [5, "퇴사할게여 (Narr. 기안84)", "소연 (SOYEON)"], [6, "생각을 멈추다 보면", "최유리"], [7, "With", "RESCENE(리센느)"], [8, "LOVE ATTACK", "RESCENE(리센느)"], [9, "갑자기", "아이오아이 (I.O.I)"], [10, "BAD", "ATEEZ(에이티즈)"], [11, "너의 차선", "조선힙합"], [12, "REDRED", "CORTIS (코르티스)"], [13, "만찬가", "태연 (TAEYEON)"], [14, "Looks Can Kill", "IVE(아이브)"], [15, "Drowning", "WOODZ"], [16, "마음의 숲", "조선힙합"], [17, "It's Me", "아일릿(ILLIT)"], [18, "기립 (GiiiRIP)", "BIGBANG (빅뱅)"], [19, "기쁨, 슬픔, 아름다운 마음", "AKMU(악뮤)"], [20, "봄 내음보다 너를", "김나영"], [21, "Good Goodbye", "화사(HWASA)"], [22, "All I Want for Christmas Is You", "Mariah Carey"], [23, "Pretty Girl", "RESCENE(리센느)"], [24, "모르시나요 (PROD. 로코베리)", "조째즈"], [25, "사랑하게 될 거야", "한로로"], [26, "캐치 캐치", "YENA(최예나)"], [27, "사쿠란보", "YENA(최예나)"], [28, "타임캡슐", "다비치"], [29, "어떻게 이별까지 사랑하겠어, 널 사랑하는 거지", "AKMU(악뮤)"], [30, "너의 모든 순간", "성시경"], [31, "백화요란 (Inside Out)", "RESCENE(리센느)"], [32, "Deja Vu", "RESCENE(리센느)"], [33, "어제보다 슬픈 오늘", "우디 (Woody)"], [34, "소문의 낙원", "AKMU(악뮤)"], [35, "내게 사랑이 뭐냐고 물어본다면", "로이킴"], [36, "0+0", "한로로"], [37, "그대만 있다면 (여름날 우리 X 너드커넥션 (Nerd Connection))", "너드커넥션(Nerd Connection)"], [38, "마음이라는 우물", "조선힙합"], [39, "나는 반딧불", "황가람"], [40, "삐그덕 (Feat. 아이유)", "Crush"], [41, "Heavy Serenade", "NMIXX"], [42, "RUDE!", "Hearts2Hearts (하츠투하츠)"], [43, "Popcorn", "도경수(D.O.)"], [44, "CRASH", "ALLDAY PROJECT"], [45, "여름아 부탁해", "볼빨간사춘기"], [46, "BANG BANG", "IVE(아이브)"], [47, "거리에서", "성시경"], [48, "LEMONADE", "aespa"], [49, "첫눈처럼 너에게 가겠다", "에일리(Ailee)"], [50, "Pop Off Pop Off", "KiiiKiii (키키)"], [51, "뛰어(JUMP)", "BLACKPINK"], [52, "주저하는 연인들을 위해", "잔나비"], [53, "청춘만화", "이무진"], [54, "Golden", "KPop Demon Hunters Cast"], [55, "Whiplash", "aespa"], [56, "멸종위기사랑", "이찬혁"], [57, "헤어지자 말해요", "박재정"], [58, "Skibidi", "소녀시대-효리수 (Girls' Generation-HRS)"], [59, "Santa Tell Me", "Ariana Grande"], [60, "외사랑 (feat. 최유리)", "진영 (GOT7)"], [61, "비의 랩소디", "임재현"], [62, "그대 작은 나의 세상이 되어", "카더가든"], [63, "너에게 닿기를", "10CM"], [64, "행복하지 말아요", "DK(디셈버)"], [65, "Drip", "ATEEZ(에이티즈)"], [66, "BiiiG", "BIGBANG (빅뱅)"], [67, "404 (New Era)", "KiiiKiii (키키)"], [68, "에피소드", "이무진"], [69, "한 페이지가 될 수 있게", "DAY6(데이식스)"], [70, "푸른 산호초", "이수현"], [71, "떠나가요, 떠나지마요 : 시대를 초월한 마음", "순순희(기태)"], [72, "또 사랑이라니 (Prod. 윤종신)", "이창섭"], [73, "입춘", "한로로"], [74, "눈을 감아도(2026)", "순순희(지환)"], [75, "HOME SWEET HOME (feat. 태양, 대성)", "G-DRAGON"], [76, "슬픈 초대장", "순순희(지환)"], [77, "그래 늦지 않았어 (2025)", "아샤트리"], [78, "나를 사랑하지 말아요", "허각"], [79, "Lemon Tang", "Hearts2Hearts (하츠투하츠)"], [80, "눈물이 더 가까운 사람 (2026)", "먼데이 키즈"], [81, "미치게 그리워서", "황가람"], [82, "Love wins all", "아이유(IU)"], [83, "HAPPY", "DAY6(데이식스)"], [84, "MY LOVE(2025)", "이예은"], [85, "시작의 아이", "마크툽(Maktub)"], [86, "APT.", "로제 (ROSÉ)"], [87, "미장센", "에픽하이 (EPIK HIGH)"], [88, "like JENNIE", "제니 (JENNIE)"], [89, "Pretender", "OFFICIAL HIGE DANDISM"], [90, "Stay", "씨야(SeeYa)"], [91, "Magnetic", "아일릿(ILLIT)"], [92, "toxic till the end", "로제 (ROSÉ)"], [93, "계절의 끝", "박재정"], [94, "REBEL HEART", "IVE(아이브)"], [95, "Die With A Smile", "Lady Gaga"], [96, "마치 오늘처럼", "정승환"], [97, "나의 하루처럼", "성시경"], [98, "나는 아픈 건 딱 질색이니까", "i-dle (아이들)"], [99, "노스탈지아", "BIG Naughty (서동현)"], [100, "Last Christmas", "Wham!"]], "spotify_kr": [[1, "Love Options", "BESTie"], [2, "체포하겠어", "ILLIT"], [4, "The Adult I Dreamed Of", "머무르"], [5, "NEON (w/ A2O LITE)", "A2O"], [6, "With", "RESCENE"], [7, "Who", "Jimin"], [8, "REDRED", "CORTIS"], [9, "LOVE ATTACK", "RESCENE"], [10, "Seven (w/ Latto)", "Jung Kook"], [11, "NO FUCKERY (Feat. YANGHONGWON, ARAHEUN) (w/ Lil Moshpit, YANGHONGWON, ARAHEUN)", "Sik-K"], [13, "If I have you only (My love X Nerd Connection)", "Nerd Connection"], [14, "Inside Out", "RESCENE"], [15, "RUDE!", "Hearts2Hearts"], [16, "Forever Has Always Been", "Redoor"], [17, "It's Me", "ILLIT"], [18, "BAD", "ATEEZ"], [19, "GiiiRIP", "BIGBANG"], [20, "0+0", "HANRORO"], [21, "Landing in Love", "HANRORO"], [23, "Looks Can Kill", "IVE"], [24, "LEMONADE", "aespa"], [25, "Deja Vu", "RESCENE"], [26, "All I Want for Christmas Is You", "Mariah Carey"], [27, "Let Me Love My Youth", "HANRORO"], [28, "Heavy Serenade", "NMIXX"], [29, "‎Good Night Good Dream", "Nerd Connection"], [30, "I’m gonna TOESA", "SOYEON"], [31, "Drowning", "WOODZ"], [32, "A Letter For You", "Kim Na Young"], [33, "Pretty Girl", "RESCENE"], [34, "Ling Ling", "The Black Skirts"], [35, "OK OK OK (Feat. ZICO) (w/ Lil Moshpit, ZICO)", "Sik-K"], [36, "Santa Tell Me", "Ariana Grande"], [37, "404 (New Era)", "KiiiKiii"], [38, "When it snows(Feat.Heize) (w/ Heize)", "LEE MU JIN"], [39, "Every moment of you", "Sung Si Kyung"], [40, "How can I love the heartbreak, you're the one I love", "AKMU"], [41, "Snowman", "Sia"], [42, "yours", "데이먼스 이어 Damons year"], [43, "seesaw (Feat. IU) (w/ IU)", "Crush"], [44, "Catch Catch", "YENA"], [45, "for lovers who hesitate", "JANNABI"], [46, "Suddenly", "I.O.I"], [47, "We Are (w/ Loco, GRAY)", "Woo"], [48, "Vancouver", "BIG Naughty"], [49, "Angel Bite", "TOMORROW X TOGETHER"], [50, "Sunflower - Spider-Man: Into the Spider-Verse (w/ Swae Lee)", "Post Malone"], [51, "Sakuranbo", "YENA"], [52, "Last Christmas", "Wham!"], [53, "Ditto", "NewJeans"], [54, "Pop Off Pop Off", "KiiiKiii"], [56, "Nostalgia", "BIG Naughty"], [57, "Magnetic", "ILLIT"], [58, "On the street (Feat. ASH ISLAND) (w/ ASH ISLAND)", "Leellamarz"], [59, "Love Love Love", "Epik High"], [60, "The First Snow", "EXO"], [61, "Michide -On The Road-", "Sung Si Kyung"], [62, "나였으면", "Na Yoon Kwon"], [63, "사랑한 만큼", "Tim"], [64, "The Snowman", "Jung Seung Hwan"], [65, "Prankstar (Feat. DPR IAN) (w/ DPR IAN)", "CODE KUNST"], [66, "STYLE", "Hearts2Hearts"], [67, "晩餐歌", "tuki."], [68, "사랑의 바보", "The NuTs"], [69, "NOT CUTE ANYMORE", "ILLIT"], [70, "Blue Valentine", "NMIXX"], [71, "Lemon Tang", "Hearts2Hearts"], [72, "Runaway", "RESCENE"], [73, "No matter where", "M.C the Max"], [74, "IWALY (Remain in Love)", "izna"], [75, "ToTo", "Lim Young Woong"], [76, "And July (w/ DEAN, dj friz)", "Heize"], [77, "SIGN", "izna"], [78, "Joy, Sorrow, A Beautiful Heart", "AKMU"], [79, "FOCUS", "Hearts2Hearts"], [80, "Lowkey (w/ RIIZE)", "PLAVE"], [81, "우산 (w/ Younha)", "Epik High"], [82, "벌써 일년", "Brown Eyes"], [83, "Forest", "Choi Yu Ree"], [84, "사랑합니다...", "Tim"], [85, "Whiplash", "aespa"], [86, "Closely Far Away", "Car, the garden"], [87, "ヒロイン", "back number"], [88, "Pretender", "OFFICIAL HIGE DANDISM"], [90, "Underneath the Tree", "Kelly Clarkson"], [91, "Standing Next to You", "Jung Kook"], [93, "Die With A Smile (w/ Bruno Mars)", "Lady Gaga"], [94, "No Make Up", "Zion.T"], [95, "Paradise of Rumors", "AKMU"], [96, "Drip", "ATEEZ"], [97, "Unspecial", "TAEYEON"], [98, "Every day, Every Moment", "Paul Kim"], [99, "1:05", "The Black Skirts"], [100, "가시", "BUZZ"], [101, "CRASH", "ALLDAY PROJECT"], [102, "SWIM", "BTS"], [103, "Pinball", "RESCENE"], [104, "Heavenly fate", "LEECHANGSUB"], [105, "If You Ask Me What Love Is", "Roy Kim"], [106, "Bansanka", "TAEYEON"], [107, "Guilty", "Dynamicduo"], [108, "Trip (w/ Hannah)", "Leellamarz"], [109, "Die For You", "The Weeknd"], [110, "Johnny (w/ Dynamicduo)", "Primary"], [111, "VOGUE (w/ Tame Impala, FKA twigs)", "Don Toliver"], [112, "행복하지 말아요", "M.C the Max"], [113, "Birthday Wish", "NMIXX"], [114, "EVERYTHING", "The Black Skirts"], [115, "OHAYO MY NIGHT (w/ PATEKO)", "D-Hack"], [116, "toxic till the end", "ROSÉ"], [117, "Let's Say Goodbye", "Parc Jae Jung"], [118, "Please Be Happy", "Lim Young Woong"], [119, "Coming Of Age Story", "LEE MU JIN"], [120, "Endangered Love", "LEE CHANHYUK"], [121, "Boat", "george"], [122, "나무", "Car, the garden"], [123, "Star Trace", "PLAVE"], [124, "고백", "DELISPICE"], [125, "Sadder Than Yesterday", "Woody"], [126, "Kaylee (Feat. DIMO REX) (w/ DIMO REX)", "CODE KUNST"], [127, "Grown Ups", "Sondia"], [128, "It's Beginning to Look a Lot like Christmas", "Michael Bublé"], [129, "Hype Boy", "NewJeans"], [130, "love.", "wave to earth"], [131, "Antifreeze", "The Black Skirts"], [132, "Till The End of Time", "The Black Skirts"], [133, "The Chase", "Hearts2Hearts"], [134, "Billyeoon Goyangi (Do the Dance)", "ILLIT"], [135, "Fije", "Sung Si Kyung"], [136, "instagram", "DEAN"], [137, "Antifreeze", "Yerin Baek"], [138, "The time of walking on remembrance", "NELL"], [139, "Still With You", "Jung Kook"], [140, "Shape of You", "Ed Sheeran"], [141, "OMG", "NewJeans"], [142, "Rhapsody of Sadness", "Lim Jae Hyun"], [143, "Baila", "Lim Young Woong"], [144, "HARU HARU - KR Ver.", "BIGBANG"], [145, "ICONIC HEART", "Hearts2Hearts"], [146, "FLYING HIGH WITH U", "VINXEN"], [147, "Miniskirt", "AOA"], [148, "My whole world", "Car, the garden"], [149, "Jasmine", "DPR LIVE"], [150, "Beauty And A Beat (w/ Nicki Minaj)", "Justin Bieber"], [151, "She's laughing", "Kim Hyung Joong"], [152, "TIME CAPSULE", "DAVICHI"], [153, "What is Love?", "TWICE"], [154, "Moise", "Lim Young Woong"], [155, "ROSE (w/ Skinny Brown, Homeboy)", "YANGHONGWON"], [156, "New York", "Lim Young Woong"], [157, "Lemon", "Kenshi Yonezu"], [158, "CROOKED", "G-DRAGON"], [159, "Nicole Kidman", "ADÉLA"], [160, "Mistletoe", "Justin Bieber"], [161, "Say Yes (w/ Punch)", "Loco"], [162, "GO!", "CORTIS"], [163, "Amor", "Baek A"], [164, "actually", "ZICO"], [165, "Don’t Say You Love Me", "Jin"], [166, "Last Goodbye", "AKMU"], [167, "For Us", "Lim Young Woong"], [168, "Slightly Tipsy (She is My Type♡ X SANDEUL)", "Sandeul"], [169, "I Guess I Loved You", "Yoon Do Hyun"], [170, "ベテルギウス", "Yuuri"], [171, "Be Mine", "Jimin"], [172, "BANG BANG", "IVE"], [173, "What Would Have Been? (Feat. Lena Park) (w/ Lena Park)", "PSY"], [174, "Supernatural", "NewJeans"], [175, "Never Ending Story", "BOOHWAL"], [176, "BiiiG", "BIGBANG"], [177, "너를 위해", "Lim Jae Beum"], [178, "To Reach You", "10CM"], [179, "A Bientot RE", "Lim Young Woong"], [180, "Make It To Christmas", "Alessia Cara"], [181, "3D (w/ Jack Harlow)", "Jung Kook"], [182, "Attention", "NewJeans"], [183, "Like it", "Yoon Jong Shin"], [184, "Super Shy", "NewJeans"], [185, "A Letter", "BUMJIN"], [186, "눈의 꽃 - 미안하다, 사랑한다 (Original Television Soundtrack)", "Park Hyo Shin"], [187, "Time of Our Life -Japanese ver.- - Japanese ver.", "DAY6"], [188, "O rae dwaen no lae", "Standing Egg"], [189, "Eternal Moment", "Lim Young Woong"], [190, "Romantic winter (w/ Kim Jin Ho)", "Kim Jin Pyo"], [191, "question mark (Feat. CHOIZA Of Dynamicduo, Zion.T) (w/ CHOIZA, Zion.T)", "Primary"], [192, "Eternal love", "BOL4"], [193, "I'm a Little Drunk", "Lim Jae Hyun"], [194, "응급실", "Izi"], [195, "Moonride", "Hearts2Hearts"], [196, "Skrr (w/ GISELLE)", "HAON"], [197, "Babydoll", "Dominic Fike"], [198, "How Sweet", "NewJeans"], [199, "Aqua Man", "Beenzino"], [200, "IRIS OUT", "Kenshi Yonezu"]], "apple_kr": [[1, "Love Options", "베스티"], [2, "Love is Blind", "코드 쿤스트 & 정국"], [3, "체포하겠어", "아일릿"], [4, "NEON", "A2O & A2O LITE"], [5, "NO FUCKERY (feat. Young B & ARAHEUN)", "식케이 & 릴 모쉬핏"], [6, "KISS N TELL", "aespa"], [7, "With", "리센느"], [8, "꿈꾸던 어른이 되었나요?", "머무르"], [9, "REDRED", "코르티스"], [10, "RUDE!", "Hearts2Hearts"], [11, "백화요란 (Inside Out)", "리센느"], [12, "LOVE ATTACK", "리센느"], [13, "Heavy Serenade", "NMIXX"], [14, "Prankstar", "코드 쿤스트 & DPR IAN"], [15, "사랑한 만큼", "팀"], [16, "하지하지마", "GOT7"], [17, "It's Me", "아일릿"], [18, "OK OK OK (feat. ZICO)", "식케이 & 릴 모쉬핏"], [19, "Ling Ling", "검정치마"], [20, "Angel Bite", "투모로우바이투게더"], [21, "삐그덕 (feat. 아이유)", "Crush"], [22, "외사랑 (feat. 최유리)", "진영"], [23, "사랑은 왜 해", "최정철"], [24, "All I Want for Christmas Is You", "Mariah Carey"], [25, "Lemon Tang", "Hearts2Hearts"], [26, "LEMONADE", "aespa"], [27, "생각을 멈추다 보면", "최유리"], [28, "BAD", "에이티즈"], [29, "SUN KISS", "튜이드"], [30, "Rose (feat. Skinny Brown & Homeboy)", "양홍원"], [31, "Magnetic", "아일릿"], [32, "404 (New Era)", "키키"], [33, "한시 오분 (1:05)", "검정치마"], [34, "영원은 그렇듯", "리도어"], [35, "거리에서", "성시경"], [36, "사랑하게 될 거야", "한로로"], [37, "0+0", "한로로"], [38, "How Sweet", "뉴진스"], [39, "거리에서 (feat. ASH ISLAND)", "릴러말즈"], [40, "Attention", "뉴진스"], [41, "Deja Vu", "리센느"], [42, "Last Christmas (Single Version)", "Wham!"], [43, "Kaylee", "코드 쿤스트 & DIMO REX"], [44, "FOCUS", "Hearts2Hearts"], [45, "Hype Boy", "뉴진스"], [46, "Looks Can Kill", "아이브"], [47, "노스탈지아", "BIG Naughty"], [48, "눈이 오잖아(feat. 헤이즈)", "이무진"], [49, "Whiplash", "aespa"], [50, "Antifreeze", "검정치마"], [51, "EVERYTHING", "검정치마"], [52, "Pop Off Pop Off", "키키"], [53, "STYLE", "Hearts2Hearts"], [54, "Flying High With U", "빈첸"], [55, "입춘", "한로로"], [56, "toxic till the end", "로제"], [57, "사랑으로", "wave to earth"], [58, "Vancouver", "BIG Naughty"], [59, "Heroine", "백 넘버"], [60, "빌려온 고양이 (Do the Dance)", "아일릿"], [61, "And July (feat. DEAN & dj friz)", "헤이즈"], [62, "Underneath the Tree", "Kelly Clarkson"], [63, "Eyes", "코드 쿤스트 & Crush"], [64, "yours", "데이먼스 이어"], [65, "Next Level", "aespa"], [66, "첫 눈", "EXO"], [67, "Lucky Girl Syndrome", "아일릿"], [68, "Love Love Love (feat. 융진)", "에픽하이"], [69, "사계", "양홍원"], [70, "Nicole Kidman", "ADÉLA"], [71, "KISS KISS KISS (Prod. by Hukky Shibaseki) [feat. SUNWOO]", "나우아임영 & Royal 44"], [72, "The Chase", "Hearts2Hearts"], [73, "A", "GOT7"], [74, "Santa Tell Me", "Ariana Grande"], [75, "It's You (feat. NO:EL)", "한요한"], [76, "눈사람", "정승환"], [77, "CRASH", "ALLDAY PROJECT"], [78, "It's Beginning To Look a Lot Like Christmas", "Michael Bublé"], [79, "ICONIC HEART (Korean Version)", "Hearts2Hearts"], [80, "VOGUE (feat. Tame Impala & FKA twigs)", "Don Toliver"], [81, "Antifreeze", "백예린"], [82, "Trip (feat. Hannah)", "릴러말즈"], [83, "hate that i made you love me", "Ariana Grande"], [84, "그녀가 웃잖아", "김형중"], [85, "사랑합니다...", "팀"], [86, "그대만 있다면 (영화 '여름날 우리')", "Nerd Connection"], [87, "어떻게 이별까지 사랑하겠어, 널 사랑하는 거지", "악뮤"], [88, "그대 작은 나의 세상이 되어", "카더가든"], [89, "OMG", "뉴진스"], [90, "Ditto", "뉴진스"], [91, "Sunflower (Spider-Man: Into the Spider-Verse)", "Post Malone & Swae Lee"], [92, "Jingle Bell Rock", "Bobby Helms"], [93, "좋은 밤 좋은 꿈", "Nerd Connection"], [94, "사랑은 봄비처럼...이별은 겨울비처럼", "임현정"], [95, "Bloody Paradise", "엔하이픈"], [96, "Pinball", "리센느"], [97, "Moonride", "Hearts2Hearts"], [98, "사쿠란보", "최예나"], [99, "Skrr (feat. 지젤)", "김하온"], [100, "Drip", "에이티즈"]], "circle_kr": [[1, "꿈꾸던 어른이 되었나요?", "머무르"], [2, "NEON", "A2O, A2O LITE"], [3, "With", "RESCENE (리센느)"], [4, "체포하겠어", "아일릿(ILLIT)"], [5, "기립 (GiiiRIP)", "BIGBANG (빅뱅)"], [6, "연애의 조건 (Love Options)", "베스티 (BESTie)"], [7, "LOVE ATTACK", "RESCENE (리센느)"], [8, "퇴사할게여 (Narr. 기안84)", "소연 (SOYEON)"], [9, "Drip", "ATEEZ (에이티즈)"], [10, "백화요란 (Inside Out)", "RESCENE (리센느)"], [11, "생각을 멈추다 보면", "최유리"], [12, "REDRED", "CORTIS (코르티스)"], [13, "삐그덕 (Feat. 아이유)", "크러쉬 (CRUSH)"], [14, "Looks Can Kill", "IVE (아이브)"], [15, "BAD", "ATEEZ (에이티즈)"], [16, "Deja Vu", "RESCENE (리센느)"], [17, "갑자기", "아이오아이 (I.O.I)"], [18, "It`s Me", "아일릿(ILLIT)"], [19, "Drowning", "WOODZ (조승연)"], [20, "Pretty Girl", "RESCENE (리센느)"], [21, "사랑하게 될 거야", "한로로"], [22, "어떻게 이별까지 사랑하겠어, 널 사랑하는 거지", "AKMU (악뮤)"], [23, "0+0", "한로로"], [24, "RUDE!", "Hearts2Hearts (하츠투하츠)"], [25, "Angel Bite", "투모로우바이투게더"], [26, "만찬가", "태연 (TAEYEON)"], [27, "I Want You", "ENHYPEN"], [28, "LEMONADE", "aespa"], [29, "그대만 있다면 (여름날 우리 X 너드커넥션 (Nerd Connection))", "너드커넥션 (Nerd Connection)"], [30, "기쁨, 슬픔, 아름다운 마음", "AKMU (악뮤)"], [31, "봄 내음보다 너를", "김나영"], [32, "너의 모든 순간", "성시경"], [32, "Love is Blind (Feat. Jung Kook of BTS)", "코드 쿤스트 (CODE KUNST)"], [33, "Good Goodbye", "화사 (HWASA)"], [34, "캐치 캐치", "YENA(최예나)"], [35, "내게 사랑이 뭐냐고 물어본다면", "로이킴"], [36, "노스탈지아", "BIG Naughty (서동현)"], [37, "Popcorn", "도경수(D.O.)"], [38, "주저하는 연인들을 위해", "잔나비"], [39, "CRASH", "ALLDAY PROJECT"], [40, "타임캡슐", "다비치"], [41, "404 (New Era)", "KiiiKiii (키키)"], [42, "입춘", "한로로"], [43, "Runaway", "RESCENE (리센느)"], [44, "외사랑 (feat. 최유리)", "진영 (GOT7)"], [45, "소문의 낙원", "AKMU (악뮤)"], [46, "어제보다 슬픈 오늘", "우디(Woody)"], [47, "Pop Off Pop Off", "KiiiKiii (키키)"], [48, "천상연", "이창섭"], [49, "Pinball", "RESCENE (리센느)"], [50, "Heavy Serenade", "NMIXX"], [51, "모르시나요(PROD.로코베리)", "조째즈"], [52, "첫 눈", "EXO"], [53, "BiiiG", "BIGBANG (빅뱅)"], [54, "그대 작은 나의 세상이 되어", "카더가든"], [55, "toxic till the end", "로제 (ROSE)"], [56, "Whiplash", "aespa"], [57, "Lemon Tang", "Hearts2Hearts (하츠투하츠)"], [58, "청춘만화", "이무진"], [59, "모든 날, 모든 순간 (Every day, Every Moment)", "폴킴"], [60, "멸종위기사랑", "이찬혁"], [61, "Blue Valentine", "NMIXX"], [62, "Lowkey", "PLAVE, RIIZE"], [62, "너에게 닿기를", "10CM"], [63, "BANG BANG", "IVE (아이브)"], [64, "소나기", "이클립스"], [65, "HOME SWEET HOME (feat. 태양, 대성)", "G-Dragon"], [66, "헤어지자 말해요", "박재정"], [67, "한 페이지가 될 수 있게", "DAY6"], [68, "Unspecial", "태연 (TAEYEON)"], [68, "영원은 그렇듯", "리도어 (Redoor)"], [69, "나는 반딧불", "황가람"], [70, "Dear my crazy soulmate", "아이유 (IU)"], [71, "Die With A Smile", "Lady Gaga, Bruno Mars"], [72, "Finest Thing", "RESCENE (리센느)"], [73, "다정히 내 이름을 부르면", "경서예지, 전건호"], [74, "뛰어(JUMP)", "BLACKPINK"], [75, "예뻤어", "DAY6"], [76, "눈이 오잖아 (Feat.헤이즈)", "이무진"], [77, "HAPPY", "DAY6"], [78, "청혼하지 않을 이유를 못 찾았어", "이무진"], [79, "거리에서", "성시경"], [80, "Magnetic", "아일릿(ILLIT)"], [81, "Skibidi", "소녀시대-효리수 (Girls' Generation-HRS)"], [82, "Love wins all", "아이유 (IU)"], [83, "Golden", "HUNTR/X, EJAE, AUDREY NUNA, REI AMI, KPo"], [84, "MEME", "RESCENE (리센느)"], [85, "이 밤을 빌려 말해요", "PLAVE"], [86, "APT.", "로제 (ROSE), Bruno Mars"], [87, "Love Love Love", "에픽하이 (EPIK HIGH)"], [88, "Welcome to the Show", "DAY6"], [89, "첫 만남은 계획대로 되지 않아", "TWS (투어스)"], [90, "like JENNIE", "제니 (JENNIE)"], [91, "여름아 부탁해", "볼빨간사춘기"], [92, "사랑은 늘 도망가", "임영웅"], [93, "사랑인가 봐", "멜로망스(Melomance)"], [94, "오늘만 I LOVE YOU", "BOYNEXTDOOR"], [95, "눈사람", "정승환"], [96, "Santa Tell Me", "Ariana Grande"], [97, "좋은 밤 좋은 꿈", "너드커넥션 (Nerd Connection)"], [98, "Hype boy", "NewJeans"], [99, "봄날", "방탄소년단"], [100, "Dragon", "RESCENE (리센느)"], [101, "yours", "데이먼스 이어 (Damons year)"], [102, "Ditto", "NewJeans"], [103, "가까운 듯 먼 그대여", "카더가든"], [104, "ROSE (Feat. Skinny Brown, Homeboy)", "양홍원"], [105, "Star Trace", "PLAVE"], [106, "FOCUS", "Hearts2Hearts (하츠투하츠)"], [107, "KISS N TELL", "aespa"], [107, "SUN KISS", "TUIDE (튜이드)"], [108, "이 별로부터", "아이유 (IU)"], [109, "STYLE", "Hearts2Hearts (하츠투하츠)"], [110, "희재", "성시경"], [111, "Vancouver", "BIG Naughty (서동현)"], [112, "Boogie Woogie", "NCT DREAM"], [113, "시차 (We Are) (Feat. 로꼬 & GRAY)", "우원재"], [114, "사쿠란보", "YENA(최예나)"], [115, "거리에서 (Feat. ASH ISLAND)", "릴러말즈 (Leellamarz)"], [116, "Ling Ling", "검정치마 (The Black Skirts)"], [117, "SWIM", "방탄소년단"], [118, "Guitarist", "도경수(D.O.)"], [119, "And July (Feat. DEAN, DJ Friz)", "헤이즈 (Heize)"], [120, "숲", "최유리"], [121, "마음의 숲", "조선힙합"], [122, "인사", "범진"], [123, "에피소드", "이무진"], [124, "Flower", "오반 (OVAN)"], [125, "Seven (feat. Latto) - Clean Ver.", "정국"], [126, "사랑한 만큼", "팀 (Tim)"], [127, "Underneath The Tree", "Kelly Clarkson"], [128, "All I Want For Christmas Is You", "Mariah Carey"], [129, "한시 오분 (1:05)", "검정치마 (The Black Skirts)"], [130, "Dynamite", "방탄소년단"], [131, "Make It To Christmas", "Alessia Cara"], [132, "Snowman", "Sia"], [133, "Heroine", "Back Number"], [134, "하루하루", "BIGBANG (빅뱅)"], [135, "하지하지마", "GOT7"], [136, "사랑의 바보", "더 넛츠 (The Nuts)"], [137, "사랑은 왜 해", "최정철"], [138, "로맨틱 겨울 (Feat. 김진호)", "김진표"], [139, "How Sweet", "NewJeans"], [140, "Pretender", "Official Hige Dandism"], [142, "FAMOUS", "ALLDAY PROJECT"], [143, "빌려온 고양이 (Do the Dance)", "아일릿(ILLIT)"], [144, "사랑합니다", "팀 (Tim)"], [145, "미장센", "에픽하이 (EPIK HIGH), 다비치"], [146, "우리들의 블루스", "임영웅"], [147, "연애의 조건", "베스티 (BESTie)"], [148, "NOT CUTE ANYMORE", "아일릿(ILLIT)"], [149, "REBEL HEART", "IVE (아이브)"], [150, "달리 표현할 수 없어요", "로이킴"], [151, "비의 랩소디", "임재현"], [152, "나였으면", "나윤권"], [153, "All I Want For Christmas Is You", "Mariah Carey"], [153, "손님", "AKMU (악뮤)"], [154, "죽일 놈 (Guilty)", "다이나믹 듀오 (Dynamic Duo)"], [155, "Stay", "The Kid LAROI, Justin Bieber"], [156, "행복하지 말아요", "엠씨더맥스 (M.C the MAX)"], [157, "Antifreeze", "백예린"], [158, "참 다행이야", "S.Papa"], [159, "晩餐歌", "tuki."], [160, "I AM", "IVE (아이브)"], [161, "사랑할 수밖에", "볼빨간사춘기"], [162, "어른", "Sondia"], [163, "FLYING HIGH WITH U", "빈첸 (VINXEN)"], [164, "첫눈처럼 너에게 가겠다", "에일리 (Ailee)"], [165, "봄여름가을겨울 (Still Life)", "BIGBANG (빅뱅)"], [166, "Attention", "NewJeans"], [167, "Vitamin ME", "프로미스나인 (fromis_9)"], [168, "또또", "임영웅"], [170, "떠나가요, 떠나지마요 : 시대를 초월한 마음", "순순희(기태), 백예슬"], [171, "오랜 날 오랜 밤", "AKMU (악뮤)"], [172, "나무", "카더가든"], [173, "크리스마스니까", "성시경, 박효신, 이석훈, 서인국, 빅스 (VIXX)"], [174, "미리 메리 크리스마스 (Feat. 천둥)", "아이유 (IU)"], [175, "The Chase", "Hearts2Hearts (하츠투하츠)"], [176, "그녀가 웃잖아", "김형중"], [177, "붉은 노을", "BIGBANG (빅뱅)"], [178, "Lovesick", "채령 (ITZY)"], [179, "It`s You (Feat. NO:EL)", "한요한"], [180, "Must Have Love", "SG 워너비, 브라운 아이드 걸스"], [181, "좋니", "윤종신"], [182, "자니 (Feat. DYNAMICDUO)", "프라이머리 (Primary)"], [183, "어디에도", "엠씨더맥스 (M.C the MAX)"], [184, "Shape of You", "Ed Sheeran"], [185, "하얀 그리움", "프로미스나인 (fromis_9)"], [186, "SIGN", "izna (이즈나)"], [187, "잘 지내자, 우리", "최유리"], [188, "Supernova", "aespa"], [195, "Timeless", "SG 워너비"], [201, "Last Christmas", "Wham!"], [203, "사랑으로", "wave to earth"], [204, "가시", "버즈 (Buzz)"], [210, "Trip (Feat. Hannah)", "릴러말즈 (Leellamarz)"], [212, "OMG", "NewJeans"], [238, "KISS KISS KISS (Feat. 선우 (THE BOYZ)) (Prod. by Hukky Shibaseki)", "nowimyoung (나우아임영), Royal 44"], [244, "Antifreeze", "검정치마 (The Black Skirts)"], [365, "널", "이소라"]]}};
+const TABS = ["概览","榜单","社交","新闻","明细"];
+let cur = 0;
+const nav = document.getElementById('nav'), deck = document.getElementById('deck');
+
+// ---------- 通用 ----------
+function h(s){return String(s==null?"":s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function toast(t){const el=document.getElementById('toast');el.textContent=t;el.classList.add('on');
+clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),1600)}
+function fmt(n){return n>=10000? (n/10000).toFixed(1)+'万' : n.toLocaleString()}
+
+// ---------- 分区 ----------
+const navPill=document.createElement('span');navPill.id='navPill';nav.appendChild(navPill);
+const navBtns=[];
+TABS.forEach((t,i)=>{const b=document.createElement('button');b.textContent=t;
+b.onclick=()=>go(i);nav.appendChild(b);navBtns.push(b)});
+TABS.forEach(t=>{const s=document.createElement('section');s.className='panel';deck.appendChild(s)});
+const panels=[...deck.children];
+function go(i){cur=Math.max(0,Math.min(TABS.length-1,i));
+deck.style.transform=`translate3d(${-cur*w()}px,0,0)`;
+navBtns.forEach((b,k)=>b.classList.toggle('on',k===cur));
+const b=navBtns[cur];
+if(b){navPill.style.width=b.offsetWidth+'px';
+  navPill.style.transform=`translate3d(${b.offsetLeft}px,0,0)`;
+  const nr=b.getBoundingClientRect(), pr=nav.getBoundingClientRect();
+  if(nr.left<pr.left+8||nr.right>pr.right-8)nav.scrollTo({left:b.offsetLeft-60,behavior:'smooth'})}
+panels.forEach((p,i)=>p.classList.toggle('act',i===cur));
+panels[cur].scrollTop=0;window.scrollTo({top:0,behavior:'smooth'})}
+panels[0].classList.add('act');
+requestAnimationFrame(()=>go(0));
+function w(){return deck.clientWidth||window.innerWidth}
+let sx=0,sy=0,dx=0,decided=false,horiz=false,moved=false,lastT=0,lastX=0,vel=0;
+document.addEventListener('touchstart',e=>{
+  const tg=e.target instanceof Element?e.target:null;
+  if(e.touches.length>1||(tg&&tg.closest('.sheet,.gsel,.seg,.news-filter,nav')))return;
+  const t=e.touches[0];sx=lastX=t.clientX;sy=t.clientY;dx=0;decided=false;horiz=false;moved=false;
+  lastT=performance.now();vel=0;
+},{passive:true});
+document.addEventListener('touchmove',e=>{
+  if(e.touches.length>1)return;
+  const t=e.touches[0],ddx=t.clientX-sx,ddy=t.clientY-sy;
+  if(!decided){
+    if(Math.abs(ddx)>7||Math.abs(ddy)>7){decided=true;horiz=Math.abs(ddx)>Math.abs(ddy)*1.15;
+      if(horiz)deck.classList.add('drag')}
+  }
+  if(!decided||!horiz)return;
+  e.preventDefault();
+  moved=true;
+  const now=performance.now(),dt=now-lastT;
+  if(dt>0){vel=(t.clientX-lastX)/dt;lastX=t.clientX;lastT=now}
+  let off=-cur*w()+ddx*0.92;
+  const min=-(TABS.length-1)*w(), max=0;
+  if(off>max)off=max+(off-max)*0.28;
+  if(off<min)off=min+(off-min)*0.28;
+  dx=off;
+  deck.style.transform=`translate3d(${off}px,0,0)`;
+},{passive:false});
+document.addEventListener('touchend',e=>{
+  if(!horiz||!decided){decided=false;return}
+  deck.classList.remove('drag');
+  const fast=Math.abs(vel)>0.45;
+  if(fast||Math.abs(dx+cur*w())>w()*0.22)go(cur+(vel<0||dx+cur*w()<0?1:-1));
+  else go(cur);
+  setTimeout(()=>{deck.classList.remove('drag')},0);
+  decided=false;horiz=false;
+},{passive:true});
+window.addEventListener('resize',()=>go(cur));
+// ---------- 徽标 ----------
+(function(){const hh=parseInt((D.stamp||'').slice(6,8),10)||0;
+document.getElementById('badge').textContent = hh && hh<22
+ ? '⚠ 盘中快照 · '+D.stamp+' · 位次非最终名次'
+ : '✅ 收盘版 · '+D.stamp})();
+
+// ---------- 概览 ----------
+panels[0].innerHTML = `
+  <h2>今日三句话</h2>
+  <div class="card"><div class="three">${D.three.map((t,i)=>`<div class="it"><div class="no">${i+1}</div><div class="tx">${h(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')}</div></div>`).join('')}</div></div>
+  <div class="note">红向 ${D.news.stat.red_src} 条原文已归并为 ${D.news.stat.red_events} 个事件，每条配中文标题与一句话简述；黑向 ${D.news.stat.black_src} 条机筛→保留 ${D.news.stat.black_events} 个事件。</div>
+  <div id="ovKpi"></div>
+  <div class="hint">「榜单」有平台位次曲线与三日分数曲线，点图读数、点图例可关某团；「社交」是十日播放曲线。</div>`;
+
+// ---------- 折线图组件 ----------
+const PAL=['#5eead4','#f97316','#a78bfa','#60a5fa','#f472b6','#fbbf24','#34d399','#f87171','#c4b5fd'];
+function fmtV(n){return n>=1e8?(n/1e8).toFixed(2)+'亿':n>=1e4?(n/1e4).toFixed(1)+'万':String(n)}
+function fmt3(v){return v==null?'—':v.toFixed(3)}
+let CH_UID=0;
+function drawChart(svg,opt){
+  const U='c'+(++CH_UID);
+  const W=380,H=250,L=38,R=12,T=18,B=30;
+  const labels=opt.labels,ser=opt.series;
+  let mn=opt.yMin,mx=opt.yMax;
+  if(mn==null||mx==null){
+    const all=[];ser.forEach(s=>s.vals.forEach(v=>{if(v!=null&&!s.off)all.push(v)}));
+    mn=Math.min(...all);mx=Math.max(...all);
+    if(opt.zero)mn=0;
+    if(mn===mx){mn=mn*0.95;mx=(mx||1)*1.05}
+    if(!opt.zero){const pad=(mx-mn)*0.12;mn=Math.max(0,mn-pad);mx=mx+pad}
+  }
+  const X=i=>labels.length===1?L+(W-L-R)/2:L+i*(W-L-R)/(labels.length-1);
+  const sq=opt.yScale==='sqrt';
+  const tv=v=>sq?Math.sqrt(Math.max(0,v)):v;
+  const Y=v=>{const t=(tv(v)-tv(mn))/((tv(mx)-tv(mn))||1);
+    return opt.flip? T+(1-t)*(H-T-B) : T+t*(H-T-B)};
+  // 渐变与光晕
+  let defs='<defs>';
+  ser.forEach((s,i)=>{
+    defs+=`<linearGradient id="${U}a${i}" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="${s.color}" stop-opacity=".34"/>
+      <stop offset="70%" stop-color="${s.color}" stop-opacity=".06"/>
+      <stop offset="100%" stop-color="${s.color}" stop-opacity="0"/></linearGradient>
+      <linearGradient id="${U}s${i}" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="${s.color}" stop-opacity=".72"/>
+      <stop offset="55%" stop-color="${s.color}"/>
+      <stop offset="100%" stop-color="${s.color}" stop-opacity=".92"/></linearGradient>`;
+  });
+  defs+=`<filter id="${U}g" x="-40%" y="-40%" width="180%" height="180%">
+    <feGaussianBlur stdDeviation="3.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>`;
+  let g='';
+  let tks;
+  if(sq){tks = opt.quad? [0,.0625,.25,.5625,1].map(f=>mx*f) : [1,3,10,30,100]}
+  else if(opt.intTick){tks=[];const st=Math.max(1,Math.round((mx-mn)/4));for(let v=Math.ceil(mn);v<=mx+0.001;v+=st)tks.push(v)}
+  else {tks=[0,1,2,3,4].map(k=>mn+(mx-mn)*k/4)}
+  for(let k=0;k<tks.length;k++){const t=tks[k],y=Y(t);
+    g+=`<line x1="${L}" y1="${y.toFixed(1)}" x2="${W-R}" y2="${y.toFixed(1)}" stroke="rgba(255,255,255,.065)" stroke-dasharray="2 7"/>
+      <text x="${L-7}" y="${(y+3.4).toFixed(1)}" fill="#7f8d9c" font-size="9" letter-spacing=".04em" text-anchor="end">${opt.yFmt?opt.yFmt(t):Math.round(t)}</text>`}
+  labels.forEach((lb,i)=>{g+=`<text x="${X(i).toFixed(1)}" y="${H-B+16}" fill="#7f8d9c" font-size="9" letter-spacing=".04em" text-anchor="middle">${h(lb)}</text>`});
+  let p='';
+  const visible=ser.filter(s=>!s.off);
+  const solo=visible.length===1;
+  ser.forEach((s,si)=>{
+    let d='',pts=[],seg=[];
+    s.vals.forEach((v,i)=>{if(v==null){if(seg.length>1)d+='M'+seg.join(' L');seg=[]}
+      else {seg.push(X(i).toFixed(1)+' '+Y(v).toFixed(1));pts.push([X(i),Y(v),i,v])}});
+    if(seg.length>1)d+='M'+seg.join(' L'); else if(seg.length===1)d+='M'+seg[0]+' L'+seg[0];
+    if(s.off){p+=`<path d="${d}" fill="none" stroke="${s.color}" stroke-width="1" opacity=".1" stroke-linecap="round"/>`;return}
+    if(solo&&pts.length>1){
+      const base=(H-B).toFixed(1);
+      p+=`<path d="${d} L${pts[pts.length-1][0].toFixed(1)} ${base} L${pts[0][0].toFixed(1)} ${base} Z" fill="url(#${U}a${si})" opacity=".9"/>`;
+    }
+    p+=`<path d="${d}" fill="none" stroke="${s.color}" stroke-width="5.5" opacity=".22" stroke-linecap="round" filter="url(#${U}g)"/>`;
+    p+=`<path class="ln" d="${d}" fill="none" stroke="url(#${U}s${si})" stroke-width="${solo?2.9:2.1}" stroke-linejoin="round" stroke-linecap="round"/>`;
+    if(opt.vlabel&&(!opt.labelNames||opt.labelNames.indexOf(s.name)>=0)){
+      const V=s.vals, n=V.length; let keep=new Set([0,n-1]);
+      for(let i=1;i<n-1;i++){if(V[i]==null)continue;
+        const a=V[i-1],b=V[i+1];
+        if(a!=null&&b!=null&&((V[i]-a)*(b-V[i])<=0))keep.add(i)}
+      if(opt.labelOnly)keep=new Set([0,n-1]);
+      let k=0;
+      [...keep].sort((x,y)=>x-y).forEach(i=>{const v=V[i];if(v==null)return;
+        const up=(k++%2===0);
+        p+=`<text class="dotlab" style="animation-delay:${520+i*55}ms" x="${(X(i)+(i===0?2:(i===n-1?-2:0))).toFixed(1)}" y="${(Y(v)+(up?-11:17)).toFixed(1)}" fill="${s.color}" font-size="10.5" font-weight="700" letter-spacing=".02em" text-anchor="${i===0?'start':(i===n-1?'end':'middle')}">${opt.vFmt?opt.vFmt(v):v}</text>`});
+    }
+    pts.forEach((q,idx)=>{const i=q[2];
+      p+=`<circle class="dt" style="animation-delay:${300+i*55}ms" cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="7" fill="${s.color}" opacity=".16"/>`;
+      p+=`<circle class="dt" style="animation-delay:${300+i*55}ms" cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="3.2" fill="#08100f" stroke="${s.color}" stroke-width="1.8"/>`;
+    });
+  });
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  svg.innerHTML=defs+g+p+`<line id="xh" x1="0" y1="${T}" x2="0" y2="${H-B}" stroke="#5eead4" stroke-width="1.2" stroke-dasharray="4 5" opacity="0"/>`;
+  [...svg.querySelectorAll('path.ln')].forEach(el=>{
+    el.setAttribute('pathLength','1');el.style.strokeDasharray='1';el.style.strokeDashoffset='1';
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{el.style.strokeDashoffset='0'}));
+  });
+  svg._g={X,Y,labels,W,H,L,R,T,B};
+}
+function legend(el,opt,redraw){
+  el.innerHTML=opt.series.map((s,i)=>`<button data-i="${i}" class="${s.off?'off':''}"><i style="background:${s.color}"></i>${h(s.name)}</button>`).join('');
+  [...el.children].forEach(b=>b.onclick=()=>{opt.series[+b.dataset.i].off=!opt.series[+b.dataset.i].off;redraw()});
+}
+function bindPick(svg,pick,valFmt,better,onPick){
+  svg.onclick=e=>{
+    const g=svg._g,opt=svg._opt;if(!g||!opt)return;
+    const rect=svg.getBoundingClientRect();
+    const px=(e.clientX-rect.left)/rect.width*g.W;
+    let best=0,bd=1e9;
+    g.labels.forEach((_,i)=>{const d=Math.abs(g.X(i)-px);if(d<bd){bd=d;best=i}});
+    const xh=svg.querySelector('#xh');
+    if(xh){xh.setAttribute('x1',g.X(best));xh.setAttribute('x2',g.X(best));xh.setAttribute('opacity','.85')}
+    const rows=opt.series.filter(s=>!s.off&&s.vals[best]!=null)
+      .map(s=>({n:s.name,v:s.vals[best],c:s.color}))
+      .sort((a,b)=>better?a.v-b.v:b.v-a.v);
+    pick.innerHTML=`<div class="hint" style="margin:0 0 4px">${h(g.labels[best])}：点图内其他位置可切换</div>`+
+      rows.map(r=>`<div class="pk" data-n="${h(r.n)}" style="cursor:pointer"><span style="display:flex;gap:6px;align-items:center"><i style="width:8px;height:8px;border-radius:2px;background:${r.c};display:inline-block"></i>${h(r.n)}</span><b style="color:${r.c}">${valFmt(r.v)}</b></div>`).join('')+
+      (onPick?'<div class="hint" style="margin:6px 0 0">点团名可只看该团</div>':'');
+    if(onPick)[...pick.querySelectorAll('.pk')].forEach(el=>el.onclick=()=>onPick(el.dataset.n));
+  };
+}
+
+// ---------- 团详情抽屉 ----------
+const sheet=document.getElementById('sheet'), sheetMask=document.getElementById('sheetMask'),
+sheetBody=document.getElementById('sheetBody');
+function countTo(el,val,fmt,dur){
+  dur=dur||760;const t0=performance.now();
+  (function step(t){const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);
+    el.textContent=fmt(val*e); if(k<1)requestAnimationFrame(step)})(t0);
+}
+function closeSheet(){sheet.classList.remove('on');sheetMask.classList.remove('on')}
+sheetMask.onclick=closeSheet;
+(function(){
+  let y0=0,dy=0,on=false,startT=0;
+  sheet.addEventListener('touchstart',e=>{const tg=e.target instanceof Element?e.target:null;if(tg&&tg.closest('.chartcard,.x'))return;
+    y0=e.touches[0].clientY;dy=0;on=true;startT=performance.now();sheet.classList.add('drag')},{passive:true});
+  sheet.addEventListener('touchmove',e=>{if(!on)return;
+    dy=e.touches[0].clientY-y0;if(dy<0)dy=0;
+    sheet.style.transform=`translateY(${dy*0.9}px)`},{passive:true});
+  sheet.addEventListener('touchend',()=>{if(!on)return;on=false;sheet.classList.remove('drag');
+    const fast=(performance.now()-startT)<260&&dy>50;
+    sheet.style.transform='';
+    if(dy>110||fast)closeSheet()},{passive:true});
+})();
+document.getElementById('sheetX').onclick=closeSheet;
+
+function groupSeries(g){
+  const sc=D.dates.map(d=>{const v=((D.series[d]||{})[g]||{}).s;return v===undefined?null:v});
+  const ss=(D.socseries.groups||{})[g]||{v:{},gen:''};
+  const sdays=D.socseries.dates||[];
+  const sv=sdays.map(d=>ss.v[d]===undefined?null:ss.v[d]);
+  return {sc,sv,sdays};
+}
+window.openGroup=function(g){
+  const {sc,sv,sdays}=groupSeries(g);
+  const nn=sc.filter(x=>x!=null), last=nn[nn.length-1], prev=nn[nn.length-2];
+  const dl=(last!=null&&prev!=null)?last-prev:null;
+  const agg=D.social[g]||{d:0,w:0,n:0};
+  const gen=(D.gen5||[]).indexOf(g)>=0?'五代':'六代';
+  const pf=D.prof[g]||{};
+  const chips=D.profPlat.map(p=>`<span class="chip ${pf[p.k]?'':'miss'}">${p.cn} <b>${pf[p.k]?'#'+pf[p.k]:'—'}</b></span>`).join('');
+  sheetBody.innerHTML=`
+    <h3>${h(g)}</h3>
+    <div class="sub">${gen} · 五源分 ${D.dates.length} 天走势 ＋ YouTube ${sdays.length} 天播放</div>
+    <div class="kpi">
+      <div><div class="l">今日五源分</div><div class="v" id="kv1">—</div></div>
+      <div><div class="l">较前一日</div><div class="v" id="kv2" style="color:${dl==null?'#8d9aa8':(dl>=0?'#5eead4':'#f87171')}">—</div></div>
+      <div><div class="l">社交日活</div><div class="v" id="kv3">—</div></div>
+    </div>
+    <div class="chips">${chips}<span class="chip">跟踪 MV <b>${agg.n||0} 条</b></span></div>
+    <div class="hint" style="margin-top:14px">团体分走势</div>
+    <div class="card chartcard" style="margin:6px 0 10px"><svg id="shScore"></svg></div>
+    <div class="hint">YouTube 逐日播放</div>
+    <div class="card chartcard" style="margin:6px 0 8px"><svg id="shSoc"></svg></div>
+    <div class="row"><span>周活合计（7 日）</span><b>${fmtV(agg.w||0)}</b></div>
+    <div class="row"><span>位次最佳平台</span><b>${Object.keys(pf).length?Object.entries(pf).sort((a,b)=>a[1]-b[1])[0][0].replace('_kr','').toUpperCase()+' #'+Object.entries(pf).sort((a,b)=>a[1]-b[1])[0][1]:'—'}</b></div>
+    <div style="display:flex;gap:8px;margin:16px 0 4px">
+      <button id="shOnly" style="flex:1;padding:12px;border-radius:15px;border:1px solid rgba(94,234,212,.45);background:linear-gradient(135deg,rgba(94,234,212,.24),rgba(125,211,252,.16));color:#eaf6f4;font-size:14.5px;font-weight:700">只看这个团</button>
+      <button id="shClose" style="flex:0 0 88px;padding:12px;border-radius:15px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);color:#8d9aa8;font-size:14.5px">关闭</button>
+    </div>`;
+  sheet.classList.add('on'); sheetMask.classList.add('on');
+  countTo(document.getElementById('kv1'),last||0,v=>v.toFixed(3));
+  document.getElementById('kv2').textContent = dl==null?'—':(dl>=0?'+':'')+dl.toFixed(3);
+  countTo(document.getElementById('kv3'),agg.d||0,v=>fmtV(Math.round(v)));
+  requestAnimationFrame(()=>{
+    const s1=document.getElementById('shScore');
+    const ok=sc.filter(x=>x!=null),lo=Math.min(...ok),hi=Math.max(...ok),padv=Math.max(0.004,(hi-lo)*0.45);
+    s1._opt={labels:D.dates.map(d=>d.slice(5)),series:[{name:g,color:'#5eead4',vals:sc}],
+      yMin:Math.max(0,lo-padv),yMax:Math.min(1,hi+padv),flip:true,vlabel:true,vFmt:v=>v.toFixed(3),yFmt:v=>v.toFixed(3)};
+    drawChart(s1,s1._opt);
+    const s2=document.getElementById('shSoc');
+    s2._opt={labels:sdays.map(d=>d.slice(5)),series:[{name:g,color:'#f97316',vals:sv}],
+      zero:true,flip:true,yScale:'sqrt',quad:true,vlabel:true,vFmt:v=>fmtV(v),yFmt:v=>fmtV(v)};
+    drawChart(s2,s2._opt);
+  });
+  document.getElementById('shClose').onclick=closeSheet;
+  document.getElementById('shOnly').onclick=()=>{FOCUS=g;sSel=g;closeSheet();go(1);renderRank();renderSoc();toast('已只看 '+g)};
+};
+
+// ---------- 概览 KPI ----------
+(function(){
+  const day=D.dates[D.dates.length-1], cur_=D.series[day]||{};
+  const six=Object.entries(cur_).filter(([g])=>new Set(D.gen6).has(g)).sort((a,b)=>(b[1].s||0)-(a[1].s||0));
+  const [g1,v1]=six[0]||['—',{s:0}], [g2,v2]=six[1]||['—',{s:0}];
+  const sg=D.socseries.groups||{};
+  let topSoc=['—',0];
+  Object.entries(sg).forEach(([g,v])=>{const ds=D.socseries.dates||[];for(let i=ds.length-1;i>=0;i--){const x=v.v[ds[i]];if(x!=null){if(x>topSoc[1])topSoc=[g,x];break}}});
+  const el=document.getElementById('ovKpi');
+  if(el)el.innerHTML=`<div class="ovkpi">
+    <div class="tile"><div class="k">六代头名</div><div class="v">${h(g1)}</div><div class="s">${(v1.s||0).toFixed(3)}</div></div>
+    <div class="tile"><div class="k">与次席之差</div><div class="v">${Math.abs((v1.s||0)-(v2.s||0)).toFixed(3)}</div><div class="s">${h(g2)} ${(v2.s||0).toFixed(3)}</div></div>
+    <div class="tile"><div class="k">社交日活最高</div><div class="v">${h(topSoc[0])}</div><div class="s">${fmtV(topSoc[1])}</div></div>
+  </div>`;
+})();
+
+// ---------- 榜单 ----------
+let sGen='六代', sDate=D.dates.length-1, sSel=null, sView='prof', sRankHide=new Set();
+let FOCUS=null;
+panels[1].innerHTML = `
+  <h2>分代系团体榜 · 曲线对比</h2>
+  <div class="seg" id="genSeg"></div>
+  <div class="seg" id="viewSeg"></div>
+  <div class="seg" id="dateSeg"></div>
+  <div class="gsel" id="rankGs"></div>
+  <div class="hint" id="rankHint"></div>
+  <div class="card chartcard"><div class="legend" id="rankLeg"></div><svg id="rankSvg"></svg></div>
+  <div class="card pickbox" id="rankPick"><div class="hint">点曲线任一位置读取该列数值；点上方团名可只看该团。</div></div>
+  <div class="focusbar" id="rankFocus"></div>
+  <div id="detail"></div>`;
+const genSeg=panels[1].querySelector('#genSeg'), viewSeg=panels[1].querySelector('#viewSeg'),
+dateSeg=panels[1].querySelector('#dateSeg'), rankSvg=panels[1].querySelector('#rankSvg'),
+rankLeg=panels[1].querySelector('#rankLeg'), rankPick=panels[1].querySelector('#rankPick'),
+rankHint=panels[1].querySelector('#rankHint'), rankGs=panels[1].querySelector('#rankGs'),
+rankFocus=panels[1].querySelector('#rankFocus'), detail=panels[1].querySelector('#detail');
+['五代','六代'].forEach(g=>{const b=document.createElement('button');b.textContent=g;
+b.onclick=()=>{sGen=g;if(FOCUS&&((D.gen5||[]).indexOf(FOCUS)>=0?'五代':'六代')!==g)FOCUS=null;sSel=null;renderRank()};genSeg.appendChild(b)});
+[['prof','平台位次'],['score','分数走势']].forEach(([k,t])=>{const b=document.createElement('button');
+b.textContent=t;b.dataset.k=k;b.onclick=()=>{sView=k;sSel=null;renderRank()};viewSeg.appendChild(b)});
+D.dates.forEach((d,i)=>{const b=document.createElement('button');
+b.textContent=d.slice(5)+'（'+'日一二三四五六'[new Date(d).getDay()]+'）';
+b.onclick=()=>{sDate=i;renderRank()};dateSeg.appendChild(b)});
+
+function renderGs(el,names,onPick,cur){
+  el.innerHTML=['全部'].concat(names).map(n=>`<button data-g="${h(n)}" class="${(cur||'全部')===n?'on':''}">${h(n)}</button>`).join('');
+  [...el.children].forEach(b=>b.onclick=()=>onPick(b.dataset.g==='全部'?null:b.dataset.g));
+}
+
+function renderRank(){
+  [...genSeg.children].forEach(b=>b.classList.toggle('on',b.textContent===sGen));
+  [...viewSeg.children].forEach(b=>b.classList.toggle('on',b.dataset.k===sView));
+  [...dateSeg.children].forEach((b,i)=>b.classList.toggle('on',i===sDate));
+  dateSeg.style.display = sView==='prof' ? 'none' : '';
+  const day=D.dates[sDate]||D.day, cur_=D.series[day]||{};
+  const set = sGen==='五代'? new Set(D.gen5): new Set(D.gen6);
+  // 该代际所有有数据的团（跨日期取并集，保证能选到任意团）
+  const all=new Set();
+  D.dates.forEach(d=>Object.keys(D.series[d]||{}).forEach(g=>{if(set.has(g))all.add(g)}));
+  Object.keys(cur_).forEach(g=>{if(set.has(g))all.add(g)});
+  const ranked=[...all].sort((a,b)=>((cur_[b]||{}).s||0)-((cur_[a]||{}).s||0));
+  renderGs(rankGs,ranked,g=>{FOCUS=g;sSel=g;renderRank();renderSoc();if(!g)toast('恢复多团对比')},FOCUS);
+  let rows=ranked.map(g=>[g,cur_[g]||{s:null,c:0,p:{}}]);
+  if(FOCUS&&rows.some(r=>r[0]===FOCUS))rows=rows.filter(r=>r[0]===FOCUS);
+  else rows=rows.slice(0,7);
+  if(!rows.length){rankSvg.innerHTML='';rankPick.innerHTML='<div class="hint">该日/该代际无数据</div>';detail.innerHTML='';rankFocus.innerHTML='';return}
+  let labels,series,mn,mx,yFmt,better;
+  if(sView==='prof'){
+    labels=D.profPlat.map(p=>p.cn);
+    series=rows.map(([g],i)=>({name:g,color:PAL[i%PAL.length],
+      vals:D.profPlat.map(p=>((D.prof[g]||{})[p.k])===undefined?null:D.prof[g][p.k])}));
+    if(FOCUS){
+      const vv=rows.flatMap(([g])=>D.profPlat.map(p=>(D.prof[g]||{})[p.k]).filter(x=>x!=null));
+      mn=Math.max(1,Math.min(...vv)-1);mx=Math.max(...vv)+2;
+    }else{mn=1;mx=100}
+    yFmt=v=>'#'+Math.round(v);better=true;
+    rankHint.textContent=`${sGen} ${rows.length===1?rows[0][0]:'前 7 团'}的平台位次剖面：横轴 8 个平台，越靠上名次越好；缺口＝该平台未进前 100（Genie 上限 50、全球榜 200）。`;
+  }else{
+    labels=D.dates.map(d=>d.slice(5));
+    series=rows.map(([g],i)=>({name:g,color:PAL[i%PAL.length],
+      vals:D.dates.map(d=>{const v=((D.series[d]||{})[g]||{}).s;return v===undefined?null:v})}));
+    better=false;mn=0;mx=1;yFmt=v=>v.toFixed(2);
+    rankHint.textContent=`团体分走势（五源公式，${D.dates.length} 个采样点）：缺口＝该日未进榜；数值越高越强。`;
+  }
+  series.forEach(s=>{if(sRankHide.has(s.name)&&!FOCUS)s.off=true});
+  rankSvg._opt={labels,series,yMin:mn,yMax:mx,yFmt,yScale:sView==='prof'&&!FOCUS?'sqrt':null,
+    intTick:sView==='prof'&&!!FOCUS,
+    flip:sView!=='prof',vlabel:true,labelOnly:!FOCUS&&sView==='prof',
+    labelNames:FOCUS?null:series.slice(0,1).map(s=>s.name),
+    vFmt:sView==='prof'?(v=>'#'+Math.round(v)):fmt3};
+  rankPick.innerHTML='<div class="hint">点曲线任一位置读取该列全部团体的数值。</div>';
+  drawChart(rankSvg,rankSvg._opt);
+  legend(rankLeg,rankSvg._opt,()=>{sRankHide=new Set(rankSvg._opt.series.filter(s=>s.off).map(s=>s.name));renderRank()});
+  bindPick(rankSvg,rankPick,sView==='prof'?(v=>'#'+Math.round(v)):fmt3,better,
+    g=>{FOCUS=g;sSel=g;renderRank();renderSoc();toast('已只看 '+g+'，点「全部」恢复对比')});
+  rankFocus.innerHTML = FOCUS
+    ? `<span class="hint" style="margin:0">已只看 <b style="color:#5eead4">${h(FOCUS)}</b></span><span class="fb" id="openFocus">查看完整详情 ›</span>`
+    : `<span class="hint" style="margin:0">想看单个团：点上方团名，或点任意一条线</span>`;
+  if(FOCUS){const of=document.getElementById('openFocus');if(of)of.onclick=()=>openGroup(FOCUS)}
+  renderDetail();
+}
+
+function renderDetail(){
+  const day=D.dates[sDate]||D.day, cur_=D.series[day]||{};
+  const set=sGen==='五代'?new Set(D.gen5):new Set(D.gen6);
+  const g = sSel || (Object.entries(cur_).filter(([k,v])=>set.has(k)).sort((a,b)=>(b[1].s||0)-(a[1].s||0))[0]||[])[0];
+  if(!g){detail.innerHTML='';return}
+  const v = cur_[g]||{};
+  const prev = sDate>0 ? (D.series[D.dates[sDate-1]]||{})[g] : null;
+  const dl = prev&&v.s!=null ? (v.s-prev.s) : null;
+  const plats = ['melon','genie','bugs','flo','vibe'];
+  const cn={melon:'Melon',genie:'Genie',bugs:'Bugs',flo:'FLO',vibe:'VIBE'};
+  detail.innerHTML = `<div class="card detail">
+     <div class="top" style="display:flex;justify-content:space-between;align-items:baseline">
+       <div><b style="font-size:17px">${h(g)}</b> <span class="tag">${sGen}</span></div>
+       <div class="big">${v.s==null?'—':v.s.toFixed(3)}</div></div>
+     <div class="chips">
+       ${plats.map(p=>{const r=(v.p||{})[p];return `<span class="chip ${r?'':'miss'}">${cn[p]} <b>${r?('#'+r):'—'}</b></span>`}).join('')}
+       <span class="chip">覆盖 <b>${v.c||0}/5</b></span>
+       <span class="chip">较前一日 <b>${dl==null?'—':(dl>=0?'+':'')+dl.toFixed(3)}</b></span>
+     </div>
+     <div class="focusbar"><span class="hint" style="margin:0">${sDate>0?`对比基准：${D.dates[sDate-1]}（同一五源公式重算）`:'最早一天，无前值'}</span><span class="fb" id="openD">团详情 ›</span></div>
+   </div>`;
+  const od=document.getElementById('openD');if(od)od.onclick=()=>openGroup(g);
+}
+renderRank();
+
+// ---------- 社交 ----------
+let sSocGen='全部', sSocHide=new Set();
+panels[2].innerHTML=`
+  <h2>社交活跃榜 · 逐日曲线</h2>
+  <div class="seg" id="socSeg"></div>
+  <div class="gsel" id="socGs"></div>
+  <div class="hint">每条线＝该团已跟踪 MV 的当日播放合计（YouTube / kworb 逐日表）。点团名只看该团，点图例可关线。</div>
+  <div class="card chartcard"><div class="legend" id="socLeg"></div><svg id="socSvg"></svg></div>
+  <div class="card pickbox" id="socPick"><div class="hint">点曲线上任意位置，读取当天各团播放量。</div></div>
+  <div class="focusbar" id="socFocus"></div>
+  <div class="note">五代侧多为旧 MV 常青播放，<b>不可跨代比人气</b>；TikTok 本期 K-pop 命中 0，Instagram 7 条链路 403/503 无源。</div>`;
+const socSeg=panels[2].querySelector('#socSeg'), socSvg=panels[2].querySelector('#socSvg'),
+socLeg=panels[2].querySelector('#socLeg'), socPick=panels[2].querySelector('#socPick'),
+socGs=panels[2].querySelector('#socGs'), socFocus=panels[2].querySelector('#socFocus');
+['全部','五代','六代'].forEach(g=>{const b=document.createElement('button');b.textContent=g;
+b.onclick=()=>{sSocGen=g;if(FOCUS){const fg=((D.socseries.groups||{})[FOCUS]||{}).gen;if(g!=='全部'&&fg!==g)FOCUS=null}renderSoc()};socSeg.appendChild(b)});
+
+function renderSoc(){
+  [...socSeg.children].forEach(b=>b.classList.toggle('on',b.textContent===sSocGen));
+  const ds=D.socseries.dates||[];
+  if(!ds.length){socSvg.innerHTML='';socPick.innerHTML='<div class="hint">无逐日序列</div>';return}
+  let rows=Object.entries(D.socseries.groups||{}).filter(([g,v])=>sSocGen==='全部'||v.gen===sSocGen);
+  const lastOf=v=>{for(let i=ds.length-1;i>=0;i--){const x=v.v[ds[i]];if(x!=null)return x}return 0};
+  rows=rows.sort((a,b)=>lastOf(b[1])-lastOf(a[1]));
+  renderGs(socGs,rows.map(r=>r[0]),g=>{FOCUS=g;renderSoc();renderRank();if(!g)toast('恢复多团对比')},FOCUS);
+  const one=FOCUS&&rows.some(r=>r[0]===FOCUS);
+  if(one)rows=rows.filter(r=>r[0]===FOCUS); else rows=rows.slice(0,8);
+  const series=rows.map(([g,v],i)=>({name:g,color:PAL[i%PAL.length],vals:ds.map(d=>v.v[d]===undefined?null:v.v[d])}));
+  series.forEach(s=>{if(sSocHide.has(s.name)&&!one)s.off=true});
+  let opt;
+  if(one){
+    const vv=series[0].vals.filter(x=>x!=null),lo=Math.min(...vv),hi=Math.max(...vv),pad=Math.max(1000,(hi-lo)*0.5);
+    opt={labels:ds.map(d=>d.slice(5)),series,flip:true,yMin:Math.max(0,lo-pad),yMax:hi+pad,
+      yFmt:v=>fmtV(v),vlabel:true,vFmt:v=>fmtV(v)};
+  }else{
+    opt={labels:ds.map(d=>d.slice(5)),series,zero:true,flip:true,yFmt:v=>fmtV(v),yScale:'sqrt',quad:true};
+  }
+  socSvg._opt=opt; drawChart(socSvg,opt);
+  legend(socLeg,opt,()=>{sSocHide=new Set(socSvg._opt.series.filter(s=>s.off).map(s=>s.name));renderSoc()});
+  bindPick(socSvg,socPick,v=>fmtV(v),false,
+    g=>{FOCUS=g;renderSoc();renderRank();toast('已只看 '+g+'，点「全部」恢复对比')});
+  socFocus.innerHTML=FOCUS
+    ? `<span class="hint" style="margin:0">已只看 <b style="color:#5eead4">${h(FOCUS)}</b></span><span class="fb" id="openSocF">团详情 ›</span>`
+    : `<span class="hint" style="margin:0">点上方团名，单看该团的十日起伏</span>`;
+  if(FOCUS){const el=document.getElementById('openSocF');if(el)el.onclick=()=>openGroup(FOCUS)}
+}
+renderSoc();
+
+// ---------- 新闻 ----------
+let sTone='red', sCat='全部';
+panels[3].innerHTML=`
+  <h2>红黑新闻池</h2>
+  <div class="seg" id="toneSeg"></div>
+  <div class="news-filter" id="catSeg"></div>
+  <div class="hint" id="newsHint"></div>
+  <div id="newsList"></div>`;
+const toneSeg=panels[3].querySelector('#toneSeg'), catSeg=panels[3].querySelector('#catSeg'),
+newsList=panels[3].querySelector('#newsList'), newsHint=panels[3].querySelector('#newsHint');
+[['red','红向 '+D.news.stat.red_events],['black','黑向 '+D.news.stat.black_events]].forEach(([k,t])=>{
+  const b=document.createElement('button');b.textContent=t;b.dataset.k=k;
+  b.onclick=()=>{sTone=k;sCat='全部';renderNews()};toneSeg.appendChild(b)});
+
+function renderNews(){
+  [...toneSeg.children].forEach(b=>b.classList.toggle('on',b.dataset.k===sTone));
+  const items=D.news[sTone];
+  const cats=['全部',...new Set(items.map(x=>x.cat))];
+  catSeg.innerHTML=cats.map(c=>`<button data-c="${h(c)}" class="${c===sCat?'on':''}">${h(c)}</button>`).join('');
+  [...catSeg.children].forEach(b=>b.onclick=()=>{sCat=b.dataset.c;renderNews()});
+  const list=items.filter(x=>sCat==='全部'||x.cat===sCat);
+  newsHint.textContent = sTone==='red'
+    ? `红向：${D.news.stat.red_src} 条原文 → ${D.news.stat.red_events} 个事件；成绩/奖项/回归/巡演/商务/公益`
+    : `黑向：机筛 ${D.news.stat.black_src} 条 → 保留 ${D.news.stat.black_events} 个事件；争议/诉讼/事故/健康/合约`;
+  newsList.innerHTML=list.map((x,i)=>`
+    <div class="ncard ${sTone}">
+      <div class="top">
+        ${x.group?`<span class="tag g">${h(x.group)}</span>`:''}
+        <span class="tag">${h(x.cat)}</span>
+        ${x.n>1?`<span class="tag">${x.n} 家报道</span>`:''}
+      </div>
+      <div class="zh" data-x="${i}">${h(x.zh)}</div>
+      <div class="sum">${h(x.sum)}</div>
+      <div class="ko">原文：${h(x.ko)}</div>
+      <div class="foot">
+        <span>${h(x.domain)}</span>
+        <a href="${h(x.url)}" target="_blank" rel="noopener">看原文 →</a>
+      </div>
+      ${x.n>1?`<div class="also" style="display:none">${x.also.map(a=>`<div>· <a href="${h(a.u)}" target="_blank" rel="noopener">${h(a.t)}</a></div>`).join('')}</div>
+      <div class="more">折叠 ${x.n-1} 条同题报道</div>`:''}
+    </div>`).join('');
+  [...newsList.querySelectorAll('.ncard')].forEach(card=>{
+    const ko=card.querySelector('.ko'), more=card.querySelector('.more'), also=card.querySelector('.also');
+    const toggle=()=>{card.classList.toggle('open');if(also)also.style.display=also.style.display==='none'?'block':'none';
+      if(more)more.textContent=card.classList.contains('open')?`收起 ${card.querySelectorAll('.also a').length} 条`:'展开同题报道'};
+    ko.onclick=toggle; if(more)more.onclick=toggle;
+  });
+}
+renderNews();
+
+// ---------- 明细 ----------
+panels[4].innerHTML=`
+  <h2>榜单明细</h2>
+  <div class="seg" id="platSeg"></div>
+  <div class="tbl-wrap" id="platTbl"></div>
+  <div class="hint" id="platHint"></div>`;
+const platSeg=panels[4].querySelector('#platSeg'), platTbl=panels[4].querySelector('#platTbl'),
+platHint=panels[4].querySelector('#platHint');
+const PLATS=[['melon','Melon 日榜'],['genie','Genie 日榜'],['bugs','Bugs 日榜'],['flo','FLO 日榜'],
+['vibe','VIBE 日榜'],['spotify_kr','Spotify 韩国'],['apple_kr','Apple 韩国'],['circle_kr','Circle 国内周榜']];
+let sPlat='melon';
+PLATS.forEach(([k,t])=>{const b=document.createElement('button');b.textContent=t;b.dataset.k=k;
+b.onclick=()=>{sPlat=k;renderPlat()};platSeg.appendChild(b)});
+let platOpen=false;
+const platMore=document.createElement('div');
+panels[4].querySelector('#platHint').before(platMore);
+function renderPlat(){
+  [...platSeg.children].forEach(b=>b.classList.toggle('on',b.dataset.k===sPlat));
+  const rows=D.tables[sPlat]||[];
+  const show=platOpen?rows:rows.slice(0,12);
+  platTbl.innerHTML=`<table><thead><tr><th>#</th><th>曲目</th><th>艺人</th></tr></thead><tbody>
+    ${show.map(r=>`<tr><td class="num">${r[0]}</td><td>${h(r[1])}</td><td>${h(r[2])}</td></tr>`).join('')}
+  </tbody></table>`;
+  platHint.textContent=`共 ${rows.length} 行 · ${platOpen?'已展开全部':'仅显示前 12 行'}`;
+  platMore.innerHTML='';
+  if(rows.length>12){
+    const btn=document.createElement('button');btn.className='more-btn';
+    btn.textContent=platOpen?('收起'):('展开全部 '+rows.length+' 行');
+    btn.onclick=()=>{platOpen=!platOpen;renderPlat()};platMore.appendChild(btn);
+  }
+  platTbl.querySelectorAll('tbody tr').forEach(tr=>tr.onclick=()=>{
+    toast(tr.children[1].textContent+' — '+tr.children[2].textContent)});
+}
+renderPlat();
+
+go(0);
+</script><script>
+(function(){
+  var canHover = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+  var SEL = '.card,.ncard,.tile,.btn,.more-btn,.seg button,.legend button,.gsel button,nav button';
+  function prep(el){
+    if(el.__fx) return; el.__fx = 1;
+    if(getComputedStyle(el).position === 'static') el.style.position = 'relative';
+    var fx = document.createElement('i'); fx.className = 'gfx';
+    el.insertBefore(fx, el.firstChild);
+    el.addEventListener('pointermove', function(e){
+      if(!canHover || e.pointerType === 'touch') return;
+      var r = el.getBoundingClientRect();
+      el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      fx.classList.add('on');
+    }, {passive:true});
+    el.addEventListener('pointerleave', function(){ fx.classList.remove('on'); });
+    el.addEventListener('pointerdown', function(e){
+      var r = el.getBoundingClientRect();
+      var rp = document.createElement('i'); rp.className = 'rip';
+      rp.style.left = (e.clientX - r.left) + 'px';
+      rp.style.top  = (e.clientY - r.top)  + 'px';
+      el.appendChild(rp);
+      setTimeout(function(){ rp.remove(); }, 680);
+      el.classList.add('press');
+      setTimeout(function(){ el.classList.remove('press'); }, 280);
+      if(navigator.vibrate && e.pointerType !== 'mouse'){ try{ navigator.vibrate(7); }catch(_){} }
+    }, {passive:true});
+  }
+  function scan(){ document.querySelectorAll(SEL).forEach(prep); }
+  scan();
+  new MutationObserver(scan).observe(document.body, {childList:true, subtree:true});
+
+  // 桌面端：鼠标划过图表即出十字游标与读数
+  if(canHover){
+    var wire = function(){
+      document.querySelectorAll('svg').forEach(function(sv){
+        if(sv.__hov || !sv.onclick) return;
+        sv.__hov = 1; var raf = 0;
+        sv.addEventListener('pointermove', function(e){
+          if(e.pointerType !== 'mouse') return;
+          cancelAnimationFrame(raf);
+          raf = requestAnimationFrame(function(){ if(sv.onclick) sv.onclick(e); });
+        }, {passive:true});
+      });
+    };
+    wire();
+    new MutationObserver(wire).observe(document.body, {childList:true, subtree:true});
+  }
+})();
+</script></body></html>
